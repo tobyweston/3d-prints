@@ -7,7 +7,7 @@ A 70 x 30 mm circuit board that carries the volume knob, power light and ON butt
 
 ![Wiring](photos/wiring-sheet.png)
 
-[How it fits together](photos/how-it-fits-together.png). This was drawn with an earlier, larger case, so the spaces around the board are now tighter.
+[How it fits together](photos/how-it-fits-together.png), in the 104 x 116 x 46 mm case
 
 ## Key dimensions
 
@@ -21,6 +21,13 @@ Positions are seen from the front, from the bottom left corner.
 | Power light | (6.12, 15) | Assumed 5 x 2, not measured |
 | Ribbon connector, rear | (36, 15) | Keep 15 clear behind the board |
 | ON button plug, rear | (18, 18) | Keep 15 clear behind the board |
+
+## Parts to buy
+
+- Right-angle 2-pin header for the ON button, 2.54 mm pitch. With a straight one, the plug would stand about 16.5 mm behind the board, over the 15 mm limit
+- 10-way ribbon cable, about 10 cm, with plugs that have no strain-relief clip
+- Shrouded 2 x 5 ribbon connector, 2.54 mm pitch
+- 330 ohm resistor, and the volume control and power light listed above
 
 ## Files
 
