@@ -24,3 +24,11 @@ A design that lives only in an artifact or scratchpad is not saved. After each f
 3. Update the model's README, including the artifact link.
 
 When the user reports how a print went, add it to that model's print log.
+
+## Commit and push
+
+- Don't commit or push until the user says yes. They rely on you to tell them when it's time.
+- Prompt them at each good save point: a design is finished or ready to print, a print result is logged, or work is about to stop with unsaved changes. Check first that source, exports and README match.
+- Say what would be saved, in a sentence, and ask. One yes covers both the commit and the push, for those changes only.
+- In a cloud thread, push to a branch and open a pull request, then tell the user it needs merging and that they should run `git pull` on their Mac.
+- This repo is public. Before asking, check for personal details in the files, including photos.
