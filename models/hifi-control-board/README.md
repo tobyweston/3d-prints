@@ -19,9 +19,9 @@ Positions are seen from the front, from the bottom left corner.
 | --- | --- | --- |
 | Board | 70 x 30 x 1.6 | Fits behind the case's front panel |
 | Screw holes | (3, 3) (67, 3) (3, 27) (67, 27) | Match the case's pillars |
-| Volume control | (62, 15) | Body about 12.5 x 13.2, 6.4 to 6.9 tall, M7 thread. Read from photos, not measured. Looks like the Bourns PEC11 pattern |
+| Volume control | (62, 15) | Body 6.64 tall, measured with calipers, without the washer. About 12.5 x 13.2 across, washer 0.5, M7 thread: read from photos, not measured. Looks like the Bourns PEC11 pattern |
 | Power light | (6.12, 15) | Assumed 5 x 2, not measured |
-| Panel to board gap | 7.5 | Agreed for the volume control's body. The case files in this repo still have 7 |
+| Panel to board gap | 6.8 | The 6.64 body plus 0.16 spare. The control's washer goes in front of the panel, under the nut |
 | Ribbon connector, rear | (36, 15) | Keep 15 clear behind the board |
 | ON button plug, rear | (18, 18) | Keep 15 clear behind the board |
 
@@ -58,7 +58,7 @@ Upload `export/hifi-control-board-gerbers.zip` as it is, with these settings:
 
 1. Solder the resistor, ribbon connector and right-angle header.
 2. Put the volume control and light in their holes, but don't solder them yet.
-3. Screw the board to the front panel's pillars and tighten the volume control's nut.
+3. Screw the board to the front panel's pillars and tighten the volume control's nut, with its washer in front of the panel.
 4. Solder the volume control and light. Done in this order, a small height error doesn't strain the joints.
 
 ## Print settings (fit plate)
