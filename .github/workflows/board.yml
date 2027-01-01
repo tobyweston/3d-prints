@@ -1,0 +1,23 @@
+name: Sync board
+
+on:
+  issues:
+    types: [opened, reopened, closed, labeled, unlabeled, transferred]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: sync-board
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 .github/scripts/sync_board.py
+        env:
+          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}

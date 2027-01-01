@@ -33,6 +33,7 @@ On trial from 1 January 2027, for this repo only. The issues hold what is happen
 - Every open issue has one state label: `status: inbox`, `status: next`, `status: doing` or `status: waiting on me`. "Me" is the user. Closed means done.
 - `status: waiting on me` means work is stuck until the user does the next action. Write that action so they can do it without reading the chat.
 - At most three issues in `doing`. Start nothing new while more than five are `waiting on me`. Say so if asked to.
+- The "3D prints" board copies the issues, through `.github/workflows/board.yml`. Change the label, not the card: a card moved by hand goes back on the next run.
 
 Read the issue before starting work on a model. When work stops:
 
