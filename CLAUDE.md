@@ -25,6 +25,23 @@ A design that lives only in an artifact or scratchpad is not saved. After each f
 
 When the user reports how a print went, add it to that model's print log.
 
+## Track work in GitHub issues
+
+On trial from 1 January 2027, for this repo only. The issues hold what is happening and what comes next. Chats don't.
+
+- One issue per outcome, such as "Print the CYD desk stand", with a "Next action", a "Done when" and a checklist.
+- Every open issue has one state label: `status: inbox`, `status: next`, `status: doing` or `status: waiting on me`. "Me" is the user. Closed means done.
+- `status: waiting on me` means work is stuck until the user does the next action. Write that action so they can do it without reading the chat.
+- At most three issues in `doing`. Start nothing new while more than five are `waiting on me`. Say so if asked to.
+
+Read the issue before starting work on a model. When work stops:
+
+1. Update the issue's next action, checklist and label.
+2. Comment with what changed and what was decided, in a few lines.
+3. Name the issue in the commit: `Refs #12`, or `Closes #12` only when its "Done when" is met.
+
+Updating issues needs no separate yes. Commits and pushes still do, as below. Issues are public, so keep out names, photos of the home and network addresses.
+
 ## Commit and push
 
 - Don't commit or push until the user says yes. They rely on you to tell them when it's time.
