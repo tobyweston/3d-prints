@@ -5,8 +5,8 @@ part "Front panel" {
   made by print(walls: 3, infill: 20)
   or made by laser, material "Acrylic" (density: 1190 kg/m3)
 
-  param width = 119.2 mm in 100..190 mm "Panel width"
-  param height = 45.4 mm in 34..66 mm "Panel height"
+  param width = 97.2 mm in 95..190 mm "Panel width"
+  param height = 39.4 mm in 38..66 mm "Panel height"
   param t = 3 mm in 2..3.2 mm "Panel thickness"
   // rough: hole sizes are guesses until the real parts are measured
   param encoder_d = 7.4 mm in 6..10 mm "Volume control hole"
@@ -15,29 +15,29 @@ part "Front panel" {
   param button_d = 12.2 mm in 6..19 mm "Power button hole"
   // rough: the usual height of a rotary control's body, so measure it
   param board_back = 7 mm in 5..12 mm "Space between panel and control board"
-  let mid = 22.8 mm
-  let board_x = 8 mm
+  let mid = 19.8 mm
+  let board_x = 6 mm
 
   sketch plan on xz { outline = rect(width, height, center: [0, height / 2]) }
   panel = extrude(plan, t, down: true)
   // A fine line links the button, light and volume control
-  sketch line_plan on panel.front { line = slot(from: [-40 mm, mid], to: [35 mm, mid], width: 1.2 mm) }
+  sketch line_plan on panel.front { line = slot(from: [-36 mm, mid], to: [33 mm, mid], width: 1.2 mm) }
   line = cut(line_plan, depth: 0.6 mm)
-  encoder_hole = hole(panel.front, at: [35 mm, mid], d: encoder_d)
+  encoder_hole = hole(panel.front, at: [33 mm, mid], d: encoder_d)
   // The light is a small rectangular one
-  sketch led_plan on panel.front { window = rect(led_w, led_h, center: [-20.88 mm, mid]) }
+  sketch led_plan on panel.front { window = rect(led_w, led_h, center: [-22.88 mm, mid]) }
   led_hole = cut(led_plan, depth: t)
-  button_hole = hole(panel.front, at: [-43 mm, mid], d: button_d)
+  button_hole = hole(panel.front, at: [-38 mm, mid], d: button_d)
 
   // Four pillars hold the control board upright behind the panel (seen from behind, so left and right swap)
   sketch pillar_plan on panel.back { pillars = repeat(circle(d: 6 mm), at: [[-board_x + 32 mm, mid - 12 mm], [-board_x - 32 mm, mid - 12 mm], [-board_x + 32 mm, mid + 12 mm], [-board_x - 32 mm, mid + 12 mm]]) }
   pillars = extrude(pillar_plan, board_back)
-  pillar_pilots = hole(pillars.end.near([40 mm, t + board_back, mid + 12 mm]), at: [[-board_x + 32 mm, mid - 12 mm], [-board_x - 32 mm, mid - 12 mm], [-board_x + 32 mm, mid + 12 mm], [-board_x - 32 mm, mid + 12 mm]], d: 2.1 mm, depth: 7 mm)
+  pillar_pilots = hole(pillars.end.near([38 mm, t + board_back, mid + 12 mm]), at: [[-board_x + 32 mm, mid - 12 mm], [-board_x - 32 mm, mid - 12 mm], [-board_x + 32 mm, mid + 12 mm], [-board_x - 32 mm, mid + 12 mm]], d: 2.1 mm, depth: 7 mm)
 
   frame board_seat = place(origin: [board_x, t + board_back, mid], z: [0, 1, 0], x: [1, 0, 0])
   frame foot = place(origin: [0, 0, 0], z: [0, 0, -1])
-  frame knob_seat = place(origin: [35 mm, 0, mid], z: [0, -1, 0])
-  frame led_seat = place(origin: [-20.88 mm, 0, mid], z: [0, -1, 0])
-  frame button_seat = place(origin: [-43 mm, 0, mid], z: [0, -1, 0])
+  frame knob_seat = place(origin: [33 mm, 0, mid], z: [0, -1, 0])
+  frame led_seat = place(origin: [-22.88 mm, 0, mid], z: [0, -1, 0])
+  frame button_seat = place(origin: [-38 mm, 0, mid], z: [0, -1, 0])
   frame print_bed = place(panel.front, at: [0, height / 2])
 }

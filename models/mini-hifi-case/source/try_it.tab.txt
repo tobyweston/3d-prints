@@ -42,7 +42,7 @@
   "cover": {
    "kind": "edge",
    "at": [
-    "63 mm",
+    "52 mm",
     0,
     "25 mm"
    ],
@@ -80,7 +80,7 @@
     "design stays upright"
    ],
    "inputs": [
-    "front.height >= 34 mm"
+    "front.height >= 38 mm"
    ],
    "steps": [
     {
@@ -101,7 +101,7 @@
     "design stays upright"
    ],
    "inputs": [
-    "cover.height >= 38 mm"
+    "cover.height >= 42 mm"
    ],
    "camera": {
     "from": [
@@ -134,7 +134,7 @@
     "design stays upright"
    ],
    "inputs": [
-    "front.height >= 34 mm"
+    "front.height >= 38 mm"
    ],
    "steps": [
     {

@@ -7,7 +7,7 @@ A 70 x 30 mm circuit board that carries the volume knob, power light and ON butt
 
 ![Wiring](photos/wiring-sheet.png)
 
-[How it fits together](photos/how-it-fits-together.png)
+[How it fits together](photos/how-it-fits-together.png). This was drawn with an earlier, larger case, so the spaces around the board are now tighter.
 
 ## Key dimensions
 

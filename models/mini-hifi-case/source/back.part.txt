@@ -5,31 +5,32 @@ part "Back panel" {
   made by print(walls: 3, infill: 20)
   or made by laser, material "Acrylic" (density: 1190 kg/m3)
 
-  param width = 119.2 mm in 100..190 mm "Panel width"
-  param height = 45.4 mm in 34..66 mm "Panel height"
+  param width = 97.2 mm in 95..190 mm "Panel width"
+  param height = 39.4 mm in 38..66 mm "Panel height"
   param t = 3 mm in 2..3.2 mm "Panel thickness"
   // why: sockets follow the order on the amp board, so wires run straight. On this older board RIGHT is beside the power socket
   // rough: hole sizes are guesses until the real parts are bought and measured
   param terminal_d = 8.2 mm in 4..12 mm "Speaker terminal hole"
   param socket_d = 12.2 mm in 8..14 mm "Power socket hole"
-  let mid = 21 mm
+  let mid = 18 mm
 
   sketch plan on xz { outline = rect(width, height, center: [0, height / 2]) }
   panel = extrude(plan, t, down: true)
-  terminal_holes = hole(panel.front, at: row(from: [-12 mm, mid], to: [45 mm, mid], count: 4), d: terminal_d)
-  socket_hole = hole(panel.front, at: [-40 mm, mid], d: socket_d)
+  terminal_holes = hole(panel.front, at: row(from: [-18.5 mm, mid], to: [38.5 mm, mid], count: 4), d: terminal_d)
+  socket_hole = hole(panel.front, at: [-38 mm, mid], d: socket_d)
   // Labels are cut in, so they need no colour change
   sketch label_plan on panel.front {
-    a = text("RIGHT", height: 3.5 mm, font: bold, at: [-2.5 mm, 33 mm], align: center)
-    b = text("LEFT", height: 3.5 mm, font: bold, at: [35.5 mm, 33 mm], align: center)
-    c = text("12-24V DC", height: 3.5 mm, font: bold, at: [-40 mm, 33 mm], align: center)
-    plus = repeat(rect(4 mm, 1 mm) + rect(1 mm, 4 mm), at: [[7 mm, 10 mm], [45 mm, 10 mm]])
-    minus = repeat(rect(4 mm, 1 mm), at: [[-12 mm, 10 mm], [26 mm, 10 mm]])
+    a = text("RIGHT", height: 3.5 mm, font: bold, at: [-9 mm, 29 mm], align: center)
+    b = text("LEFT", height: 3.5 mm, font: bold, at: [29 mm, 29 mm], align: center)
+    c = text("12-24V", height: 3.5 mm, font: bold, at: [-36.5 mm, 29 mm], align: center)
+    d = text("DC", height: 3.5 mm, font: bold, at: [-38 mm, 5 mm], align: center)
+    plus = repeat(rect(4 mm, 1 mm) + rect(1 mm, 4 mm), at: [[0.5 mm, 7.5 mm], [38.5 mm, 7.5 mm]])
+    minus = repeat(rect(4 mm, 1 mm), at: [[-18.5 mm, 7.5 mm], [19.5 mm, 7.5 mm]])
   }
   labels = cut(label_plan, depth: 0.6 mm)
 
   frame foot = place(origin: [0, 0, 0], z: [0, 0, -1])
   frame terminal_seats = axis(terminal_holes, at: panel.front)
-  frame socket_seat = place(origin: [-40 mm, 0, mid], z: [0, -1, 0])
+  frame socket_seat = place(origin: [-38 mm, 0, mid], z: [0, -1, 0])
   frame print_bed = place(panel.front, at: [0, height / 2])
 }

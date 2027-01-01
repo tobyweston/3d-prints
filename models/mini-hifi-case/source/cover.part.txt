@@ -5,9 +5,9 @@ part "Cover" {
   made by print(walls: 3, infill: 20)
   or made by print(process: "SLS"), material "PA12"
 
-  param width = 126 mm in 110..200 mm "Case width"
-  param depth = 130 mm in 120..200 mm "Case depth"
-  param height = 49 mm in 38..70 mm "Cover height"
+  param width = 104 mm in 102..200 mm "Case width"
+  param depth = 116 mm in 114..200 mm "Case depth"
+  param height = 43 mm in 42..70 mm "Cover height"
   param wall = 3 mm in 2..5 mm "Wall thickness"
   param slide = 3.4 mm in 3..4 mm "Panel slot width"
   let inner = width / 2 - wall
@@ -35,13 +35,13 @@ part "Cover" {
   }
   top_rails = extrude(top_plan, wall + 2 mm, down: true)
 
-  // Corner columns take the M3 screws
-  sketch column_plan on xy { columns = repeat(rect(9 mm, 9 mm), at: grid(center: [0, 0], count: [2, 2], step: [width - 14 mm, depth - 25.2 mm])) }
+  // Columns take the M3 screws. They sit beside the amp, clear of the button and power socket
+  sketch column_plan on xy { columns = repeat(rect(9 mm, 9 mm), at: grid(center: [0, 1.5 mm], count: [2, 2], step: [width - 14 mm, 45 mm])) }
   columns = extrude(column_plan, height - 1 mm)
-  screw_pilots = hole(columns.start.near([width / 2 - 7 mm, depth / 2 - 12.6 mm, 0]), at: grid(center: [0, 0], count: [2, 2], step: [width - 14 mm, depth - 25.2 mm]), d: 2.7 mm, depth: 12 mm)
+  screw_pilots = hole(columns.start.near([width / 2 - 7 mm, 24 mm, 0]), at: grid(center: [0, -1.5 mm], count: [2, 2], step: [width - 14 mm, 45 mm]), d: 2.7 mm, depth: 12 mm)
 
   // Warm air leaves through slots over the amp
-  sketch vent_plan on shell_body.top { slots = repeat(slot(from: [0, -27 mm], to: [0, 27 mm], width: 2.4 mm), at: row(from: [-42 mm, 0], to: [42 mm, 0], count: 15)) }
+  sketch vent_plan on shell_body.top { slots = repeat(slot(from: [0, -27 mm], to: [0, 27 mm], width: 2.4 mm), at: row(from: [-36 mm, 0], to: [36 mm, 0], count: 13)) }
   vents = cut(vent_plan, depth: wall)
 
   // Bevelled shoulders print without support
