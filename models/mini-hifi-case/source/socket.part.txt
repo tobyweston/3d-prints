@@ -1,0 +1,15 @@
+partdown 3
+part "DC power socket" {
+  material "ABS"
+  color "#3a3c40"
+  bought
+  // rough: a panel socket for a 5.5 x 2.5 mm plug
+  sketch rim_plan on xy { rim = circle(d: 14.5 mm) }
+  rim = extrude(rim_plan, 2 mm)
+  sketch body_plan on xy { body = circle(d: 12 mm) }
+  body = extrude(body_plan, 18 mm, down: true)
+  bore = hole(rim.top, at: [0, 0], d: 5.8 mm, depth: 11 mm)
+  sketch pin_plan on xy(-9 mm) { pin = circle(d: 2.4 mm) }
+  pin = extrude(pin_plan, 9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

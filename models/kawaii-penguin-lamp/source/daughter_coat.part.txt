@@ -1,0 +1,58 @@
+partdown 3
+part "Daughter coat" {
+  material "PETG"
+  color "#26344f"
+  made by print(walls: 5, infill: 40, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+
+  // The back, hood and crown, as a dome that drops over the body.
+  sketch half on xz { outline = path([0, -8 mm], line([27.9 mm, -8 mm]), spline([[28.55 mm, 4 mm], [28.6 mm, 17 mm], [27.69 mm, 29.23 mm], [26.49 mm, 39.27 mm], [25.69 mm, 47.24 mm], [25.4 mm, 53 mm], [23.79 mm, 63.5 mm], [19.3 mm, 72.5 mm], [13.38 mm, 78.5 mm], [7.11 mm, 81.8 mm], [0 mm, 83 mm]])) }
+  dome = revolve(half, axis: y)
+  // A thick flipper that swings out from the shoulder. Its rounded tip hangs free, just clear of the body.
+  sketch left_flipper_0 on xy(51 mm) { outline = turn(ellipse(4 mm, 7 mm, center: [21 mm, 0]), 211 deg) }
+  sketch left_flipper_1 on xy(46 mm) { outline = turn(ellipse(6 mm, 11 mm, center: [24.2 mm, 0]), 211 deg) }
+  sketch left_flipper_2 on xy(41 mm) { outline = turn(ellipse(7.2 mm, 13.4 mm, center: [26.9 mm, 0]), 211 deg) }
+  sketch left_flipper_3 on xy(36 mm) { outline = turn(ellipse(7.9 mm, 14.4 mm, center: [29.2 mm, 0]), 211 deg) }
+  sketch left_flipper_4 on xy(31 mm) { outline = turn(ellipse(8.2 mm, 14.4 mm, center: [31 mm, 0]), 211 deg) }
+  sketch left_flipper_5 on xy(26 mm) { outline = turn(ellipse(8 mm, 13.2 mm, center: [32.2 mm, 0]), 211 deg) }
+  sketch left_flipper_6 on xy(21.5 mm) { outline = turn(ellipse(7 mm, 10.8 mm, center: [32.8 mm, 0]), 211 deg) }
+  sketch left_flipper_7 on xy(18 mm) { outline = turn(ellipse(5.2 mm, 7.6 mm, center: [32.9 mm, 0]), 211 deg) }
+  left_flipper = loft([left_flipper_0, left_flipper_1, left_flipper_2, left_flipper_3, left_flipper_4, left_flipper_5, left_flipper_6, left_flipper_7], to: [-28.201 mm, -16.945 mm, 15 mm], arrive: [0, 0, -1])
+  // The other flipper, held a little closer.
+  sketch right_flipper_0 on xy(51 mm) { outline = turn(ellipse(4 mm, 7 mm, center: [21 mm, 0]), -14 deg) }
+  sketch right_flipper_1 on xy(46 mm) { outline = turn(ellipse(6 mm, 11 mm, center: [24.2 mm, 0]), -14 deg) }
+  sketch right_flipper_2 on xy(41 mm) { outline = turn(ellipse(7.2 mm, 13.4 mm, center: [26.9 mm, 0]), -14 deg) }
+  sketch right_flipper_3 on xy(36 mm) { outline = turn(ellipse(7.9 mm, 14.4 mm, center: [29.2 mm, 0]), -14 deg) }
+  sketch right_flipper_4 on xy(31 mm) { outline = turn(ellipse(8.2 mm, 14.4 mm, center: [31 mm, 0]), -14 deg) }
+  sketch right_flipper_5 on xy(26 mm) { outline = turn(ellipse(8 mm, 13.2 mm, center: [32.2 mm, 0]), -14 deg) }
+  sketch right_flipper_6 on xy(21.5 mm) { outline = turn(ellipse(7 mm, 10.8 mm, center: [32.8 mm, 0]), -14 deg) }
+  sketch right_flipper_7 on xy(18 mm) { outline = turn(ellipse(5.2 mm, 7.6 mm, center: [32.9 mm, 0]), -14 deg) }
+  right_flipper = loft([right_flipper_0, right_flipper_1, right_flipper_2, right_flipper_3, right_flipper_4, right_flipper_5, right_flipper_6, right_flipper_7], to: [31.923 mm, -7.959 mm, 15 mm], arrive: [0, 0, -1])
+  // Rounded where the flippers leave the body, so they aren't weak there.
+  shoulders = fillet(edges(dome, left_flipper) + edges(dome, right_flipper), 1.75 mm)
+  // Hollow to fit the body with 0.4 to spare. The roof slopes, so it prints without supports.
+  sketch hollow_plan on xz { outline = path([0, -16 mm], line([26.6 mm, -16 mm]), line([26.6 mm, 17 mm]), spline([[25.7 mm, 29.04 mm], [24.5 mm, 39.04 mm], [23.7 mm, 47.03 mm], [23.4 mm, 53.04 mm], [22.56 mm, 59.36 mm], [19.94 mm, 65.8 mm]]), line([6.5 mm, 77 mm]), line([0, 77 mm])) }
+  hollow = cut(hollow_plan, axis: y)
+  // The open front, for the face and belly.
+  sketch opening_plan on xz(90 mm) { opening = path([-16.7 mm, -20 mm], line([16.7 mm, -20 mm]), line([16.7 mm, -1 mm]), spline([[18 mm, 7 mm], [19.2 mm, 14 mm], [19.9 mm, 23 mm], [19.3 mm, 31 mm], [17.8 mm, 39 mm], [16.9 mm, 45.5 mm], [17.8 mm, 50 mm], [18.9 mm, 55 mm], [17.9 mm, 60 mm], [14.4 mm, 63.7 mm], [10 mm, 65.2 mm], [7.2 mm, 64.7 mm], [5.2 mm, 63 mm], [3.8 mm, 60 mm], [2.9 mm, 57.3 mm], [2.4 mm, 55 mm], [0 mm, 54 mm], [-2.4 mm, 55 mm], [-2.9 mm, 57.3 mm], [-3.8 mm, 60 mm], [-5.2 mm, 63 mm], [-7.2 mm, 64.7 mm], [-10 mm, 65.2 mm], [-14.4 mm, 63.7 mm], [-17.9 mm, 60 mm], [-18.9 mm, 55 mm], [-17.8 mm, 50 mm], [-16.9 mm, 45.5 mm], [-17.8 mm, 39 mm], [-19.3 mm, 31 mm], [-19.9 mm, 23 mm], [-19.2 mm, 14 mm], [-18 mm, 7 mm], [-16.7 mm, -1 mm]])) }
+  opening = cut(opening_plan, depth: 90 mm)
+  // The navy comes right down to the beak and curves over it, with a hair's gap.
+  sketch over_beak_plan on xz(90 mm) { over_beak = spline([[4.600 mm, 53.000 mm], [4.405 mm, 53.646 mm], [3.843 mm, 54.472 mm], [2.983 mm, 55.269 mm], [1.934 mm, 55.924 mm], [0.849 mm, 56.352 mm], [0.000 mm, 56.500 mm], [-0.849 mm, 56.352 mm], [-1.934 mm, 55.924 mm], [-2.983 mm, 55.269 mm], [-3.843 mm, 54.472 mm], [-4.405 mm, 53.646 mm], [-4.600 mm, 53.000 mm], [-4.405 mm, 52.354 mm], [-3.843 mm, 51.528 mm], [-2.983 mm, 50.731 mm], [-1.934 mm, 50.076 mm], [-0.849 mm, 49.648 mm], [0.000 mm, 49.500 mm], [0.849 mm, 49.648 mm], [1.934 mm, 50.076 mm], [2.983 mm, 50.731 mm], [3.843 mm, 51.528 mm], [4.405 mm, 52.354 mm]]) }
+  over_beak = cut(over_beak_plan, depth: 90 mm)
+  // The screw through the body's arch bites in here.
+  sketch pilot_plan on xy(81.2 mm) { pilot = circle(d: 2.6 mm) }
+  pilot = cut(pilot_plan, depth: 6.2 mm)
+  // Cut level with the ice, though the coat leans.
+  frame level = place(origin: [0.6918 mm, -0.0751 mm, 4.9513 mm], z: [0.138361, -0.015015, 0.990268], x: [0.990381, 0.001044, -0.138361])
+  sketch level_plan on level { all = rect(200 mm, 200 mm) }
+  level_cut = cut(level_plan, depth: 60 mm)
+  // Fits the tab on the body.
+  frame back = place(origin: [0.6918 mm, -0.0751 mm, 4.9513 mm], z: [-0.001044, -0.999887, -0.015015], x: [0.990381, 0.001044, -0.138361])
+  sketch notch_plan on back { notch = rect(6.8 mm, 8.8 mm) }
+  notch = cut(notch_plan, depth: 60 mm)
+  // Slots at the back of the head let warm air out. No eye or beak fits through.
+  sketch vent_plan on xz { vents = rect(2.4 mm, 5 mm, center: [-4.5 mm, 70.5 mm], corner: 1.1 mm) + rect(2.4 mm, 5 mm, center: [0 mm, 70.5 mm], corner: 1.1 mm) + rect(2.4 mm, 5 mm, center: [4.5 mm, 70.5 mm], corner: 1.1 mm) }
+  vents = cut(vent_plan, depth: 60 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0.6918 mm, -0.0751 mm, 4.9513 mm], z: [-0.138361, 0.015015, -0.990268], x: [0.990381, 0.001044, -0.138361])
+}

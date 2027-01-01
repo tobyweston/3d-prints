@@ -1,0 +1,29 @@
+partdown 3
+part "DigiAMP+ board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2a2c30"
+  bought
+  // rough: outline and connector places are from the maker's drawing; heights come from photos
+  sketch plan on xy { outline = rect(65 mm, 57 mm, center: [0, 28.5 mm], corner: 3 mm) - repeat(circle(d: 2.7 mm), at: [[-29 mm, 3.5 mm], [29 mm, 3.5 mm], [-29 mm, 52.5 mm], [29 mm, 52.5 mm]]) }
+  board = extrude(plan, 1.6 mm)
+  sketch parts_plan on board.top {
+    jack = rect(9 mm, 14.5 mm, center: [18.7 mm, 50.75 mm])
+    left_screws = rect(10.5 mm, 7.6 mm, center: [2.3 mm, 53.2 mm])
+    right_screws = rect(10.5 mm, 7.6 mm, center: [-17 mm, 53.2 mm])
+  }
+  parts = extrude(parts_plan, 11 mm)
+  // rough: the 2 x 5 control header with its ribbon plug, which are the tallest thing here
+  sketch plug_plan on board.top { plugs = rect(17.5 mm, 6 mm, center: [-11.5 mm, 10.5 mm]) }
+  plugs = extrude(plug_plan, 16.5 mm)
+  sketch coil_plan on board.top {
+    coil_a = rect(11.7 mm, 10.4 mm, center: [-0.4 mm, 35 mm])
+    coil_b = rect(11.7 mm, 10.4 mm, center: [-14.8 mm, 35 mm])
+  }
+  coils = extrude(coil_plan, 10.3 mm)
+  sketch cap_plan on board.top {
+    cap_a = circle(d: 7.7 mm, center: [11.5 mm, 24.8 mm])
+    cap_b = circle(d: 7.7 mm, center: [-25 mm, 30.2 mm])
+  }
+  caps = extrude(cap_plan, 12.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

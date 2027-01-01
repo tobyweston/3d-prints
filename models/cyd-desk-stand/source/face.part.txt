@@ -1,0 +1,75 @@
+partdown 3
+part "Slim shell" {
+  material "PETG"
+  color "#232427"
+  made by print(walls: 3, infill: 20, supports: false)
+  or made by print(walls: 3, infill: 20), material "PLA"
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: the board can sit either way up, so the USB end can face right (0) or left (1). Left matches how the software already shows the picture.
+  param usb_left: count = 1 in 0..1 "USB ports on the left (0 no, 1 yes)"
+  param window_w = 60 mm in 58..63 mm "Window width"
+  param window_h = 45.6 mm in 44..48 mm "Window height"
+
+  // why: the board's USB end sits 2.3 mm off center, so the picture is centered. This width leaves 5 mm beside the sockets, for a flat ribbon cable whose plug head is 2 mm thick and which needs room to turn. An ordinary angled plug needs about 112 mm.
+  param width = 104 mm in 102..118 mm "Width"
+  let height = 58 mm
+  let wall = 2 mm
+  let face_t = 1.6 mm
+  let inner = width / 2 - wall
+  // Depths are measured back from the front face
+  // why: the tallest part on the board's back reaches 13.4 mm, by someone else's caliper measurements.
+  let cover_front = 13.7 mm
+  // why: the back is thick enough to hide a 2 mm deep channel for the cable.
+  let cover_back = 16.6 mm
+  let s = 1 - 2 * usb_left
+  // why: the lit picture is 2.3 mm off the board's middle, so the board is shifted to center the picture in the front.
+  let board_x = 2.3 mm * s
+  let board_y = height / 2
+  // why: 0.4 to 1 mm of air over the glass, because pressure on a resistive screen reads as a touch.
+  let boss_h = 4.6 mm
+  let corner_r = 9 mm
+  // why: the front edge is a 5 mm curve with its first 0.6 mm trimmed, so it prints face down without supports.
+  let soft = 5 mm
+  let trim = 0.6 mm
+  // Tongues on the stand that slot into the bottom wall
+  let tongue_front = 9.4 mm
+  let tongue_back = 11.4 mm
+  let tongue_w = 18 mm
+
+  let w2 = width / 2 + trim
+  sketch front_plan on xy(trim) { outline = polygon([[-w2, 0], [w2, 0], [w2, height + trim], [-w2, height + trim]], corner: [0, 0, corner_r + trim, corner_r + trim]) }
+  body = extrude(front_plan, cover_front + trim, down: true)
+  soft_edge = fillet(edges(body.top, body.side(edge[1])) + edges(body.top, body.side(edge[2])) + edges(body.top, body.side(edge[3])), soft)
+  flat_front = cut(above: xy)
+  sketch outline_plan on xy { outline = rect(width, height, center: [0, height / 2], corner: [0, 0, corner_r, corner_r]) }
+  true_outline = cut(outline_plan, outside: true, both: true)
+
+  // Room for the board
+  sketch room_plan on xy(-face_t) { room = rect(2 * inner, height - 2 * wall, center: [0, height / 2], corner: [1 mm, 1 mm, 7 mm, 7 mm]) }
+  room = cut(room_plan, depth: 30 mm)
+
+  // A thinner side wall beside the USB sockets, which gives the plug 0.8 mm more room
+  let plug_room = 0.8 mm
+  sketch plug_plan on xy(-5.4 mm) { plug_space = rect(plug_room + 1 mm, 25 mm, center: [s * (inner + plug_room / 2 - 0.5 mm), board_y - s * 6.5 mm]) }
+  plug_space = cut(plug_plan, depth: 30 mm)
+
+  // Slots in the bottom wall that the stand's tongues slide up into
+  sketch slot_plan on xz { slots = repeat(rect(tongue_w + 0.6 mm, tongue_back - tongue_front + 0.4 mm, center: [0, -(tongue_front + tongue_back) / 2]), at: row(from: [-30 mm, 0], to: [30 mm, 0], count: 3)) }
+  tongue_slots = cut(slot_plan, both: true, depth: 2 * wall + 1 mm)
+
+  // Window over the lit part of the screen, flared so a fingertip reaches its edges
+  sketch window_plan on xy { window = rect(window_w, window_h, center: [0, board_y], corner: 1.5 mm) }
+  window = cut(window_plan)
+  window_flare = chamfer(edges(window.walls, flat_front.floor), 0.9 mm)
+
+  // Posts that the board screws onto
+  sketch boss_plan on xy(-face_t + 0.3 mm) { bosses = repeat(circle(d: 6.4 mm), at: grid(center: [board_x, board_y], count: [2, 2], step: [78 mm, 42 mm])) }
+  bosses = extrude(boss_plan, boss_h + 0.3 mm, down: true)
+  // why: the holes stop 1.2 mm short of the front, so the screws stay hidden.
+  board_pilots = hole(bosses.end, at: grid(center: [board_x, -board_y], count: [2, 2], step: [78 mm, 42 mm]), d: 2.5 mm, depth: 5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board_seat = place(origin: [board_x, board_y, -face_t - boss_h], z: [0, 0, 1], x: [s, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,124 @@
+partdown 3
+part "Curved stand" {
+  use shell_part = part("face.part")
+  material "PETG"
+  color "#232427"
+  made by print(walls: 3, infill: 20, supports: false)
+  or made by print(walls: 3, infill: 20), material "PLA"
+  or made by print(process: "SLS"), material "PA12"
+
+  param lean = 38 deg in 32..46 deg "Lean back"
+  // why: a shorter foot lets a tap at the top of the screen tip it over backwards.
+  param reach = 88 mm in 80..105 mm "Foot length"
+  param bend = 8 mm in 6..10 mm "Radius of the front curve"
+
+  let width = shell_part.width
+  let wf = shell_part.cover_front
+  let wb = shell_part.cover_back
+  let height = shell_part.height
+  let trim = shell_part.trim
+  let foot_t = 3.6 mm
+  // How far up the front's line the shell starts, just above the curve
+  let start = bend * tan(45 deg + lean / 2) + 0.3 mm
+  let oy = start * sin(lean)
+  let oz = start * cos(lean)
+  // Turns a place on the panel (up it, back from its front) into desk axes
+  let at_panel = formula(u, w, is: [oy + u * sin(lean) + w * cos(lean), oz + u * cos(lean) - w * sin(lean)])
+  let knee_u = (wb * sin(lean) + foot_t - oz) / cos(lean)
+  let pivot = at_panel(0 mm, 0 mm)
+  let zero = at_panel(0 mm, wb)
+  frame front_face = place(origin: [0, pivot[0], pivot[1]], z: [0, -cos(lean), sin(lean)], x: [1, 0, 0])
+  frame rear = place(origin: [0, zero[0], zero[1]], z: [0, cos(lean), -sin(lean)], x: [1, 0, 0])
+
+  // A block whose front and bottom side edges are soft, which carries on the shell's own soft edges
+  sketch block_plan on yz { block = polygon([at_panel(height + 8 mm, -trim), [-trim * (1 + sin(lean)) / cos(lean), -trim], [reach + 5 mm, -trim], [reach + 5 mm, 90 mm]], corner: [0, bend + trim, 0, 0]) }
+  block = extrude(block_plan, width + 2 * trim, both: true)
+  soft_edges = fillet(edges(block.side(edge[0]), block.end) + edges(block.side(edge[0]), block.start), shell_part.soft)
+  // One curved outline is cut from it: the front, the foot, and the back that closes the shell
+  sketch sheet_plan on yz {
+    sheet = polygon([at_panel(height, wf), at_panel(0 mm, wf), at_panel(0 mm, 0 mm), [0, 0], [reach, 0], [reach, foot_t], at_panel(knee_u, wb), at_panel(height, wb)], corner: [0, 0, 0, bend, 1.5 mm, 1.5 mm, 6 mm, 0])
+  }
+  true_profile = cut(sheet_plan, outside: true, both: true)
+  trim_right = cut(above: yz(width / 2))
+  trim_left = cut(below: yz(-width / 2))
+
+  // Hammered band along the curved bottom front edge: shallow round dents, each at its own place, size and depth
+  // why: they stop just below the shell, so the join stays a clean line, and they fade out at the soft side edges.
+  let nose_y = bend * tan(45 deg + lean / 2)
+  // A dent's ball: across the stand, up around the curve from the desk, the ball's radius, and how deep it bites
+  let dent = formula(x, up, r, bite, is: [x, nose_y - sin(up) * (bend + r - bite), bend - cos(up) * (bend + r - bite)])
+  let dents_10 = [dent(-50.5 mm, 107 deg, 10 mm, 0.79 mm), dent(-45.1 mm, 102 deg, 10 mm, 0.77 mm), dent(-39.4 mm, 103 deg, 10 mm, 0.75 mm), dent(-33.4 mm, 102 deg, 10 mm, 0.76 mm), dent(-22.9 mm, 101 deg, 10 mm, 0.75 mm), dent(-17.6 mm, 103 deg, 10 mm, 0.79 mm), dent(-39.2 mm, 90 deg, 10 mm, 0.8 mm), dent(-19.9 mm, 89 deg, 10 mm, 0.82 mm), dent(-1.1 mm, 86 deg, 10 mm, 0.8 mm), dent(10.7 mm, 86 deg, 10 mm, 0.86 mm), dent(17.9 mm, 86 deg, 10 mm, 1.01 mm), dent(-50.2 mm, 58 deg, 10 mm, 0.93 mm), dent(-25.0 mm, 62 deg, 10 mm, 0.99 mm), dent(21.2 mm, 65 deg, 10 mm, 0.94 mm), dent(34.9 mm, 55 deg, 10 mm, 1.05 mm), dent(-27.1 mm, 39 deg, 10 mm, 0.94 mm), dent(-14.3 mm, 35 deg, 10 mm, 0.79 mm), dent(-8.3 mm, 36 deg, 10 mm, 0.99 mm), dent(36.4 mm, 38 deg, 10 mm, 0.83 mm), dent(49.0 mm, 34 deg, 10 mm, 1.04 mm)]
+  let dents_14 = [dent(-6.1 mm, 107 deg, 14 mm, 0.62 mm), dent(0.2 mm, 105 deg, 14 mm, 0.72 mm), dent(11.9 mm, 104 deg, 14 mm, 0.77 mm), dent(18.1 mm, 101 deg, 14 mm, 0.7 mm), dent(-46.7 mm, 81 deg, 14 mm, 0.94 mm), dent(-27.4 mm, 86 deg, 14 mm, 1.03 mm), dent(-12.5 mm, 81 deg, 14 mm, 1.0 mm), dent(-7.2 mm, 88 deg, 14 mm, 0.86 mm), dent(5.2 mm, 78 deg, 14 mm, 0.88 mm), dent(24.9 mm, 88 deg, 14 mm, 0.85 mm), dent(-43.3 mm, 62 deg, 14 mm, 0.88 mm), dent(-37.7 mm, 54 deg, 14 mm, 0.81 mm), dent(-18.3 mm, 60 deg, 14 mm, 0.96 mm), dent(-1.6 mm, 62 deg, 14 mm, 0.91 mm), dent(3.4 mm, 65 deg, 14 mm, 0.84 mm), dent(10.4 mm, 54 deg, 14 mm, 0.97 mm), dent(27.8 mm, 59 deg, 14 mm, 0.87 mm), dent(47.3 mm, 59 deg, 14 mm, 0.76 mm), dent(-46.3 mm, 32 deg, 14 mm, 0.88 mm), dent(-34.2 mm, 41 deg, 14 mm, 1.0 mm), dent(-20.7 mm, 38 deg, 14 mm, 0.88 mm), dent(-1.2 mm, 39 deg, 14 mm, 0.97 mm), dent(5.9 mm, 32 deg, 14 mm, 0.83 mm), dent(24.9 mm, 37 deg, 14 mm, 0.92 mm), dent(42.1 mm, 30 deg, 14 mm, 0.81 mm)]
+  let dents_20 = [dent(-28.0 mm, 103 deg, 20 mm, 0.68 mm), dent(-11.1 mm, 103 deg, 20 mm, 0.66 mm), dent(7.1 mm, 99 deg, 20 mm, 0.69 mm), dent(24.0 mm, 105 deg, 20 mm, 0.63 mm), dent(30.7 mm, 104 deg, 20 mm, 0.64 mm), dent(37.4 mm, 101 deg, 20 mm, 0.62 mm), dent(44.2 mm, 106 deg, 20 mm, 0.69 mm), dent(49.5 mm, 99 deg, 20 mm, 0.73 mm), dent(-32.6 mm, 89 deg, 20 mm, 0.93 mm), dent(31.6 mm, 80 deg, 20 mm, 0.82 mm), dent(37.5 mm, 79 deg, 20 mm, 0.83 mm), dent(44.9 mm, 86 deg, 20 mm, 0.86 mm), dent(-32.3 mm, 57 deg, 20 mm, 0.92 mm), dent(-12.3 mm, 54 deg, 20 mm, 0.9 mm), dent(-7.1 mm, 55 deg, 20 mm, 0.99 mm), dent(15.5 mm, 58 deg, 20 mm, 1.0 mm), dent(41.6 mm, 57 deg, 20 mm, 0.86 mm), dent(-40.4 mm, 40 deg, 20 mm, 0.76 mm), dent(11.4 mm, 41 deg, 20 mm, 0.91 mm), dent(19.1 mm, 35 deg, 20 mm, 0.76 mm), dent(30.7 mm, 40 deg, 20 mm, 0.9 mm)]
+  frame ball_10 = place(origin: dents_10[0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch ball_10_plan on ball_10 { half = path([0, -10 mm], arc([0, 10 mm], radius: 10 mm, way: ccw)) }
+  hammered_10 = cut(ball_10_plan, axis: y)
+  hammered_10_all = repeat(hammered_10, at: dents_10)
+  frame ball_14 = place(origin: dents_14[0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch ball_14_plan on ball_14 { half = path([0, -14 mm], arc([0, 14 mm], radius: 14 mm, way: ccw)) }
+  hammered_14 = cut(ball_14_plan, axis: y)
+  hammered_14_all = repeat(hammered_14, at: dents_14)
+  frame ball_20 = place(origin: dents_20[0], z: [0, 1, 0], x: [1, 0, 0])
+  sketch ball_20_plan on ball_20 { half = path([0, -20 mm], arc([0, 20 mm], radius: 20 mm, way: ccw)) }
+  hammered_20 = cut(ball_20_plan, axis: y)
+  hammered_20_all = repeat(hammered_20, at: dents_20)
+
+  // Rounds the foot's back corners, and the top corners to match the shell
+  sketch foot_outline on xy { foot = polygon([[-width / 2, -60 mm], [width / 2, -60 mm], [width / 2, reach], [-width / 2, reach]], corner: [0, 0, 12 mm, 12 mm]) }
+  foot_corners = cut(foot_outline, outside: true, both: true)
+  sketch top_outline on front_face { outline = polygon([[-width / 2, -150 mm], [width / 2, -150 mm], [width / 2, height], [-width / 2, height]], corner: [0, 0, shell_part.corner_r, shell_part.corner_r]) }
+  top_corners = cut(top_outline, outside: true, both: true)
+
+  // Tongues that hold the bottom of the shell, so it needs no screws there
+  // why: their ends slope, so they print without supports.
+  let half_t = shell_part.tongue_w / 2
+  frame tongue_face = place(origin: [0, at_panel(0 mm, shell_part.tongue_front)[0], at_panel(0 mm, shell_part.tongue_front)[1]], z: [0, cos(lean), -sin(lean)], x: [1, 0, 0])
+  sketch tongue_plan on tongue_face { tongues = repeat(polygon([[-half_t, 0.5 mm], [half_t, 0.5 mm], [half_t, 0], [half_t - 3.4 mm, -3 mm], [-half_t + 3.4 mm, -3 mm], [-half_t, 0]]), at: row(from: [-30 mm, 0], to: [30 mm, 0], count: 3)) }
+  tongues = extrude(tongue_plan, shell_part.tongue_back - shell_part.tongue_front)
+
+  // Two sleeves that clamp the top of the board, each with one long screw through it
+  let sleeve = wf - shell_part.face_t - shell_part.boss_h - 1.6 mm - 0.1 mm
+  let top_u = shell_part.board_y + 21 mm
+  let high = at_panel(top_u, wb)
+  let mid_x = shell_part.board_x
+  frame sleeve_top = place(origin: [0, at_panel(top_u, 0 mm)[0], at_panel(top_u, 0 mm)[1]], z: [0, sin(lean), cos(lean)], x: [1, 0, 0])
+  sketch sleeve_plan on sleeve_top { sleeves = repeat(polygon([[-3.4 mm, wf + 0.3 mm], [-3.4 mm, wf - sleeve], [3.4 mm, wf - sleeve], [3.4 mm + sleeve + 0.3 mm, wf + 0.3 mm]]), at: [[mid_x + 39 mm, 0], [mid_x - 39 mm, 0]]) }
+  sleeves = extrude(sleeve_plan, 6.8 mm, both: true)
+  back_screws = hole(true_profile.wall(sheet.edge[6]), at: [[mid_x + 39 mm, high[0], high[1]], [mid_x - 39 mm, high[0], high[1]]], d: 3.4 mm, depth: 10 mm, counterbore_d: 6.4 mm, counterbore_depth: 1.7 mm)
+
+  // Channel inside the back, for a flat ribbon cable from the micro-USB socket to the middle
+  param ribbon = 5.2 mm in 5..10 mm "Cable width"
+  let side = shell_part.s
+  let run_u = shell_part.board_y - side * 11 mm
+  let half_run = ribbon / 2 + 1.4 mm
+  let run_end = width / 2 - 1.5 mm
+  frame inner_face = place(origin: [0, at_panel(0 mm, wf)[0], at_panel(0 mm, wf)[1]], z: [0, -cos(lean), sin(lean)], x: [1, 0, 0])
+  sketch channel_plan on inner_face { channel = rect(run_end + 3 mm, 2 * half_run, center: [side * (run_end - 3 mm) / 2, run_u]) }
+  channel = cut(channel_plan, depth: 1.9 mm)
+  // Two clips, whose lips hold the cable's edges. Tuck one edge in, then the other.
+  // why: the lips' ends slope, so they print without supports.
+  let lip = 1.8 mm
+  sketch clip_plan on inner_face {
+    lower = repeat(polygon([[-6 mm, run_u - half_run - 0.5 mm], [6 mm, run_u - half_run - 0.5 mm], [6 mm - lip, run_u - half_run + lip], [-6 mm + lip, run_u - half_run + lip]]), at: [[side * 15 mm, 0], [side * 31 mm, 0]])
+    upper = repeat(polygon([[-6 mm, run_u + half_run + 0.5 mm], [-6 mm + lip, run_u + half_run - lip], [6 mm - lip, run_u + half_run - lip], [6 mm, run_u + half_run + 0.5 mm]]), at: [[side * 15 mm, 0], [side * 31 mm, 0]])
+  }
+  clips = extrude(clip_plan, 0.7 mm, down: true)
+  // Exit in the middle of the back, big enough to feed the cable's other micro-USB end through
+  param exit_h = 12.5 mm in 12..19 mm "Cable exit height"
+  sketch exit_plan on rear { exit = rect(8 mm, exit_h, center: [0, -run_u], corner: 2.5 mm) }
+  cable_exit = cut(exit_plan, depth: 4 mm)
+
+  // Vents let warm air out of the back
+  sketch vent_plan on rear { vents = repeat(slot(from: [-9 mm, 0], to: [9 mm, 0], width: 2.4 mm), at: grid(center: [0, -25 mm], count: [2, 4], step: [32 mm, 5 mm])) }
+  vents = cut(vent_plan, depth: 4 mm)
+
+  // Recesses for 10 mm stick-on rubber feet, which stop it sliding when tapped
+  let foot_front = start + 7 mm
+  feet = hole(true_profile.wall(sheet.edge[3]), at: [[38 mm, -foot_front], [-38 mm, -foot_front], [38 mm, -(reach - 8 mm)], [-38 mm, -(reach - 8 mm)]], d: 10.5 mm, depth: 0.8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(back_screws, at: back_screws[0].counterbore_floor)
+  frame foot_seats = axis(feet, at: feet[0].floor)
+  // why: on its side, the layers follow the curve, which makes the bend much stronger and needs no supports.
+  frame print_bed = place(trim_right.floor, at: [20 mm, 20 mm])
+}

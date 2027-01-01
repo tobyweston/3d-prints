@@ -1,0 +1,11 @@
+partdown 3
+part "USB end fit test" {
+  material "PETG"
+  color "#232427"
+  made by print(walls: 3, infill: 20, supports: false)
+  // why: this is the USB end of the shell, so the board's holes, the screws and the slot for the stand can be tried before the long print.
+  use shell_part = part("face.part")
+  piece = import(shell_part)
+  keep_usb_end = cut(above: yz(-20 mm))
+  frame print_bed = place(origin: [-40 mm, 20 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

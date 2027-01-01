@@ -1,0 +1,15 @@
+partdown 3
+part "LED Lamp Kit 001" {
+  use floor = part("floor.part")
+  material "Assorted" (density: 2000 kg/m3)
+  color "#fbf6e6"
+  bought
+  designation "Bambu Lab LED Lamp Kit 001 (MH001), 5 V USB"
+  mass 57 g
+
+  // rough: a plain puck of the size on Bambu's store page. Its cable isn't drawn.
+  sketch puck_plan on xy { rim = circle(d: floor.puck_d) }
+  puck = extrude(puck_plan, floor.puck_h)
+  rim = fillet(edges(puck.top), 1.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

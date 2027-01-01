@@ -1,0 +1,28 @@
+partdown 3
+part "Mummy feet" {
+  material "PETG"
+  color "#f08a24"
+  made by print(walls: 4, infill: 30, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Six chubby toes that melt into two soft feet, fanned out a little. They are widest where they meet the ice.
+  let toe = formula(side, a, b, is: limb([[side * 17 mm, -38.5 mm, 0.4 mm], [side * 17 mm + a, b, 0.4 mm]], d: [[12.5 mm, 12.5 mm, 17 mm], [10.8 mm, 10.8 mm, 14.6 mm]], blend: 3 mm))
+  feet = sculpt([toe(1, -9.3 mm, -49.8 mm), toe(1, 0 mm, -53.6 mm), toe(1, 9.3 mm, -49.8 mm), toe(-1, -9.3 mm, -49.8 mm), toe(-1, 0 mm, -53.6 mm), toe(-1, 9.3 mm, -49.8 mm)], blend: 3 mm, detail: 0.3 mm)
+  // Flat, just above the ice.
+  flat = cut(below: xy(0.1 mm))
+  // Room for the leaning body.
+  frame leaning = place(origin: [0, 0, 0], z: [-0.002281, -0.998777, -0.049385], x: [0.995745, 0.002281, -0.092127])
+  sketch belly_plan on leaning { outline = path([0, -5 mm], line([36.4 mm, -5 mm]), line([38 mm, 0 mm]), line([41.75 mm, 5 mm]), line([43.25 mm, 12 mm]), line([43.75 mm, 24 mm]), line([0, 24 mm])) }
+  belly = cut(belly_plan, axis: y)
+  // A strip and soles that sink 1.4 into the ice, hidden below the toes.
+  sketch feet_plan on xy(-1.4 mm) { outline = round(slot(from: [17 mm, -38 mm], to: [8 mm, -51 mm], width: 9 mm) + slot(from: [17 mm, -38 mm], to: [17 mm, -54.5 mm], width: 9 mm) + slot(from: [17 mm, -38 mm], to: [26 mm, -51 mm], width: 9 mm), 1.6 mm) + round(slot(from: [-17 mm, -38 mm], to: [-8 mm, -51 mm], width: 9 mm) + slot(from: [-17 mm, -38 mm], to: [-17 mm, -54.5 mm], width: 9 mm) + slot(from: [-17 mm, -38 mm], to: [-26 mm, -51 mm], width: 9 mm), 1.6 mm) + ((circle(r: 39.5 mm) - circle(r: 33.8 mm)) & rect(38 mm, 60 mm, center: [0, -50.35 mm])) }
+  soles = extrude(feet_plan, 1.7 mm)
+  // The body's level foot sits on this strip and clamps it to the ice.
+  sketch seat_plan on xz { outline = path([0, -5 mm], line([33.4 mm, -5 mm]), line([33.4 mm, -2 mm]), line([35.3 mm, -0.1 mm]), line([38 mm, -0.1 mm]), line([38.8 mm, 0.5 mm]), line([0, 0.5 mm])) }
+  seat = cut(seat_plan, axis: y)
+  // Two screws come up from under the ice and grip in here.
+  sketch pilot_plan on xy(3.9 mm) { pilots = circle(d: 2.6 mm, center: [17 mm, -48 mm]) + circle(d: 2.6 mm, center: [-17 mm, -48 mm]) }
+  pilots = cut(pilot_plan, depth: 7.9 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, -1.4 mm], z: [0, 0, -1])
+}

@@ -1,0 +1,52 @@
+partdown 3
+part "Cover" {
+  material "PETG"
+  color "#8b8f94"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param width = 126 mm in 110..200 mm "Case width"
+  param depth = 130 mm in 120..200 mm "Case depth"
+  param height = 49 mm in 38..70 mm "Cover height"
+  param wall = 3 mm in 2..5 mm "Wall thickness"
+  param slide = 3.4 mm in 3..4 mm "Panel slot width"
+  let inner = width / 2 - wall
+
+  // Top and two side walls, open at the front and back
+  sketch section on xz { outline = rect(width, height, center: [0, height / 2]) - rect(2 * inner, height - wall, center: [0, (height - wall) / 2]) }
+  shell_body = extrude(section, depth, both: true)
+
+  // Frames around each panel, with a slot behind them
+  sketch rail_plan on xy {
+    left_f = rect(4 mm, 3 mm, center: [-inner + 1 mm, -depth / 2 + 1.5 mm])
+    left_fi = rect(4 mm, 2 mm, center: [-inner + 1 mm, -depth / 2 + 4 mm + slide])
+    left_b = rect(4 mm, 3 mm, center: [-inner + 1 mm, depth / 2 - 1.5 mm])
+    left_bi = rect(4 mm, 2 mm, center: [-inner + 1 mm, depth / 2 - 4 mm - slide])
+    outline = left_f + left_fi + left_b + left_bi
+    both_sides = outline + mirror(outline, across: y)
+  }
+  rails_up = extrude(rail_plan, height - 1 mm)
+  // The top edge of each frame
+  sketch top_plan on xy(height - 1 mm) {
+    front_out = rect(2 * inner, 3 mm, center: [0, -depth / 2 + 1.5 mm])
+    back_out = rect(2 * inner, 3 mm, center: [0, depth / 2 - 1.5 mm])
+    front_in = rect(2 * inner, 2 mm, center: [0, -depth / 2 + 4 mm + slide])
+    back_in = rect(2 * inner, 2 mm, center: [0, depth / 2 - 4 mm - slide])
+  }
+  top_rails = extrude(top_plan, wall + 2 mm, down: true)
+
+  // Corner columns take the M3 screws
+  sketch column_plan on xy { columns = repeat(rect(9 mm, 9 mm), at: grid(center: [0, 0], count: [2, 2], step: [width - 14 mm, depth - 25.2 mm])) }
+  columns = extrude(column_plan, height - 1 mm)
+  screw_pilots = hole(columns.start.near([width / 2 - 7 mm, depth / 2 - 12.6 mm, 0]), at: grid(center: [0, 0], count: [2, 2], step: [width - 14 mm, depth - 25.2 mm]), d: 2.7 mm, depth: 12 mm)
+
+  // Warm air leaves through slots over the amp
+  sketch vent_plan on shell_body.top { slots = repeat(slot(from: [0, -27 mm], to: [0, 27 mm], width: 2.4 mm), at: row(from: [-42 mm, 0], to: [42 mm, 0], count: 15)) }
+  vents = cut(vent_plan, depth: wall)
+
+  // Bevelled shoulders print without support
+  shoulders = chamfer(edges(shell_body.top, shell_body.left + shell_body.right), 3 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1])
+  frame print_bed = place(shell_body.top, at: [0, 0])
+}

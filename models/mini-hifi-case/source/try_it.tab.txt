@@ -1,0 +1,161 @@
+{
+ "title": "Try it",
+ "about": "A 3 N press slides the case, because it is light. The glow is only drawn. Nothing here has been printed or heat tested.",
+ "show": "world",
+ "format": "4.163",
+ "physics": 8,
+ "result": "simulated",
+ "place": "desk",
+ "design": {
+  "hollow": [
+   "base",
+   "cover"
+  ]
+ },
+ "grips": {
+  "button": {
+   "kind": "finger",
+   "at": [
+    0,
+    0,
+    "2.7 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  },
+  "knob": {
+   "kind": "claw",
+   "at": [
+    0,
+    0,
+    "12 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  },
+  "cover": {
+   "kind": "edge",
+   "at": [
+    "63 mm",
+    0,
+    "25 mm"
+   ],
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "thumb": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "-28 deg",
+   "12 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "25 mm"
+  ],
+  "span": "330 mm"
+ },
+ "scenes": [
+  {
+   "title": "Turn it up",
+   "duration": "4 s",
+   "expect": [
+    "joint of volume over 80 deg",
+    "travel of design under 5 mm",
+    "design stays upright"
+   ],
+   "inputs": [
+    "front.height >= 34 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "2 s",
+     "drive": "volume",
+     "to": "100 deg",
+     "grip": "knob",
+     "button": "Turn it up"
+    }
+   ]
+  },
+  {
+   "title": "Look inside",
+   "duration": "5 s",
+   "expect": [
+    "joint of lift over 50 mm",
+    "design stays upright"
+   ],
+   "inputs": [
+    "cover.height >= 38 mm"
+   ],
+   "camera": {
+    "from": [
+     "-35 deg",
+     "18 deg"
+    ],
+    "at": [
+     0,
+     0,
+     "50 mm"
+    ],
+    "span": "380 mm"
+   },
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "2 s",
+     "drive": "lift",
+     "to": "68 mm",
+     "hold": "999 s",
+     "button": "Lift the cover"
+    }
+   ]
+  },
+  {
+   "title": "Press the button",
+   "duration": "3 s",
+   "expect": [
+    "travel of design over 20 mm",
+    "design stays upright"
+   ],
+   "inputs": [
+    "front.height >= 34 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "0.2 s",
+     "push": "button",
+     "force": [
+      0,
+      "3 N",
+      0
+     ],
+     "button": "Switch it on"
+    },
+    {
+     "t": "0.9 s",
+     "for": "0.4 s",
+     "change": "led",
+     "glow": 1,
+     "color": "#5dffa0"
+    }
+   ]
+  }
+ ]
+}

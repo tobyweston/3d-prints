@@ -1,0 +1,398 @@
+{
+ "title": "Build it",
+ "about": "Print the penguins and fit the LED kit",
+ "show": "build",
+ "format": "4.161",
+ "before": [
+  {
+   "title": "Measure your LED kit and cable first",
+   "note": "Do this before you print anything. The lamp is drawn for a puck {floor.puck_d as length:1} wide and {floor.puck_h as length:1} high, from Bambu's store page.\nIf yours differs by more than 0.5 mm, set LED puck width and height on the floor part. The ice follows the height, so change it before any part is printed.\nMeasure the cable's thickness too. The clamp is drawn for 2.5 to 4 mm. If yours is thinner, use the cable tie as well. If it's thicker, set Gap left for the cable on the floor part to about 1 mm less than your cable.",
+   "do": {
+    "tool": "calipers",
+    "on": "all",
+    "scrap": [
+     "{floor.puck_d}",
+     "{floor.puck_h}"
+    ]
+   }
+  }
+ ],
+ "buy": [
+  {
+   "name": "PETG filament, warm white",
+   "parts": [
+    "floe.part",
+    "floor.part",
+    "mummy_body.part",
+    "daughter_body.part",
+    "mummy_ring.part",
+    "daughter_ring.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}. Choose a plain, matte or basic white, not a silk one. PETG softens at a higher temperature than PLA and is less brittle, so don't swap it for PLA."
+  },
+  {
+   "name": "PETG filament, navy",
+   "parts": [
+    "mummy_coat.part",
+    "daughter_coat.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}. The flippers are nearly solid, so keep the 5 walls and 40% infill. The tips need supports, which you should peel off gently."
+  },
+  {
+   "name": "PETG filament, black",
+   "parts": [
+    "mummy_eye.part",
+    "daughter_eye.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}. A small sample is plenty."
+  },
+  {
+   "name": "PETG filament, orange",
+   "parts": [
+    "mummy_feet.part",
+    "mummy_beak.part",
+    "daughter_feet.part",
+    "daughter_beak.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}."
+  },
+  {
+   "name": "Superglue gel",
+   "note": "One small tube, as a backup. Gel stays where you put it. It bonds skin and eyes in seconds, so wear eye protection, keep it off your skin and keep children away.",
+   "count": 1
+  },
+  {
+   "name": "5 V USB charger, UKCA or CE marked",
+   "note": "From a brand you know, bought from a shop you trust. Check that it gives at least the current on the kit's label. Don't use an unbranded one.",
+   "count": 1
+  },
+  {
+   "name": "Small cable tie, 2.5 mm wide",
+   "note": "For a cable thinner than 2.5 mm, or one that still slides in the clamp.",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "Calipers or a ruler",
+  "Phillips screwdriver with a shaft at least 120 mm long (it reaches up inside Mummy)",
+  "Folded towel",
+  "Pencil and reusable tack (such as Blu Tack)"
+ ],
+ "inputs": [
+  "56 mm <= floor.puck_d <= 62 mm",
+  "7 mm <= floor.puck_h <= 20 mm"
+ ],
+ "making": [],
+ "steps": [
+  {
+   "title": "Push Mummy's eyes and beak in",
+   "note": "Reach in from below with a finger, or stand the piece on a pencil tipped with reusable tack.\nPush each one out through its hole until the flange sits on the wall. The flange is wider than the hole, so it can't be pulled out from the front.\nWear eye protection for the glue, keep it off your skin and keep children away.\nPut superglue gel round each flange, inside only, so none drops back in.\nLet it set, then press each one from the front. None should move.",
+   "moves": [
+    {
+     "add": "mummy_eyes[0]",
+     "on": "mummy_body",
+     "from": [
+      -0.1004,
+      0.0292,
+      -0.9945
+     ],
+     "slide": [
+      "2.07 mm",
+      "7.73 mm",
+      "0.02 mm"
+     ],
+     "glue": true
+    },
+    {
+     "add": "mummy_eyes[1]",
+     "on": "mummy_body",
+     "from": [
+      -0.1004,
+      0.0292,
+      -0.9945
+     ],
+     "slide": [
+      "-5.00 mm",
+      "6.21 mm",
+      "0.69 mm"
+     ],
+     "glue": true
+    },
+    {
+     "add": "mummy_beak",
+     "on": "mummy_body",
+     "from": [
+      -0.1004,
+      0.0292,
+      -0.9945
+     ],
+     "slide": [
+      "-4.11 mm",
+      "19.55 mm",
+      "0.99 mm"
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Screw Mummy's coat on",
+   "note": "She leans, so drop the coat on along her body, not straight down, with the notch over the tab at the back.\nTurn the figure upside down. Put one screw up through the arch in the head and drive it into the coat, until its head is flush.\nPull the coat firmly. It shouldn't lift.",
+   "moves": [
+    {
+     "add": "mummy_coat",
+     "on": "mummy_body",
+     "from": [
+      0.1004,
+      -0.0292,
+      0.9945
+     ]
+    },
+    {
+     "add": "mummy_crown_screw",
+     "on": "mummy_body",
+     "from": [
+      -0.1004,
+      0.0292,
+      -0.9945
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Push the daughter's eyes and beak in",
+   "note": "Reach in from below with a finger, or stand the piece on a pencil tipped with reusable tack.\nPush each one out through its hole until the flange sits on the wall. The flange is wider than the hole, so it can't be pulled out from the front.\nPut superglue gel round each flange, inside only, so none drops back in.\nLet it set, then press each one from the front. None should move.",
+   "moves": [
+    {
+     "add": "daughter_eyes[0]",
+     "on": "daughter_body",
+     "from": [
+      0.1337,
+      -0.0388,
+      -0.9903
+     ],
+     "slide": [
+      "5.01 mm",
+      "6.23 mm",
+      "0.43 mm"
+     ],
+     "glue": true
+    },
+    {
+     "add": "daughter_eyes[1]",
+     "on": "daughter_body",
+     "from": [
+      0.1337,
+      -0.0388,
+      -0.9903
+     ],
+     "slide": [
+      "-2.56 mm",
+      "7.55 mm",
+      "-0.64 mm"
+     ],
+     "glue": true
+    },
+    {
+     "add": "daughter_beak",
+     "on": "daughter_body",
+     "from": "-z",
+     "slide": [
+      "2.27 mm",
+      "13.40 mm",
+      "-0.20 mm"
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Screw the daughter's coat on",
+   "note": "She leans, so drop the coat on along her body, not straight down, with the notch over the tab at the back.\nTurn the figure upside down. Put one screw up through the arch in the head and drive it into the coat, until its head is flush.\nPull the coat firmly. It shouldn't lift.",
+   "moves": [
+    {
+     "add": "daughter_coat",
+     "on": "daughter_body",
+     "from": [
+      -0.1337,
+      0.0388,
+      0.9903
+     ]
+    },
+    {
+     "add": "daughter_crown_screw",
+     "on": "daughter_body",
+     "from": [
+      0.1337,
+      -0.0388,
+      -0.9903
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Screw the feet to the ice",
+   "note": "Do this before the figures go in. Each pair fits its own shallow footprints, toes forward.\nHold a pair in place and drive two screws up through the ice from below, one into each foot. Go slowly, and stop when the heads are flush, so they don't strip.\nPull and twist each foot firmly. None should move or lift. If one does, don't use the lamp.\nNo glue is needed here.",
+   "moves": [
+    {
+     "add": "daughter_feet",
+     "on": "floe",
+     "from": "+z"
+    },
+    {
+     "add": "daughter_foot_screws",
+     "on": "floe",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "mummy_feet",
+     "on": "floe",
+     "from": "+z"
+    },
+    {
+     "add": "mummy_foot_screws",
+     "on": "floe",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Drop the daughter in",
+   "note": "Line up the key at the back of her plug with the slot in the ice, and lower her straight down. She leans to the left as you face her, toward Mummy.\nHer foot also presses on the strip between her feet, as a second hold.",
+   "moves": [
+    {
+     "add": "daughter_body",
+     "on": "floe",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Drop Mummy in beside her",
+   "note": "Line up her key and lower her straight down, with her far flipper behind her daughter. The two should nearly touch.\nIf she won't sit flat, lift her out and check the feet.",
+   "moves": [
+    {
+     "add": "mummy_body",
+     "on": "floe",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Screw both rings on",
+   "note": "Turn everything over onto a folded towel, holding both figures in place.\nLay each ring round its hole, with the countersunk side facing you, and drive in its screws: three for Mummy, two for her daughter. Tighten them a little at a time.\nTurn it back and pull both figures up. Neither should lift or rock.\nIf you used glue, leave everything open overnight, so the fumes clear.",
+   "moves": [
+    {
+     "add": "mummy_ring",
+     "on": "floe",
+     "from": "-z"
+    },
+    {
+     "add": "mummy_ring_screws",
+     "on": "mummy_body",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "daughter_ring",
+     "on": "floe",
+     "from": "-z"
+    },
+    {
+     "add": "daughter_ring_screws",
+     "on": "daughter_body",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Set the LED puck on the floor",
+   "note": "Put it inside the ring with the light facing up. The kit's double-sided tape can hold it down.\nLead the cable out through the gap at the back left, and lay it over the small ridge between the two posts.",
+   "moves": [
+    {
+     "add": "led",
+     "on": "floor",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Clamp the cable",
+   "note": "Lay the bar over the cable with its two ridges facing down, and drive in both screws a little at a time.\nThe bar should squeeze the cable before it reaches the posts, so a small gap under it is right. Stop when the cable is held firmly, and don't crush it.\nTug the cable. It shouldn't slide, and the puck shouldn't move.\nIf it slides, or the cable is thinner than 2.5 mm, pull a cable tie tight round it on the puck's side of the bar and trim the tail.",
+   "moves": [
+    {
+     "add": "clamp",
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "clamp_screws",
+     "on": "floor",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Test the light before closing",
+   "note": "Plug it into the USB charger and check that it lights up.\nThen unplug it.",
+   "show": "led"
+  },
+  {
+   "title": "Fit the floor",
+   "note": "Lay the lamp on its back on a folded towel, so the round heads and flippers are cushioned.\nPut the floor in, with the cable in the arch at the back.\nCheck that the cable isn't trapped anywhere.",
+   "moves": [
+    {
+     "add": "floor",
+     "on": "floe",
+     "from": "-z",
+     "up": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Drive in the four screws",
+   "note": "Go slowly, since they cut their own thread.\nStop as soon as each head is flush.\nTug the cable once more. It shouldn't slide.",
+   "moves": [
+    {
+     "add": "screws",
+     "on": "floe",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Watch it for the first hour",
+   "note": "Stand it up and leave it on for an hour while you're there. Keep the slots behind each head and under the floor clear.\nIf any part feels more than slightly warm, unplug it and don't use it.\nIf anything ever cracks or works loose, take the lamp away.",
+   "show": [
+    "mummy_body",
+    "daughter_body"
+   ],
+   "moves": [
+    {
+     "on": "floe",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Choose where it lives",
+   "note": "Never cover it, and never use it in a bed or near loose bedding or soft toys.\nKeep the lamp and its cable at least 1 m from any cot or bed that a small child sleeps in, with the cable fixed behind furniture. A long cable can strangle.\nThis is a lamp, not a toy. Children under 3 shouldn't handle it, and it hasn't been tested to any toy or lighting standard.\nPut it where it can't be knocked off. After any fall, check for cracks and loose pieces before you use it again.",
+   "show": "all"
+  }
+ ]
+}

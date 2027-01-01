@@ -28,6 +28,10 @@ models/
 
 | Model | What it is | Status |
 | --- | --- | --- |
+| [CYD desk stand](models/cyd-desk-stand/) | Slim desk stand for an ESP32-2432S028 touchscreen | Designing, not printed |
+| [Hifi control board](models/hifi-control-board/) | Circuit board for the hifi's knob, light and button, with a printed fit plate | Designing, not built |
+| [Kawaii penguin lamp](models/kawaii-penguin-lamp/) | Two penguins on an ice pebble, lit by an LED puck | Designing, not printed |
+| [Mini hifi case](models/mini-hifi-case/) | Case for a Pi Zero and DigiAMP+ amplifier | Designing, not printed |
 
 ## Licence
 

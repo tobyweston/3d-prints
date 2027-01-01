@@ -1,0 +1,10 @@
+partdown 3
+part "Power light" {
+  material "Epoxy" (density: 1200 kg/m3)
+  color "#7fd6a0"
+  bought
+  // rough: a standard 5 x 2 x 7 mm rectangular LED, as the photos suggest
+  sketch plan on xy(0.5 mm) { body = rect(5 mm, 2 mm) }
+  body = extrude(plan, 7 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

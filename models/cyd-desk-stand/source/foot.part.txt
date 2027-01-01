@@ -1,0 +1,11 @@
+partdown 3
+part "Rubber foot" {
+  bought
+  designation "10 mm stick-on rubber foot"
+  material "Rubber" (density: 1150 kg/m3)
+  color "#3a3c40"
+  sketch foot_plan on xy { pad = circle(d: 10 mm) }
+  pad = extrude(foot_plan, 2.8 mm)
+  edge = fillet(edges(pad.top, pad.sides), 0.8 mm)
+  frame stick = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

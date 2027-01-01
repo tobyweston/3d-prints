@@ -1,0 +1,15 @@
+partdown 3
+part "M3 x 6 pan head screw" {
+  bought
+  designation "M3 x 6 pan head screw"
+  material "304 stainless"
+  color "#c8ccd0"
+  sketch head_plan on xy { head = circle(d: 5.6 mm) }
+  head = extrude(head_plan, 2.2 mm)
+  dome = fillet(edges(head.top, head.sides), 0.8 mm)
+  sketch shank_plan on xy { shank = circle(d: 2.9 mm) }
+  shank = extrude(shank_plan, 6 mm, down: true)
+  sketch drive_plan on xy(2.2 mm) { drive = rect(3 mm, 0.7 mm) + rect(0.7 mm, 3 mm) }
+  drive = cut(drive_plan, depth: 1.2 mm)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

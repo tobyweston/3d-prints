@@ -1,0 +1,14 @@
+partdown 3
+part "Power button" {
+  material "304 stainless"
+  color "#c4c8cc"
+  bought
+  // rough: a 12 mm push-to-make button
+  sketch flange_plan on xy { rim = circle(d: 14 mm) }
+  rim = extrude(flange_plan, 1.5 mm)
+  sketch cap_plan on rim.top { cap = circle(d: 9 mm) }
+  cap = extrude(cap_plan, 1.2 mm)
+  sketch body_plan on xy { body = circle(d: 12 mm) }
+  body = extrude(body_plan, 20 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

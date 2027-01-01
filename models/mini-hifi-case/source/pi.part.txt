@@ -1,0 +1,12 @@
+partdown 3
+part "Raspberry Pi Zero W" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#3c8a56"
+  bought
+  sketch plan on xy { outline = rect(65 mm, 30 mm, center: [0, 15 mm], corner: 3 mm) - repeat(circle(d: 2.7 mm), at: [[-29 mm, 3.5 mm], [29 mm, 3.5 mm], [-29 mm, 26.5 mm], [29 mm, 26.5 mm]]) }
+  board = extrude(plan, 1.4 mm)
+  // rough: the 40-pin header that joins the two boards
+  sketch header_plan on board.top { header = rect(51 mm, 5 mm, center: [0, 3.5 mm]) }
+  header = extrude(header_plan, 11 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

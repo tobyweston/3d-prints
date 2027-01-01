@@ -1,0 +1,13 @@
+partdown 3
+part "Mummy eye" {
+  material "PETG"
+  color "#1b1b1d"
+  made by print(walls: 3, infill: 100, supports: false, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  // A wide flange that stays inside the head, a peg, and the round eye.
+  sketch half on xz { outline = path([0, -1.4 mm], line([5.2 mm, -1.4 mm]), line([5.2 mm, 0]), line([3.5 mm, 0]), line([3.5 mm, 3.48 mm]), spline([[2.87 mm, 4.58 mm], [1.61 mm, 5.28 mm], [0, 5.48 mm]])) }
+  shape = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(shape.bottom.near([0, 0, -1.4 mm]), at: [0, 0])
+}

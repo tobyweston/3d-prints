@@ -1,0 +1,19 @@
+partdown 3
+part "Cable clamp" {
+  material "PETG"
+  color "#f4f1e8"
+  made by print(walls: 4, infill: 100, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  // A bar that two screws pull down onto the LED cable.
+  sketch bar_plan on xy { outline = slot(from: [-8.5 mm, 0], to: [8.5 mm, 0], width: 9 mm) }
+  bar = extrude(bar_plan, 3 mm)
+  // Two rounded ridges press the cable down on each side of the floor's ridge.
+  sketch ridge_plan on xy { ridges = rect(9 mm, 1.6 mm, center: [0, 3.2 mm]) + rect(9 mm, 1.6 mm, center: [0, -3.2 mm]) }
+  ridges = extrude(ridge_plan, 1.5 mm, down: true)
+  round_ridges = fillet(edges(ridges.end), 0.6 mm)
+  screws = hole(bar.top, at: [[-8.5 mm, 0], [8.5 mm, 0]], d: 3.4 mm, countersink_d: 6.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screw_seats = axis(screws, at: bar.top)
+  frame print_bed = place(origin: [0, 0, 3 mm], z: [0, 0, 1])
+}

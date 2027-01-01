@@ -1,0 +1,50 @@
+partdown 3
+part "Floor with LED seat" {
+  material "PETG"
+  color "#f4f1e8"
+  made by print(walls: 3, infill: 20, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  // rough: the LED puck's size is from Bambu's store page, 59 x 18, not measured. Measure yours and set these before printing any part.
+  param puck_d = 59.5 mm in 50..64 mm "LED puck width"
+  param puck_h = 18 mm in 7..20 mm "LED puck height"
+  param play = 0.5 mm in 0.2..1.5 mm "Gap round the puck"
+  param cable_gap = 1.8 mm in 1.2..3 mm "Gap left for the cable"
+  let bar_z = 7 mm + cable_gap
+  let screw_posts = [[-66 mm, -30 mm], [-64 mm, 37 mm], [64 mm, 18 mm], [10 mm, -52 mm]]
+  let led = [13 mm, 4 mm]
+  // The floor closes the floe, 2.5 above the table.
+  sketch plan on xy(2.5 mm) { outline = spline([[-86.98 mm, -12.44 mm], [-81.4 mm, -29.13 mm], [-72.29 mm, -44.63 mm], [-59.63 mm, -57.67 mm], [-45.87 mm, -66.13 mm], [-31.19 mm, -66.41 mm], [-14.27 mm, -64.31 mm], [0.89 mm, -65.24 mm], [15.15 mm, -66.9 mm], [29.7 mm, -69.9 mm], [43.17 mm, -70.86 mm], [57.99 mm, -66.72 mm], [71.01 mm, -58.82 mm], [79.59 mm, -45.92 mm], [84.95 mm, -29.59 mm], [86.37 mm, -11.62 mm], [84.01 mm, 6.32 mm], [78.34 mm, 22.13 mm], [69.26 mm, 34.59 mm], [54.42 mm, 42.95 mm], [36.96 mm, 47.88 mm], [20.42 mm, 47.85 mm], [1.99 mm, 46.31 mm], [-17.47 mm, 47.92 mm], [-35.88 mm, 48.81 mm], [-53.69 mm, 47.41 mm], [-68.22 mm, 42.88 mm], [-78.86 mm, 31.97 mm], [-86.19 mm, 17.69 mm], [-88.62 mm, 3.16 mm]]) }
+  plate = extrude(plan, 3 mm)
+  // A low ring keeps the LED puck in place. It is open at the back for the cable.
+  sketch ring_plan on plate.top {
+    ring = circle(d: puck_d + 2 * play + 4 mm, center: led) - circle(d: puck_d + 2 * play, center: led)
+    gap = move(turn(rect(20 mm, 16 mm, center: [puck_d / 2 + 2 mm, 0]), 135 deg), by: led)
+    outline = ring - gap
+  }
+  ring = extrude(ring_plan, 7 mm)
+  // Two posts and a rounded ridge. The clamp bar screws down here and bends the cable over the ridge, so a tug should stop here and not at the LED.
+  // The posts stop short of any cable thicker than the gap, so the bar squeezes it.
+  frame clamp_at = place(origin: [-18 mm, 33.5 mm, 5.5 mm], z: [0, 0, 1], x: [0.766044, 0.642788, 0])
+  sketch clamp_plan on clamp_at { bosses = circle(d: 7 mm, center: [8.5 mm, 0]) + circle(d: 7 mm, center: [-8.5 mm, 0]) }
+  clamp_posts = extrude(clamp_plan, bar_z - 5.5 mm)
+  sketch ridge_plan on clamp_at { ridge = rect(12 mm, 2 mm) }
+  ridge = extrude(ridge_plan, 1.5 mm)
+  round_ridge = fillet(edges(ridge.top), 0.7 mm)
+  frame clamp_top = place(origin: [-18 mm, 33.5 mm, bar_z], z: [0, 0, 1], x: [0.766044, 0.642788, 0])
+  sketch clamp_pilot_plan on clamp_top { pilots = circle(d: 2.6 mm, center: [8.5 mm, 0]) + circle(d: 2.6 mm, center: [-8.5 mm, 0]) }
+  // These holes stop 0.8 above the underside.
+  clamp_pilots = cut(clamp_pilot_plan, depth: bar_z - 3.3 mm)
+  // Air slots, too narrow for a finger.
+  sketch slot_plan on plate.top { slots = repeat(rect(3 mm, 24 mm, corner: 1.4 mm), at: [[-60 mm, 0], [-52 mm, 0], [-44 mm, 0], [-38 mm, 0], [68 mm, -8 mm], [74 mm, -8 mm]]) }
+  slots = cut(slot_plan)
+  // More slots under the LED, so air cools it from below and it touches less plastic.
+  sketch cooling_plan on plate.top { cooling = repeat(rect(3 mm, 40 mm, corner: 1.4 mm), at: [[-7 mm, 4 mm], [1 mm, 4 mm], [9 mm, 4 mm], [17 mm, 4 mm], [25 mm, 4 mm], [33 mm, 4 mm]]) }
+  cooling = cut(cooling_plan)
+  screws = hole(plate.bottom, at: [[-66 mm, 30 mm], [-64 mm, -37 mm], [64 mm, -18 mm], [10 mm, 52 mm]], d: 3.4 mm, countersink_d: 6.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame led_seat = place(origin: [13 mm, 4 mm, 5.5 mm], z: [0, 0, 1])
+  frame screw_seats = axis(screws, at: plate.bottom)
+  frame clamp_seat = place(origin: [-18 mm, 33.5 mm, bar_z], z: [0, 0, 1], x: [0.766044, 0.642788, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

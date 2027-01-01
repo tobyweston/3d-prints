@@ -1,0 +1,17 @@
+partdown 3
+part "4 mm speaker terminal" {
+  material "360 brass"
+  color "#b8862f"
+  bought
+  // rough: size of a common insulated binding post
+  sketch cap_plan on xy { cap = circle(d: 11 mm) }
+  cap = extrude(cap_plan, 16 mm)
+  sketch stud_plan on xy { stud = circle(d: 8 mm) }
+  sleeve = extrude(stud_plan, 3 mm, down: true)
+  sketch nut_plan on xy(-3 mm) { nut = ngon(6, across: 9 mm) }
+  nut = extrude(nut_plan, 3 mm, down: true)
+  sketch tail_plan on xy(-6 mm) { tail = circle(d: 4 mm) }
+  tail = extrude(tail_plan, 10 mm, down: true)
+  socket = hole(cap.top, at: [0, 0], d: 4 mm, depth: 12 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

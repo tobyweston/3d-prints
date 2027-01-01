@@ -1,0 +1,23 @@
+partdown 3
+part "Fit test" {
+  material "PETG"
+  color "#26282b"
+  made by print(walls: 3, infill: 20)
+  // why: a quick print that checks every guessed hole before the real case
+  sketch plan on xy { outline = rect(74 mm, 100 mm, center: [0, 18 mm], corner: 4 mm) - rect(44 mm, 40 mm, center: [0, 12 mm], corner: 3 mm) }
+  plate = extrude(plan, 3 mm)
+  // The same places as the six board posts
+  board_holes = hole(plate.top, at: [[-29 mm, -22.5 mm], [29 mm, -22.5 mm], [-29 mm, 0.5 mm], [29 mm, 0.5 mm], [-29 mm, 26.5 mm], [29 mm, 26.5 mm]], d: 2.8 mm)
+  encoder_hole = hole(plate.top, at: [-26 mm, 57 mm], d: 7.4 mm)
+  sketch led_plan on plate.top { window = rect(5.3 mm, 2.4 mm, center: [-12 mm, 57 mm]) }
+  led_hole = cut(led_plan, depth: 3 mm)
+  terminal_hole = hole(plate.top, at: [0, 57 mm], d: 8.2 mm)
+  button_hole = hole(plate.top, at: [22 mm, 57 mm], d: 12.2 mm)
+  socket_hole = hole(plate.top, at: [22 mm, 41 mm], d: 12.2 mm)
+  // A bit of post for trying each size of screw
+  sketch post_plan on plate.top { posts = repeat(circle(d: 9 mm), at: [[-26 mm, 41 mm], [-8 mm, 41 mm]]) }
+  posts = extrude(post_plan, 9 mm)
+  small_pilot = hole(posts.end.near([-26 mm, 41 mm, 12 mm]), at: [-26 mm, 41 mm], d: 2.1 mm, depth: 10 mm)
+  cover_pilot = hole(posts.end.near([-8 mm, 41 mm, 12 mm]), at: [-8 mm, 41 mm], d: 2.7 mm, depth: 10 mm)
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

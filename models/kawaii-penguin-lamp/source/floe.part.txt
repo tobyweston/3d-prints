@@ -1,0 +1,98 @@
+partdown 3
+part "Ice pebble" {
+  use floor = part("floor.part")
+  material "PETG"
+  color "#f4f1e8"
+  made by print(walls: 4, infill: 100, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  // The ice rises with the LED puck's height, which leaves 4 mm of air above it.
+  let up = floor.puck_h - 7 mm
+  let tall = 24 mm + up
+  let screw_posts = [[-66 mm, -30 mm], [-64 mm, 37 mm], [64 mm, 18 mm], [10 mm, -52 mm]]
+  frame mummy_place = place(origin: [-33 mm, 3 mm, 24 mm + up], z: [0, 0, 1], x: [0.978148, 0.207912, 0])
+  frame daughter_place = place(origin: [46.2 mm, -20 mm, 24 mm + up], z: [0, 0, 1], x: [0.984808, -0.173648, 0])
+  // A pebble of ice with a wavy round edge and deep, soft scoops, as if carved by hand. Nowhere does it lean out too far to print top down.
+  sketch edge_0 on xy(0 mm) { outline = spline([[-92.91 mm, -13.74 mm], [-86.97 mm, -31.66 mm], [-77.58 mm, -48.70 mm], [-63.84 mm, -62.80 mm], [-47.78 mm, -72.35 mm], [-30.61 mm, -72.89 mm], [-14.05 mm, -69.94 mm], [0.27 mm, -71.16 mm], [14.05 mm, -73.56 mm], [28.69 mm, -76.40 mm], [43.94 mm, -77.30 mm], [60.47 mm, -72.48 mm], [75.05 mm, -63.06 mm], [84.86 mm, -48.44 mm], [91.26 mm, -30.85 mm], [92.96 mm, -11.43 mm], [90.12 mm, 7.83 mm], [83.97 mm, 25.01 mm], [73.35 mm, 39.21 mm], [56.68 mm, 48.45 mm], [37.89 mm, 54.34 mm], [19.96 mm, 54.43 mm], [1.97 mm, 52.69 mm], [-16.97 mm, 53.94 mm], [-35.96 mm, 54.75 mm], [-54.83 mm, 53.80 mm], [-71.69 mm, 48.53 mm], [-84.18 mm, 35.73 mm], [-92.32 mm, 19.74 mm], [-94.98 mm, 3.35 mm]]) }
+  sketch edge_1 on xy(tall * 0.1714) { outline = spline([[-94.30 mm, -14.01 mm], [-88.37 mm, -32.34 mm], [-79.99 mm, -50.63 mm], [-65.56 mm, -64.87 mm], [-48.48 mm, -74.52 mm], [-30.26 mm, -75.51 mm], [-14.04 mm, -70.36 mm], [0.12 mm, -72.33 mm], [13.50 mm, -76.77 mm], [28.36 mm, -78.76 mm], [44.32 mm, -79.51 mm], [61.29 mm, -74.34 mm], [75.69 mm, -63.79 mm], [85.59 mm, -48.81 mm], [93.60 mm, -31.34 mm], [95.59 mm, -11.36 mm], [91.91 mm, 8.37 mm], [85.99 mm, 26.01 mm], [74.55 mm, 40.50 mm], [57.04 mm, 49.30 mm], [38.29 mm, 56.90 mm], [19.77 mm, 57.04 mm], [1.88 mm, 54.76 mm], [-16.82 mm, 55.35 mm], [-35.97 mm, 55.78 mm], [-55.34 mm, 56.27 mm], [-73.03 mm, 50.80 mm], [-86.09 mm, 37.04 mm], [-94.61 mm, 20.37 mm], [-97.25 mm, 3.55 mm]]) }
+  sketch edge_2 on xy(tall * 0.3429) { outline = spline([[-93.25 mm, -13.86 mm], [-87.45 mm, -31.89 mm], [-79.88 mm, -50.75 mm], [-64.80 mm, -63.88 mm], [-48.01 mm, -72.97 mm], [-30.37 mm, -75.01 mm], [-14.04 mm, -70.18 mm], [0.37 mm, -71.10 mm], [13.68 mm, -76.28 mm], [28.71 mm, -76.78 mm], [44.05 mm, -78.05 mm], [61.29 mm, -74.35 mm], [75.09 mm, -63.06 mm], [84.88 mm, -48.50 mm], [92.79 mm, -31.21 mm], [94.51 mm, -11.45 mm], [90.30 mm, 7.88 mm], [85.45 mm, 25.72 mm], [73.98 mm, 39.93 mm], [56.69 mm, 48.38 mm], [38.24 mm, 56.20 mm], [19.97 mm, 55.85 mm], [1.90 mm, 53.28 mm], [-16.95 mm, 54.23 mm], [-35.99 mm, 54.69 mm], [-55.30 mm, 55.59 mm], [-72.27 mm, 49.65 mm], [-84.85 mm, 36.28 mm], [-94.20 mm, 20.22 mm], [-97.31 mm, 3.60 mm]]) }
+  sketch edge_3 on xy(tall * 0.5143) { outline = spline([[-93.32 mm, -13.86 mm], [-87.36 mm, -31.85 mm], [-79.40 mm, -50.48 mm], [-63.57 mm, -62.42 mm], [-47.50 mm, -71.56 mm], [-30.69 mm, -73.93 mm], [-14.05 mm, -69.97 mm], [0.37 mm, -71.02 mm], [14.14 mm, -74.18 mm], [28.83 mm, -75.50 mm], [43.84 mm, -76.48 mm], [61.44 mm, -74.76 mm], [75.45 mm, -63.44 mm], [84.70 mm, -48.37 mm], [92.00 mm, -31.09 mm], [92.46 mm, -11.47 mm], [89.52 mm, 7.63 mm], [84.99 mm, 25.57 mm], [73.93 mm, 39.93 mm], [56.55 mm, 48.20 mm], [38.13 mm, 55.11 mm], [20.20 mm, 53.55 mm], [1.99 mm, 51.98 mm], [-16.93 mm, 54.59 mm], [-35.96 mm, 54.48 mm], [-55.20 mm, 54.80 mm], [-71.15 mm, 47.74 mm], [-83.46 mm, 35.29 mm], [-93.77 mm, 20.21 mm], [-98.04 mm, 3.51 mm]]) }
+  sketch edge_4 on xy(tall * 0.6857) { outline = spline([[-94.26 mm, -14.05 mm], [-88.15 mm, -32.26 mm], [-79.43 mm, -50.37 mm], [-63.35 mm, -62.19 mm], [-47.13 mm, -70.31 mm], [-30.76 mm, -73.11 mm], [-13.99 mm, -71.30 mm], [0.33 mm, -72.29 mm], [14.31 mm, -73.06 mm], [29.04 mm, -74.22 mm], [43.72 mm, -75.19 mm], [61.22 mm, -74.29 mm], [76.42 mm, -64.37 mm], [85.40 mm, -48.59 mm], [92.59 mm, -31.20 mm], [91.49 mm, -11.49 mm], [88.25 mm, 7.34 mm], [84.74 mm, 25.47 mm], [74.38 mm, 40.56 mm], [56.46 mm, 48.08 mm], [38.17 mm, 55.37 mm], [20.25 mm, 52.33 mm], [2.00 mm, 51.13 mm], [-16.81 mm, 55.82 mm], [-36.03 mm, 55.51 mm], [-55.22 mm, 55.22 mm], [-70.80 mm, 47.13 mm], [-82.41 mm, 34.52 mm], [-93.18 mm, 20.05 mm], [-98.22 mm, 3.43 mm]]) }
+  sketch edge_5 on xy(tall * 0.8571) { outline = spline([[-92.89 mm, -13.75 mm], [-86.90 mm, -31.64 mm], [-77.52 mm, -48.71 mm], [-62.63 mm, -61.31 mm], [-46.82 mm, -69.20 mm], [-30.79 mm, -71.26 mm], [-14.03 mm, -70.30 mm], [0.39 mm, -71.15 mm], [14.46 mm, -71.59 mm], [29.35 mm, -72.30 mm], [43.52 mm, -73.96 mm], [60.20 mm, -71.93 mm], [75.33 mm, -63.29 mm], [84.85 mm, -48.34 mm], [90.65 mm, -30.75 mm], [90.43 mm, -11.53 mm], [87.29 mm, 7.11 mm], [83.02 mm, 24.53 mm], [73.30 mm, 39.29 mm], [56.40 mm, 47.98 mm], [37.80 mm, 53.45 mm], [20.23 mm, 51.40 mm], [1.99 mm, 50.11 mm], [-16.93 mm, 54.17 mm], [-36.00 mm, 54.63 mm], [-54.75 mm, 53.33 mm], [-70.38 mm, 46.44 mm], [-81.61 mm, 33.95 mm], [-91.14 mm, 19.38 mm], [-95.36 mm, 3.32 mm]]) }
+  sketch edge_6 on xy(tall * 1.0000) { outline = spline([[-87.78 mm, -12.62 mm], [-82.15 mm, -29.46 mm], [-72.90 mm, -45.12 mm], [-60.16 mm, -58.21 mm], [-45.96 mm, -66.42 mm], [-30.92 mm, -67.21 mm], [-14.23 mm, -65.13 mm], [0.80 mm, -66.02 mm], [15.05 mm, -67.54 mm], [29.57 mm, -69.88 mm], [43.18 mm, -71.07 mm], [58.27 mm, -67.49 mm], [71.57 mm, -59.41 mm], [80.30 mm, -46.20 mm], [85.65 mm, -29.75 mm], [87.10 mm, -11.60 mm], [84.37 mm, 6.41 mm], [79.10 mm, 22.44 mm], [69.76 mm, 35.21 mm], [54.65 mm, 43.63 mm], [37.06 mm, 48.56 mm], [20.28 mm, 48.27 mm], [1.99 mm, 46.84 mm], [-17.34 mm, 48.72 mm], [-35.90 mm, 49.61 mm], [-53.73 mm, 48.15 mm], [-68.60 mm, 43.52 mm], [-79.20 mm, 32.15 mm], [-86.96 mm, 17.96 mm], [-89.45 mm, 3.16 mm]]) }
+  slab = loft([edge_0, edge_1, edge_2, edge_3, edge_4, edge_5, edge_6])
+  // The same pebble, smaller, is hollowed out from below for the light.
+  sketch room_0 on xy(-1 mm) { outline = spline([[-87.56 mm, -12.57 mm], [-81.94 mm, -29.38 mm], [-72.76 mm, -45 mm], [-60.01 mm, -58.13 mm], [-46.05 mm, -66.7 mm], [-31.17 mm, -67.01 mm], [-14.25 mm, -64.91 mm], [0.84 mm, -65.84 mm], [15.06 mm, -67.49 mm], [29.62 mm, -70.5 mm], [43.24 mm, -71.45 mm], [58.23 mm, -67.27 mm], [71.43 mm, -59.25 mm], [80.13 mm, -46.19 mm], [85.54 mm, -29.71 mm], [86.97 mm, -11.61 mm], [84.59 mm, 6.46 mm], [78.87 mm, 22.41 mm], [69.66 mm, 35.04 mm], [54.65 mm, 43.51 mm], [37.04 mm, 48.48 mm], [20.4 mm, 48.44 mm], [1.99 mm, 46.91 mm], [-17.43 mm, 48.52 mm], [-35.89 mm, 49.41 mm], [-53.8 mm, 48 mm], [-68.54 mm, 43.39 mm], [-79.35 mm, 32.32 mm], [-86.76 mm, 17.88 mm], [-89.22 mm, 3.18 mm]]) }
+  sketch room_1 on xy(tall * 0.2000) { outline = spline([[-88.98 mm, -12.89 mm], [-83.26 mm, -29.99 mm], [-73.92 mm, -45.88 mm], [-60.91 mm, -59.27 mm], [-46.48 mm, -68.09 mm], [-31.1 mm, -68.46 mm], [-14.2 mm, -66.36 mm], [0.71 mm, -67.29 mm], [14.82 mm, -68.93 mm], [29.43 mm, -71.94 mm], [43.41 mm, -72.89 mm], [58.82 mm, -68.6 mm], [72.44 mm, -60.3 mm], [81.44 mm, -46.82 mm], [86.96 mm, -30 mm], [88.43 mm, -11.57 mm], [86 mm, 6.8 mm], [80.15 mm, 23.09 mm], [70.61 mm, 36.13 mm], [55.21 mm, 44.85 mm], [37.25 mm, 49.92 mm], [20.34 mm, 49.9 mm], [1.99 mm, 48.36 mm], [-17.34 mm, 49.97 mm], [-35.92 mm, 50.86 mm], [-54.08 mm, 49.42 mm], [-69.3 mm, 44.63 mm], [-80.53 mm, 33.17 mm], [-88.13 mm, 18.35 mm], [-90.68 mm, 3.22 mm]]) }
+  sketch room_2 on xy(tall * 0.4000) { outline = spline([[-89.7 mm, -13.05 mm], [-83.94 mm, -30.3 mm], [-74.5 mm, -46.33 mm], [-61.38 mm, -59.85 mm], [-46.7 mm, -68.8 mm], [-31.07 mm, -69.2 mm], [-14.17 mm, -67.1 mm], [0.64 mm, -68.02 mm], [14.7 mm, -69.66 mm], [29.33 mm, -72.67 mm], [43.49 mm, -73.63 mm], [59.11 mm, -69.28 mm], [72.95 mm, -60.83 mm], [82.1 mm, -47.14 mm], [87.68 mm, -30.14 mm], [89.16 mm, -11.55 mm], [86.72 mm, 6.97 mm], [80.8 mm, 23.44 mm], [71.1 mm, 36.69 mm], [55.5 mm, 45.53 mm], [37.36 mm, 50.65 mm], [20.31 mm, 50.64 mm], [1.99 mm, 49.1 mm], [-17.29 mm, 50.7 mm], [-35.93 mm, 51.6 mm], [-54.22 mm, 50.15 mm], [-69.69 mm, 45.26 mm], [-81.12 mm, 33.61 mm], [-88.83 mm, 18.59 mm], [-91.41 mm, 3.25 mm]]) }
+  sketch room_3 on xy(tall * 0.6000) { outline = spline([[-88.98 mm, -12.89 mm], [-83.26 mm, -29.99 mm], [-73.92 mm, -45.88 mm], [-60.91 mm, -59.27 mm], [-46.48 mm, -68.09 mm], [-31.1 mm, -68.46 mm], [-14.2 mm, -66.36 mm], [0.71 mm, -67.29 mm], [14.82 mm, -68.93 mm], [29.43 mm, -71.94 mm], [43.41 mm, -72.89 mm], [58.82 mm, -68.6 mm], [72.44 mm, -60.3 mm], [81.44 mm, -46.82 mm], [86.96 mm, -30 mm], [88.43 mm, -11.57 mm], [86 mm, 6.8 mm], [80.15 mm, 23.09 mm], [70.61 mm, 36.13 mm], [55.21 mm, 44.85 mm], [37.25 mm, 49.92 mm], [20.34 mm, 49.9 mm], [1.99 mm, 48.36 mm], [-17.34 mm, 49.97 mm], [-35.92 mm, 50.86 mm], [-54.08 mm, 49.42 mm], [-69.3 mm, 44.63 mm], [-80.53 mm, 33.17 mm], [-88.13 mm, 18.35 mm], [-90.68 mm, 3.22 mm]]) }
+  sketch room_4 on xy(tall * 0.7714) { outline = spline([[-87.06 mm, -12.46 mm], [-81.47 mm, -29.17 mm], [-72.35 mm, -44.68 mm], [-59.68 mm, -57.73 mm], [-45.89 mm, -66.21 mm], [-31.19 mm, -66.49 mm], [-14.27 mm, -64.4 mm], [0.88 mm, -65.32 mm], [15.14 mm, -66.98 mm], [29.69 mm, -69.98 mm], [43.18 mm, -70.94 mm], [58.03 mm, -66.8 mm], [71.07 mm, -58.88 mm], [79.66 mm, -45.96 mm], [85.03 mm, -29.61 mm], [86.45 mm, -11.62 mm], [84.09 mm, 6.34 mm], [78.41 mm, 22.16 mm], [69.31 mm, 34.65 mm], [54.45 mm, 43.03 mm], [36.97 mm, 47.97 mm], [20.42 mm, 47.93 mm], [1.99 mm, 46.39 mm], [-17.47 mm, 48 mm], [-35.88 mm, 48.89 mm], [-53.71 mm, 47.49 mm], [-68.27 mm, 42.95 mm], [-78.93 mm, 32.02 mm], [-86.27 mm, 17.72 mm], [-88.71 mm, 3.17 mm]]) }
+  sketch room_5 on xy(tall - 3 mm) { outline = spline([[-84.48 mm, -11.89 mm], [-79.07 mm, -28.07 mm], [-70.25 mm, -43.08 mm], [-58.03 mm, -55.66 mm], [-45.11 mm, -63.68 mm], [-31.3 mm, -63.85 mm], [-14.37 mm, -61.75 mm], [1.12 mm, -62.69 mm], [15.56 mm, -64.37 mm], [30.04 mm, -67.36 mm], [42.88 mm, -68.31 mm], [56.96 mm, -64.37 mm], [69.23 mm, -56.97 mm], [77.28 mm, -44.81 mm], [82.43 mm, -29.09 mm], [83.81 mm, -11.69 mm], [81.51 mm, 5.72 mm], [76.07 mm, 20.92 mm], [67.57 mm, 32.66 mm], [53.44 mm, 40.59 mm], [36.58 mm, 45.35 mm], [20.53 mm, 45.28 mm], [1.98 mm, 43.74 mm], [-17.64 mm, 45.36 mm], [-35.84 mm, 46.25 mm], [-53.2 mm, 44.89 mm], [-66.88 mm, 40.7 mm], [-76.79 mm, 30.47 mm], [-83.76 mm, 16.87 mm], [-86.06 mm, 3.09 mm]]) }
+  room = cut(loft: [room_0, room_1, room_2, room_3, room_4, room_5])
+  // Thicker ice over the LED, so no bright spot shows between the figures.
+  sketch shade_plan on xy(16.5 mm + up) { shade = (circle(r: 42 mm, center: [13 mm, 4 mm]) - circle(r: 37.9 mm, center: [-33 mm, 3 mm]) - circle(r: 22.4 mm, center: [46.2 mm, -20 mm])) & spline([[-81.31 mm, -11.18 mm], [-76.11 mm, -26.72 mm], [-67.67 mm, -41.11 mm], [-56 mm, -53.13 mm], [-44.15 mm, -60.58 mm], [-31.45 mm, -60.61 mm], [-14.5 mm, -58.51 mm], [1.41 mm, -59.46 mm], [16.08 mm, -61.17 mm], [30.47 mm, -64.15 mm], [42.51 mm, -65.09 mm], [55.66 mm, -61.4 mm], [66.98 mm, -54.63 mm], [74.36 mm, -43.39 mm], [79.25 mm, -28.46 mm], [80.57 mm, -11.77 mm], [78.36 mm, 4.96 mm], [73.21 mm, 19.4 mm], [65.43 mm, 30.22 mm], [52.19 mm, 37.59 mm], [36.11 mm, 42.14 mm], [20.67 mm, 42.04 mm], [1.98 mm, 40.5 mm], [-17.85 mm, 42.12 mm], [-35.79 mm, 43 mm], [-52.58 mm, 41.71 mm], [-65.17 mm, 37.94 mm], [-74.16 mm, 28.56 mm], [-80.69 mm, 15.83 mm], [-82.82 mm, 2.99 mm]]) }
+  shade = extrude(shade_plan, 5.5 mm)
+  // Thicker ice where the screwed rings clamp.
+  sketch ring_plan on xy(20 mm + up) { rings = circle(r: 37.5 mm, center: [-33 mm, 3 mm]) + circle(r: 22 mm, center: [46.2 mm, -20 mm]) }
+  rings = extrude(ring_plan, 2 mm)
+  // Pads under the footprints, so the ice stays about 2 thick below the feet.
+  frame mummy_pad_at = place(origin: [-33 mm, 3 mm, 20.3 mm + up], z: [0, 0, 1], x: [0.978148, 0.207912, 0])
+  sketch mummy_pad_plan on mummy_pad_at { outline = offset(round(slot(from: [17 mm, -38 mm], to: [8 mm, -51 mm], width: 9 mm) + slot(from: [17 mm, -38 mm], to: [17 mm, -54.5 mm], width: 9 mm) + slot(from: [17 mm, -38 mm], to: [26 mm, -51 mm], width: 9 mm), 1.6 mm) + round(slot(from: [-17 mm, -38 mm], to: [-8 mm, -51 mm], width: 9 mm) + slot(from: [-17 mm, -38 mm], to: [-17 mm, -54.5 mm], width: 9 mm) + slot(from: [-17 mm, -38 mm], to: [-26 mm, -51 mm], width: 9 mm), 1.6 mm) + ((circle(r: 39.5 mm) - circle(r: 33.8 mm)) & rect(38 mm, 60 mm, center: [0, -50.35 mm])), 1.6 mm) }
+  mummy_pads = extrude(mummy_pad_plan, 1.2 mm)
+  frame daughter_pad_at = place(origin: [46.2 mm, -20 mm, 20.3 mm + up], z: [0, 0, 1], x: [0.984808, -0.173648, 0])
+  sketch daughter_pad_plan on daughter_pad_at { outline = offset(round(slot(from: [10.5 mm, -21.36 mm], to: [4.92 mm, -29.42 mm], width: 5.58 mm) + slot(from: [10.5 mm, -21.36 mm], to: [10.5 mm, -31.59 mm], width: 5.58 mm) + slot(from: [10.5 mm, -21.36 mm], to: [16.08 mm, -29.42 mm], width: 5.58 mm), 0.992 mm) + round(slot(from: [-10.5 mm, -21.36 mm], to: [-4.92 mm, -29.42 mm], width: 5.58 mm) + slot(from: [-10.5 mm, -21.36 mm], to: [-10.5 mm, -31.59 mm], width: 5.58 mm) + slot(from: [-10.5 mm, -21.36 mm], to: [-16.08 mm, -29.42 mm], width: 5.58 mm), 0.992 mm) + ((circle(r: 23.5 mm) - circle(r: 18.4 mm)) & rect(23.48 mm, 60 mm, center: [0, -41.55 mm])), 1.6 mm) }
+  daughter_pads = extrude(daughter_pad_plan, 1.2 mm)
+  // Thicker ice for the two screws that come up from below and hold Mummy's feet.
+  frame mummy_foot_under = place(origin: [-33 mm, 3 mm, 24 mm + up - 4.6 mm], z: [0, 0, 1], x: [0.978148, 0.207912, 0])
+  sketch mummy_foot_boss_plan on mummy_foot_under { bosses = circle(d: 9.6 mm, center: [17 mm, -48 mm]) + circle(d: 9.6 mm, center: [-17 mm, -48 mm]) }
+  mummy_foot_bosses = extrude(mummy_foot_boss_plan, 2.5999999999999996 mm)
+  // Thicker ice for the two screws that come up from below and hold the daughter's feet.
+  frame daughter_foot_under = place(origin: [46.2 mm, -20 mm, 24 mm + up - 4.6 mm], z: [0, 0, 1], x: [0.984808, -0.173648, 0])
+  sketch daughter_foot_boss_plan on daughter_foot_under { bosses = circle(d: 9.6 mm, center: [10.5 mm, -28 mm]) + circle(d: 9.6 mm, center: [-10.5 mm, -28 mm]) }
+  daughter_foot_bosses = extrude(daughter_foot_boss_plan, 2.5999999999999996 mm)
+  // Posts for the screws that hold the floor on.
+  sketch post_plan on xy(5.5 mm) { posts = repeat(circle(d: 8 mm), at: screw_posts) }
+  posts = extrude(post_plan, 16.5 mm + up)
+  // The figures plug in here, and light goes up through them.
+  sketch mummy_hole_plan on xy(30 mm + up) { hole = circle(r: 33.2 mm, center: [-33 mm, 3 mm]) }
+  mummy_hole = cut(mummy_hole_plan, depth: 20 mm)
+  sketch daughter_hole_plan on xy(30 mm + up) { hole = circle(r: 17.8 mm, center: [46.2 mm, -20 mm]) }
+  daughter_hole = cut(daughter_hole_plan, depth: 20 mm)
+  // Cones center them.
+  mummy_cone = chamfer(edges(mummy_hole.walls, slab.end), 2 mm)
+  daughter_cone = chamfer(edges(daughter_hole.walls, slab.end), 2 mm)
+  // Shallow footprints, so the feet can't slide.
+  sketch mummy_prints on mummy_place { outline = offset(round(slot(from: [17 mm, -38 mm], to: [8 mm, -51 mm], width: 9 mm) + slot(from: [17 mm, -38 mm], to: [17 mm, -54.5 mm], width: 9 mm) + slot(from: [17 mm, -38 mm], to: [26 mm, -51 mm], width: 9 mm), 1.6 mm) + round(slot(from: [-17 mm, -38 mm], to: [-8 mm, -51 mm], width: 9 mm) + slot(from: [-17 mm, -38 mm], to: [-17 mm, -54.5 mm], width: 9 mm) + slot(from: [-17 mm, -38 mm], to: [-26 mm, -51 mm], width: 9 mm), 1.6 mm) + ((circle(r: 39.5 mm) - circle(r: 33.8 mm)) & rect(38 mm, 60 mm, center: [0, -50.35 mm])), 0.3 mm) }
+  mummy_footprints = cut(mummy_prints, depth: 1.6 mm)
+  sketch daughter_prints on daughter_place { outline = offset(round(slot(from: [10.5 mm, -21.36 mm], to: [4.92 mm, -29.42 mm], width: 5.58 mm) + slot(from: [10.5 mm, -21.36 mm], to: [10.5 mm, -31.59 mm], width: 5.58 mm) + slot(from: [10.5 mm, -21.36 mm], to: [16.08 mm, -29.42 mm], width: 5.58 mm), 0.992 mm) + round(slot(from: [-10.5 mm, -21.36 mm], to: [-4.92 mm, -29.42 mm], width: 5.58 mm) + slot(from: [-10.5 mm, -21.36 mm], to: [-10.5 mm, -31.59 mm], width: 5.58 mm) + slot(from: [-10.5 mm, -21.36 mm], to: [-16.08 mm, -29.42 mm], width: 5.58 mm), 0.992 mm) + ((circle(r: 23.5 mm) - circle(r: 18.4 mm)) & rect(23.48 mm, 60 mm, center: [0, -41.55 mm])), 0.3 mm) }
+  daughter_footprints = cut(daughter_prints, depth: 1.6 mm)
+  // One slot at the back of each hole takes the figure's key.
+  sketch key_plan on xy(30 mm + up) { slots = move(turn(rect(4.6 mm, 6 mm, center: [0, 32.3 mm]), 12 deg), by: [-33 mm, 3 mm]) + move(turn(rect(4.6 mm, 6 mm, center: [0, 16.9 mm]), -10 deg), by: [46.2 mm, -20 mm]) }
+  keys = cut(key_plan, depth: 20 mm)
+  // Holes for the feet screws, with room for their heads.
+  sketch mummy_foot_hole_plan on mummy_place { holes = circle(d: 3.4 mm, center: [17 mm, -48 mm]) + circle(d: 3.4 mm, center: [-17 mm, -48 mm]) }
+  mummy_foot_holes = cut(mummy_foot_hole_plan, depth: 9 mm)
+  mummy_foot_sinks = chamfer(edges(mummy_foot_holes.walls, mummy_foot_bosses.start), 1.5 mm)
+  sketch daughter_foot_hole_plan on daughter_place { holes = circle(d: 3.4 mm, center: [10.5 mm, -28 mm]) + circle(d: 3.4 mm, center: [-10.5 mm, -28 mm]) }
+  daughter_foot_holes = cut(daughter_foot_hole_plan, depth: 9 mm)
+  daughter_foot_sinks = chamfer(edges(daughter_foot_holes.walls, daughter_foot_bosses.start), 1.5 mm)
+  // Small holes for self-tapping M3 screws.
+  sketch pilot_plan on xy(15 mm) { pilots = repeat(circle(d: 2.6 mm), at: screw_posts) }
+  pilots = cut(pilot_plan, depth: 9.5 mm)
+  // The LED cable leaves at the back. It is open below, so any plug passes.
+  sketch arch_plan on xz(-30 mm) { arch = rect(9 mm, 20 mm, center: [-27 mm, 0], corner: 4 mm) }
+  arch = cut(arch_plan, depth: 40 mm)
+  // Low gaps at the sides and the back let cool air in under the floor.
+  sketch air_plan on yz(-100 mm) { gaps = rect(22 mm, 4 mm, center: [-4 mm, 0]) }
+  air = cut(air_plan)
+  sketch back_air_plan on xz(-30 mm) { gaps = rect(22 mm, 4 mm, center: [34 mm, 0]) }
+  back_air = cut(back_air_plan, depth: 40 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame mummy_foot_screw_1 = place(origin: [-39.6487 mm, -47.4856 mm, 24 mm + up - 4.6 mm], z: [0, 0, -1])
+  frame mummy_foot_screw_2 = place(origin: [-6.3917 mm, -40.4166 mm, 24 mm + up - 4.6 mm], z: [0, 0, -1])
+  frame daughter_foot_screw_1 = place(origin: [30.9974 mm, -45.7513 mm, 24 mm + up - 4.6 mm], z: [0, 0, -1])
+  frame daughter_foot_screw_2 = place(origin: [51.6783 mm, -49.3979 mm, 24 mm + up - 4.6 mm], z: [0, 0, -1])
+  frame mummy_at = place(origin: [-33 mm, 3 mm, 24 mm + up], z: [0, 0, 1], x: [0.978148, 0.207912, 0])
+  frame daughter_at = place(origin: [46.2 mm, -20 mm, 24 mm + up], z: [0, 0, 1], x: [0.984808, -0.173648, 0])
+  frame print_bed = place(origin: [0, 0, 24 mm + up], z: [0, 0, 1])
+}

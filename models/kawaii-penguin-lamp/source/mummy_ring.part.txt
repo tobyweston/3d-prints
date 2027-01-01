@@ -1,0 +1,15 @@
+partdown 3
+part "Mummy ring" {
+  material "PETG"
+  color "#f4f1e8"
+  made by print(walls: 4, infill: 100, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  // This ring is wider than the hole in the ice. Its screws pull the figure down onto the ice from below.
+  sketch ring_plan on xy(-4 mm) { outline = (circle(r: 37 mm) - circle(r: 31 mm)) + ((circle(d: 9 mm, center: [25.288 mm, 14.600 mm]) + circle(d: 9 mm, center: [-25.288 mm, 14.600 mm]) + circle(d: 9 mm, center: [-0.000 mm, -29.200 mm])) & circle(r: 37 mm)) }
+  ring = extrude(ring_plan, 3 mm, down: true)
+  screws = hole(ring.bottom, at: [[25.288 mm, -14.600 mm], [-25.288 mm, -14.600 mm], [-0.000 mm, 29.200 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screw_seats = axis(screws, at: ring.bottom)
+  frame print_bed = place(origin: [0, 0, -4 mm], z: [0, 0, 1])
+}

@@ -1,0 +1,69 @@
+partdown 3
+part "Base" {
+  material "PETG"
+  color "#8b8f94"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param width = 126 mm in 110..200 mm "Case width"
+  param depth = 130 mm in 120..200 mm "Case depth"
+  param t = 3 mm in 2..5 mm "Base thickness"
+  // rough: photos of the real boards gave about 10.5 mm, and a standard header gives 11 mm
+  param board_gap = 11 mm in 7..20 mm "Gap between Pi and amp board"
+  param pi_post = 5 mm in 3..10 mm "Height of the Pi posts"
+  param pcb = 1.4 mm in 1..2 mm "Pi board thickness"
+  param slide = 3.4 mm in 3..4 mm "Panel slot width"
+  // why: photos of the real board gave 48.9 mm, which matches the 49 mm standard
+  param amp_holes = 49 mm in 48..51 mm "Amp hole spacing, front to back"
+  let front_hole_y = -22.5 mm
+  let tall = pi_post + pcb + board_gap
+
+  // The floor that carries everything
+  sketch plan on xy { outline = rect(width, depth, corner: 1.5 mm) }
+  plate = extrude(plan, t)
+
+  // Lips that hold the bottom edge of both panels
+  sketch lip_plan on plate.top {
+    front_out = rect(width - 13 mm, 3 mm, center: [0, -depth / 2 + 1.5 mm])
+    front_in = rect(width - 27 mm, 2 mm, center: [0, -depth / 2 + 4 mm + slide])
+    back_out = rect(width - 13 mm, 3 mm, center: [0, depth / 2 - 1.5 mm])
+    back_in = rect(width - 27 mm, 2 mm, center: [0, depth / 2 - 4 mm - slide])
+  }
+  lips = extrude(lip_plan, 3 mm)
+
+  // Short posts under the four Pi Zero holes
+  sketch pi_plan on plate.top { posts = repeat(circle(d: 6.5 mm), at: [[-29 mm, front_hole_y], [29 mm, front_hole_y], [-29 mm, front_hole_y + 23 mm], [29 mm, front_hole_y + 23 mm]]) }
+  pi_posts = extrude(pi_plan, pi_post)
+
+  // Tall posts under the two amp holes that the Pi Zero does not reach
+  sketch amp_plan on plate.top { posts = repeat(circle(d: 8 mm), at: [[-29 mm, front_hole_y + amp_holes], [29 mm, front_hole_y + amp_holes]]) }
+  amp_posts = extrude(amp_plan, tall)
+
+  // Air comes in under the boards
+  sketch vent_plan on plate.bottom {
+    vents = repeat(slot(from: [0, 18 mm], to: [0, 1 mm], width: 2.4 mm), at: row(from: [-21 mm, 0], to: [21 mm, 0], count: 8))
+    more = repeat(slot(from: [0, -8 mm], to: [0, -25 mm], width: 2.4 mm), at: row(from: [-21 mm, 0], to: [21 mm, 0], count: 8))
+  }
+  vents = cut(vent_plan, depth: t)
+
+  // Shallow marks show where the rubber feet go
+  foot_marks = hole(plate.bottom, at: grid(center: [0, 0], count: [2, 2], step: [width - 34 mm, depth - 20 mm]), d: 10.6 mm, depth: 0.6 mm)
+
+  // Long screws go up through the front posts and the Pi into the spacers
+  spacer_screws = hole(plate.bottom, at: [[-29 mm, -front_hole_y], [29 mm, -front_hole_y]], d: 2.8 mm, counterbore_d: 5.5 mm, counterbore_depth: 2 mm)
+  // Pilot holes for screws that bite into the plastic
+  pi_pilots = hole(pi_posts.end.near([29 mm, 0.5 mm, 8 mm]), at: [[-29 mm, front_hole_y + 23 mm], [29 mm, front_hole_y + 23 mm]], d: 2.1 mm, depth: 6.5 mm)
+  amp_pilots = hole(amp_posts.end.near([29 mm, 26.5 mm, 18 mm]), at: [[-29 mm, front_hole_y + amp_holes], [29 mm, front_hole_y + amp_holes]], d: 2.1 mm, depth: 10 mm)
+  // Four M3 screws from below hold the cover
+  cover_screws = hole(plate.bottom, at: grid(center: [0, 0], count: [2, 2], step: [width - 14 mm, depth - 25.2 mm]), d: 3.4 mm)
+
+  frame seat = place(origin: [0, 0, t], z: [0, 0, 1])
+  frame pi_seat = place(origin: [0, front_hole_y - 3.5 mm, t + pi_post], z: [0, 0, 1])
+  frame amp_seat = place(origin: [0, front_hole_y - 3.5 mm, t + tall], z: [0, 0, 1])
+  frame front_slot = place(origin: [0, -depth / 2 + 3.2 mm, t + 0.2 mm], z: [0, 0, 1])
+  frame back_slot = place(origin: [0, depth / 2 - 3.2 mm, t + 0.2 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame spacer_low = place(origin: [-29 mm, front_hole_y, t + pi_post + pcb], z: [0, 0, 1])
+  frame spacer_high = place(origin: [29 mm, front_hole_y, t + pi_post + pcb], z: [0, 0, 1])
+  frame foot_seats = axis(foot_marks, at: plate.bottom)
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

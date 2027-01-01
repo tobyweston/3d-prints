@@ -1,0 +1,35 @@
+partdown 3
+part "CYD board" {
+  bought
+  designation "ESP32-2432S028"
+  mass 50 g
+  color "#d9b21f"
+  // rough: sizes come from the maker's drawing and other people's measurements. The USB sockets' places and the blocks on the back are guesses to about 1 mm.
+  sketch pcb_plan on xy { pcb = rect(86 mm, 50 mm, corner: 3.5 mm) }
+  pcb = extrude(pcb_plan, 1.6 mm, down: true)
+  mounts = hole(pcb.bottom, at: [[39 mm, -21 mm], [-39 mm, -21 mm]], d: 3.2 mm)
+  card_side_mounts = hole(pcb.bottom, at: [[39 mm, 21 mm], [-39 mm, 21 mm]], d: 3.2 mm)
+  sketch glass_plan on xy { glass = rect(69.2 mm, 50 mm, center: [0.4 mm, 0]) }
+  glass = extrude(glass_plan, 4.1 mm)
+  sketch lit_plan on glass.top { lit = rect(57.6 mm, 43.2 mm, center: [-2.3 mm, 0]) }
+  lit = cut(lit_plan, depth: 0.05 mm)
+  sketch back_plan on xy(-1.5 mm) {
+    wifi_module = rect(25.5 mm, 18 mm, center: [-30 mm, 0])
+    card_slot = rect(15 mm, 15 mm, center: [5.5 mm, -19 mm])
+    usb_c = rect(8 mm, 9 mm, center: [39.5 mm, -1.6 mm])
+    micro_usb = rect(6 mm, 7.6 mm, center: [40.5 mm, -11 mm])
+  }
+  back_parts = extrude(back_plan, 3.3 mm, down: true)
+  // The 4-pin power socket, called P1 or P5 on the board. Its place is a guess; its height is the tallest measured part
+  sketch power_plan on xy(-1.5 mm) { power = rect(7 mm, 8 mm, center: [37.8 mm, 9 mm]) }
+  power = extrude(power_plan, 5.7 mm, down: true)
+  color power "#efe9d8"
+  color lit.floor "#15324f"
+  color glass "#101114"
+  color back_parts "#b9bdc2"
+  // The board front rests on the posts
+  frame back_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame holes = axis(mounts, at: pcb.bottom)
+  frame micro_usb_face = place(origin: [43.5 mm, -11 mm, -3.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame usb_c_face = place(origin: [43.5 mm, -1.6 mm, -3.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

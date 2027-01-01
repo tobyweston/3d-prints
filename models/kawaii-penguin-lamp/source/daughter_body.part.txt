@@ -1,0 +1,77 @@
+partdown 3
+part "Daughter body" {
+  material "PETG"
+  color "#f4f1e8"
+  made by print(walls: 4, infill: 15, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  // The figure leans 8 degrees toward the other penguin. These frames are level with the ice, so the plug, ledge and base stay straight.
+  frame level = place(origin: [0.0000 mm, -0.0000 mm, 0.0000 mm], z: [0.138361, -0.015015, 0.990268], x: [0.990381, 0.001044, -0.138361])
+  frame upright = place(origin: [0, 0, 0], z: [-0.001044, -0.999887, -0.015015], x: [0.990381, 0.001044, -0.138361])
+  // The coat rests on this level ledge.
+  sketch ledge_plan on upright { rim = polygon([[20 mm, 0 mm], [21 mm, 0 mm], [27.9 mm, 4.2 mm], [27.9 mm, 5 mm], [20 mm, 5 mm]]) }
+  ledge = revolve(ledge_plan, axis: y)
+  // No ledge in front, where the belly shows.
+  frame front = place(origin: [-0.0835 mm, -79.9909 mm, -1.2012 mm], z: [-0.001044, -0.999887, -0.015015], x: [0.990381, 0.001044, -0.138361])
+  sketch front_gap_plan on front { gap = rect(34 mm, 40 mm) }
+  front_gap = cut(front_gap_plan, depth: 80 mm)
+  // The figure: a belly and a head that is open on top.
+  sketch half on xz {
+    outline = path([0, -4 mm], line([20 mm, -4 mm]), line([21 mm, 0]), spline([[24.8 mm, 4 mm], [26 mm, 10 mm], [26.2 mm, 17 mm], [25.3 mm, 29 mm], [24.1 mm, 39 mm], [23.3 mm, 47 mm], [23 mm, 53 mm], [22.17 mm, 59.25 mm], [19.48 mm, 65.5 mm]]), line([0, 65.5 mm]))
+  }
+  figure = revolve(half, axis: y)
+  // Cut level where it meets the ice.
+  sketch level_plan on level { all = rect(200 mm, 200 mm) }
+  level_cut = cut(level_plan, depth: 40 mm)
+  // The underside slopes in to the foot, so it prints without supports.
+  sketch undercut_plan on upright { way = polygon([[21.25 mm, -6 mm], [21.25 mm, 0 mm], [33.08 mm, 7 mm], [70 mm, 7 mm], [70 mm, -6 mm]]) }
+  undercut = cut(undercut_plan, axis: y)
+  // An upright foot, and the plug that drops into the ice.
+  sketch plug_plan on upright { outline = polygon([[0 mm, -3.7 mm], [17.6 mm, -3.7 mm], [17.6 mm, -2 mm], [19.6 mm, 0 mm], [21 mm, 0 mm], [21.6 mm, 2.4 mm], [18 mm, 5.5 mm], [0 mm, 5.5 mm]]) }
+  plug = revolve(plug_plan, axis: y)
+  // Hollow, with a thin wall that glows. It is thicker at the foot, so the lean never makes it thin.
+  sketch hollow_plan on xz {
+    outline = path([0, 4.6 mm], line([15.6 mm, 4.6 mm]), line([22.6 mm, 11.6 mm]), spline([[24.2 mm, 16.93 mm], [23.31 mm, 28.81 mm], [22.11 mm, 38.78 mm], [21.31 mm, 46.84 mm], [21.01 mm, 52.82 mm], [20.25 mm, 58.71 mm], [17.64 mm, 65.5 mm], [17.54 mm, 67.5 mm]]), line([0, 67.5 mm]))
+  }
+  hollow = cut(hollow_plan, axis: y)
+  sketch light_way_plan on upright { way = rect(15.6 mm, 16 mm, center: [7.8 mm, 3 mm]) }
+  light_way = cut(light_way_plan, axis: y)
+  // Posts for the screws that come up through the ring under the ice.
+  frame under = place(origin: [-0.5119 mm, 0.0556 mm, -3.6640 mm], z: [0.138361, -0.015015, 0.990268], x: [0.990381, 0.001044, -0.138361])
+  sketch boss_plan on under { posts = circle(d: 6.4 mm, center: [0.000 mm, 14.300 mm]) + circle(d: 6.4 mm, center: [-0.000 mm, -14.300 mm]) }
+  bosses = extrude(boss_plan, 9.5 mm)
+  frame boss_top = place(origin: [0.4428 mm, -0.0480 mm, 3.1689 mm], z: [0.138361, -0.015015, 0.990268], x: [0.990381, 0.001044, -0.138361])
+  sketch boss_pilot_plan on boss_top { pilots = circle(d: 2.6 mm, center: [0.000 mm, 14.300 mm]) + circle(d: 2.6 mm, center: [-0.000 mm, -14.300 mm]) }
+  boss_pilots = cut(boss_pilot_plan, depth: 9 mm)
+  // This key fits a slot in the ice, so the figure can only face the right way.
+  sketch key_plan on under { key = rect(4 mm, 3 mm, center: [0, 17.9 mm]) }
+  key = extrude(key_plan, 3.4 mm)
+  // An arch over the open head. One screw goes up through it and holds the coat on.
+  sketch arch_plan on xz { arch = polygon([[-21.2 mm, 58.44 mm], [-20.88 mm, 60.25 mm], [-18.38 mm, 66.06 mm], [-6.5 mm, 76 mm], [6.5 mm, 76 mm], [18.38 mm, 66.06 mm], [20.88 mm, 60.25 mm], [21.2 mm, 58.44 mm], [4.5 mm, 72.3 mm], [-4.5 mm, 72.3 mm]]) }
+  arch = extrude(arch_plan, 8 mm, both: true)
+  sketch screw_way_plan on xz { way = polygon([[0 mm, 70.5 mm], [3.05 mm, 70.5 mm], [3.05 mm, 72.3 mm], [1.7 mm, 73.9 mm], [1.7 mm, 78 mm], [0 mm, 78 mm]]) }
+  screw_way = cut(screw_way_plan, axis: y)
+  frame crown_screw = place(origin: [0, 0, 72.3 mm], z: [0, 0, -1])
+  // This tab fits a notch in the coat, so the coat can't turn.
+  frame ledge_top = place(origin: [0.6226 mm, -0.0676 mm, 4.4562 mm], z: [0.138361, -0.015015, 0.990268], x: [0.990381, 0.001044, -0.138361])
+  sketch tab_plan on ledge_top { tab = rect(6 mm, 4 mm, center: [0, 25.1 mm]) }
+  tab = extrude(tab_plan, 4 mm)
+  // The beak comes through here from inside, and its flange is too wide to pull out.
+  frame beak_out = place(origin: [0.000 mm, -31.396 mm, 53 mm], z: [0.000000, -1.000000, 0], x: [1.000000, 0.000000, 0])
+  sketch beak_plan on beak_out { rim = spline([[4.500 mm, 0.000 mm], [4.309 mm, 0.628 mm], [3.759 mm, 1.430 mm], [2.918 mm, 2.205 mm], [1.892 mm, 2.840 mm], [0.831 mm, 3.256 mm], [0.000 mm, 3.400 mm], [-0.831 mm, 3.256 mm], [-1.892 mm, 2.840 mm], [-2.918 mm, 2.205 mm], [-3.759 mm, 1.430 mm], [-4.309 mm, 0.628 mm], [-4.500 mm, 0.000 mm], [-4.309 mm, -0.628 mm], [-3.759 mm, -1.430 mm], [-2.918 mm, -2.205 mm], [-1.892 mm, -2.840 mm], [-0.831 mm, -3.256 mm], [0.000 mm, -3.400 mm], [0.831 mm, -3.256 mm], [1.892 mm, -2.840 mm], [2.918 mm, -2.205 mm], [3.759 mm, -1.430 mm], [4.309 mm, -0.628 mm]]) }
+  beak_hole = cut(beak_plan, depth: 16 mm)
+  frame beak_at = place(origin: [0.000 mm, -19.396 mm, 53 mm], z: [0.000000, -1.000000, 0], x: [1.000000, 0.000000, 0])
+  // The eye left comes through here from inside, and its flange is too wide to pull out.
+  frame eye_left_out = place(origin: [-14.570 mm, -26.284 mm, 59 mm], z: [-0.484810, -0.874620, 0], x: [0.874620, -0.484810, 0])
+  sketch eye_left_plan on eye_left_out { rim = circle(d: 5.1 mm) }
+  eye_left_hole = cut(eye_left_plan, depth: 16 mm)
+  frame eye_left_at = place(origin: [-8.752 mm, -15.789 mm, 59 mm], z: [-0.484810, -0.874620, 0], x: [0.874620, -0.484810, 0])
+  // The eye right comes through here from inside, and its flange is too wide to pull out.
+  frame eye_right_out = place(origin: [14.570 mm, -26.284 mm, 59 mm], z: [0.484810, -0.874620, 0], x: [0.874620, 0.484810, 0])
+  sketch eye_right_plan on eye_right_out { rim = circle(d: 5.1 mm) }
+  eye_right_hole = cut(eye_right_plan, depth: 16 mm)
+  frame eye_right_at = place(origin: [8.752 mm, -15.789 mm, 59 mm], z: [0.484810, -0.874620, 0], x: [0.874620, 0.484810, 0])
+  frame base = place(origin: [0.0000 mm, -0.0000 mm, 0.0000 mm], z: [0.138361, -0.015015, 0.990268], x: [0.990381, 0.001044, -0.138361])
+  frame coat_at = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [-0.5119 mm, 0.0556 mm, -3.6640 mm], z: [-0.138361, 0.015015, -0.990268], x: [0.990381, 0.001044, -0.138361])
+}

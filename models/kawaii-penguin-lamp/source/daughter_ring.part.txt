@@ -1,0 +1,15 @@
+partdown 3
+part "Daughter ring" {
+  material "PETG"
+  color "#f4f1e8"
+  made by print(walls: 4, infill: 100, supports: false)
+  or made by print(process: "SLS"), material "PA12"
+
+  // This ring is wider than the hole in the ice. Its screws pull the figure down onto the ice from below.
+  sketch ring_plan on xy(-4 mm) { outline = (circle(r: 21.5 mm) - circle(r: 15.6 mm)) + ((circle(d: 8.4 mm, center: [0.000 mm, 14.300 mm]) + circle(d: 8.4 mm, center: [-0.000 mm, -14.300 mm])) & circle(r: 21.5 mm)) }
+  ring = extrude(ring_plan, 3 mm, down: true)
+  screws = hole(ring.bottom, at: [[0.000 mm, -14.300 mm], [-0.000 mm, 14.300 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screw_seats = axis(screws, at: ring.bottom)
+  frame print_bed = place(origin: [0, 0, -4 mm], z: [0, 0, 1])
+}
