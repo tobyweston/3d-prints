@@ -1,0 +1,30 @@
+# 3D prints
+
+Things I design with Claude and print on a Bambu Lab A1.
+
+## Layout
+
+```
+models/
+  _template/         copy this to start a new model
+  <model-name>/      one folder per object, kebab-case
+    README.md        what it is, key sizes, print settings, print log
+    source/          the editable design
+    export/          STEP / STL / 3MF, and the Bambu Studio project
+    photos/          optional
+```
+
+`source/` is what matters most: exports can be regenerated from it, but not the other way round.
+
+## Workflow
+
+1. **Design** in a Claude session: describe the object, what it must fit, and the sizes you've measured.
+2. **Save** the source and exports into `models/<model-name>/`.
+3. **Slice** in Bambu Studio. Save the project as `export/<model-name>.bambu.3mf` to keep the plate layout and settings.
+4. **Print**, then add a line to the model's print log.
+5. **Commit.** Git history holds the versions, so there are no `_v2` files.
+
+## Models
+
+| Model | What it is | Status |
+| --- | --- | --- |

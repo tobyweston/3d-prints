@@ -1,0 +1,9 @@
+.DS_Store
+
+# Sliced output: regenerate from the Bambu Studio project
+*.gcode
+*.gcode.3mf
+
+# Python, if a model is scripted
+.venv/
+__pycache__/
