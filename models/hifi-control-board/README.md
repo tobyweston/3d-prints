@@ -7,7 +7,7 @@ A 70 x 30 mm circuit board that carries the volume knob, power light and ON butt
 
 ![Wiring](photos/wiring-sheet.png)
 
-[How it fits together](photos/how-it-fits-together.png), in the 104 x 116 x 46 mm case. Two details in that drawing are out of date: the knob is held by a small grub screw in its side, and the gap behind the panel should be 7.5 mm, not 7 mm.
+[How it fits together](photos/how-it-fits-together.png), in the 104 x 116 x 46 mm case.
 
 v2 has bigger slots for the volume control's side lugs (2.2 x 3 mm) and bigger pin holes (1.2 mm). The first board's holes were too tight. The wiring and the position of every part are unchanged. A fit plate printed from the first version doesn't count as a test of this one.
 
