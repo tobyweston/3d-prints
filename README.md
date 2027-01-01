@@ -28,3 +28,7 @@ models/
 
 | Model | What it is | Status |
 | --- | --- | --- |
+
+## Licence
+
+Unless a model's README says otherwise, everything here is licensed under [CC BY 4.0](LICENSE). You can share, adapt and sell it, as long as you credit [tobyweston](https://github.com/tobyweston), link to this repo and the licence, and say if you changed anything.
