@@ -13,8 +13,8 @@ part "Front panel" {
   param led_w = 5.3 mm in 3..9 mm "Power light hole width"
   param led_h = 2.4 mm in 1.5..6 mm "Power light hole height"
   param button_d = 12.2 mm in 6..19 mm "Power button hole"
-  // rough: the usual height of a rotary control's body, so measure it
-  param board_back = 7 mm in 5..12 mm "Space between panel and control board"
+  // why: the control's body measures 6.64 mm with calipers, plus 0.16 mm to spare. Its washer goes in front, under the nut
+  param board_back = 6.8 mm in 5..12 mm "Space between panel and control board"
   let mid = 19.8 mm
   let board_x = 6 mm
 

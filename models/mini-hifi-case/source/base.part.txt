@@ -15,7 +15,7 @@ part "Base" {
   param slide = 3.4 mm in 3..4 mm "Panel slot width"
   // why: photos of the real board gave 48.9 mm, which matches the 49 mm standard
   param amp_holes = 49 mm in 48..51 mm "Amp hole spacing, front to back"
-  let front_hole_y = -23 mm
+  let front_hole_y = -22.5 mm
   let tall = pi_post + pcb + board_gap
 
   // The floor that carries everything

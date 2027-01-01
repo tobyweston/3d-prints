@@ -3,15 +3,17 @@ part "Volume knob and control" {
   material "ABS"
   color "#1d1e20"
   bought
-  // rough: stands in for the knob and rotary encoder already in use. The photos suggest 24 to 28 mm
+  // rough: stands in for the knob and rotary encoder already in use. Ruler photos give about 26 mm across and 17.5 mm long
   param knob_d = 26 mm in 15..40 mm "Knob diameter"
   sketch cap_plan on xy(4.5 mm) { disc = circle(d: knob_d) }
-  cap = extrude(cap_plan, 14 mm)
+  cap = extrude(cap_plan, 17.5 mm)
   cap_rim = fillet(edges(cap.top, cap.sides), 1.5 mm)
   sketch shaft_plan on xy(4.5 mm) { shaft = circle(d: 7 mm) }
   bushing = extrude(shaft_plan, 7.5 mm, down: true)
-  sketch body_plan on xy(-3 mm) { body = rect(13 mm, 13 mm) }
-  body = extrude(body_plan, 7 mm, down: true)
+  sketch washer_plan on xy { ring = circle(d: 11 mm) - circle(d: 7 mm) }
+  washer = extrude(washer_plan, 0.5 mm)
+  sketch body_plan on xy(-3 mm) { body = rect(12.5 mm, 13.2 mm) }
+  body = extrude(body_plan, 6.64 mm, down: true)
   sketch mark_plan on cap.top { mark = slot(from: [0, 6 mm], to: [0, 10 mm], width: 1.4 mm) }
   mark = cut(mark_plan, depth: 0.6 mm)
   color mark "#e8e8e6"
