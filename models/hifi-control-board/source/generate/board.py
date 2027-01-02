@@ -27,13 +27,18 @@ for cx,cy,a0 in [(W-R,R,270),(W-R,30-R,0),(R,30-R,90),(R,R,180)]:
 def text(t,x,y,back=False,h=1.1):
     q=P.PCB_TEXT(b); q.SetText(t); q.SetPosition(V(x,y)); q.SetLayer(P.B_SilkS if back else P.F_SilkS); q.SetMirrored(back)
     q.SetTextSize(P.VECTOR2I(mm(h),mm(h))); q.SetTextThickness(mm(.16)); b.Add(q)
-text('HIFI CONTROL v4  FRONT',43,27.6); text('LIGHT',5.8,18.6); text('-',2.2,15,h=1.5); text('330R',14.08,22.6); text('VOLUME / PRESS',46,21.5)
+text('HIFI CONTROL v4.1  FRONT',43,27.6); text('LIGHT',5.8,18.6); text('-',2.2,15,h=1.5); text('330R',14.08,22.6); text('VOLUME / PRESS',46,21.5)
 text('REAR',60,27.6,True); text('AMP P6',36,20.7,True); text('1',47.4,13.7,True)
 text('ON BUTTON',18,22.2,True)
 text('IR TO PI PIN 11',17.5,5.3,True,.9)
-text('PRESS = ON, KNOB HOLD = OFF',31,27.6,True)
+text('BUTTON = ON, HOLD KNOB = OFF',31,27.6,True)
 text('DISPLAY',32.8,6.9,True,.9); text('GND 3V3 SCL SDA',32.8,5.3,True,.8)
 text('IR',48.5,6.9,True,.9); text('3V3 GND OUT',48.5,5.3,True,.8)
+text('(c) Toby Weston 2027',39,9.2); text('github.com/tobyweston/3d-prints',39,7,h=.9); text('+',10,15,h=1.5)
+# rear: what each ribbon pin does, and the volume control's pins, for soldering and meter checks
+text('1 KNOB A  3 KNOB B  4 PRESS',36,25.9,True,1); text('6 3V3  7 ON/SCL  9 SDA  8,10 GND',36,24.4,True,1); text('2,5 NOT USED',36,22.9,True,1)
+text('A',59.5,9.5,True,1); text('GND',62,9.5,True,.8); text('B',64.5,9.5,True,1); text('GND',59.5,20,True,.8); text('PRESS',64.5,20,True,.8)
+text('TIGHTEN NUT,',59,4.3,True,.9); text('THEN SOLDER',59,2.9,True,.9)
 enc.Reference().SetVisible(False)
 for f in b.GetFootprints():
     if f is not enc: f.Reference().SetVisible(False)

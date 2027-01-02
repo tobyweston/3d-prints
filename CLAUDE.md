@@ -10,7 +10,7 @@
 ## Conventions
 
 - Work in millimetres.
-- One folder per object: `models/<kebab-case-name>/`. Start by copying `models/_template/`, and add a row to the index in `README.md`.
+- One folder per object: `models/<kebab-case-name>/`. Start by copying `models/_template/`, and add a section to `README.md` with a summary diagram. Add the diagram to `tools/summary-diagrams.py`, and redraw it with `python3 tools/summary-diagrams.py <name>` when the model changes.
 - Name exports after the model or part: `export/<name>.step`, `.stl`, `.3mf`. The Bambu Studio project is `export/<name>.bambu.3mf`.
 - Overwrite files in place. Git history holds the versions.
 - Record sizes that must fit something real in the model's README, marked measured or assumed.

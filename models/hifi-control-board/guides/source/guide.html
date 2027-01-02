@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../../../_template/guides/guide.css"></head><body>
 <div class="cover"><h1>Hifi control board</h1><p class="sub">A volume knob, a power light and an ON button for a Raspberry Pi Zero and DigiAMP+ amplifier. What it does, how it is wired, how to build it and how to set up the software.</p>
 <div class="hero"><img src="img/pulled-apart.png" alt=""><img src="img/joined.png" alt="The control board behind the front panel, joined to the amplifier"></div>
-<div class="meta"><div><b>Status</b>Board v4, checked in software only.<br>Not ordered, built or powered.</div><div><b>Guide date</b>2 January 2027</div><div><b>Source files</b>github.com/tobyweston/3d-prints<br>models/hifi-control-board</div></div></div>
+<div class="meta"><div><b>Status</b>Board v4.1, checked in software only.<br>Not ordered, built or powered.</div><div><b>Guide date</b>2 January 2027</div><div><b>Source files</b>github.com/tobyweston/3d-prints<br>models/hifi-control-board</div></div></div>
 
 <section><h2>Before you start</h2>
 <p>The light has worked on a breadboard. The knob was wired up too, but there is no record of it working, and the ON button has never been tried. Steps marked <span class="untested">Not tested</span> come from documentation and source code, not from this amplifier.</p>
@@ -66,7 +66,8 @@
 <p>A green light drops about 2.1 V. That leaves 1.2 V across 330 ohms, or about 3.6 mA, which is safe for a Pi pin and was bright enough on the breadboard.</p>
 <h2 style="margin-top:9mm">The board</h2>
 <figure><img src="img/board-front.png" style="width:125mm" alt="Front of the board"><figcaption>Front, facing the panel: volume control, light, and resistor.</figcaption></figure>
-<figure><img src="img/board-rear.png" style="width:125mm" alt="Rear of the board"><figcaption>Rear, facing the amplifier: the plugs. 72 x 30 mm, 1.6 mm thick.</figcaption></figure></section>
+<figure><img src="img/board-rear.png" style="width:125mm" alt="Rear of the board"><figcaption>Rear, facing the amplifier: the plugs, the ribbon's pin list and the volume control's pin names. 72 x 30 mm, 1.6 mm thick.</figcaption></figure>
+<p>The labels are there for soldering and for checks with a multimeter. A and B are the knob's two turning signals. Which one means louder is set in the software.</p></section>
 
 <section><h2>What you need</h2>
 <table><tr><th>On the board</th><th>Part</th><th>Notes</th></tr>
@@ -80,14 +81,19 @@
 
 <section><h2>Step 1: trial fit</h2>
 <ol class="steps"><li>Print the fit plate and front panel.</li><li>Leave the volume control's side lugs as they are. They flare outwards so that they snap into the board.</li><li>Push the volume control and light into the plate without solder. The volume control's lugs should snap in with a firm push. The light should drop in.</li><li>Screw the plate to the panel's four pillars. Put the washer, then the nut, on the front and tighten.</li><li>Check that the plate sits flat, the nut grips and the light lines up with its slot.</li></ol>
-<p>Use the v4 fit plate, 72 mm long. Older ones are 70 mm long and their lug slots are too close together.</p>
+<p>Use the 72 mm fit plate. It suits v4 and v4.1. Older ones are 70 mm long and their lug slots are too close together.</p>
 <h2 style="margin-top:9mm">Step 2: breadboard test</h2>
 <p>Keep the breadboard as it is and add the button. Work with the power unplugged.</p>
 <ol class="steps"><li>Check the six wires against the table in the design check.</li><li>Connect one side of a push button to P6 pin 7, and the other side to ground.</li><li>With a multimeter, check that P6 pin 7 beeps to ground only while the button is pressed.</li><li>Connect the speakers, then plug in. The light should come on at once.</li><li>Do the software section, then the test record.</li></ol></section>
 
+<section><h2>Where each part goes</h2>
+<figure><img src="img/sides.jpg" style="width:132mm" alt="Which side each part goes on"></figure>
+<figure><img src="img/solder.jpg" style="width:132mm" alt="Soldering the volume control"><figcaption>These are computer models of v4. Board v4.1 has more labels on it, and is otherwise the same.</figcaption></figure></section>
+
 <section><h2>Step 3: solder the board</h2>
 <ol class="steps"><li>Front: the resistor, either way round.</li><li>Rear: box header J1, with its notch matching the drawing on the board. Then J2, with its pins pointing away from J1.</li><li>Put the volume control and light in from the front, but don't solder them. The light's <b>short</b> leg goes in the square hole marked with a minus.</li><li>Screw the board to the panel's pillars. Put the washer and nut on the front and tighten.</li><li>Solder the volume control and light. The maker advises against hand soldering the control, so heat each pin for no more than 3 seconds and let it cool before the next. Done in this order, a small height error doesn't strain the joints.</li></ol>
-<figure><img src="img/pulled-apart.png" style="width:150mm" alt="The parts pulled apart"></figure>
+
+<figure><img src="img/side-view.jpg" style="width:120mm" alt="Side view in the panel"></figure>
 <h3>Check before power goes on</h3>
 <p>Ribbon connected, power unplugged, multimeter on beep:</p>
 <table><tr><th class="tick">Done</th><th>Check</th><th>Expect</th></tr><tr><td>☐</td><td>P6 pin 1 to the knob's left pin</td><td>Beep</td></tr><tr><td>☐</td><td>P6 pin 6 to the end of the resistor farthest from the light</td><td>Beep</td></tr><tr><td>☐</td><td>P6 pin 6 (3.3 V) to pin 8 (ground)</td><td>No beep</td></tr><tr><td>☐</td><td>P6 pin 5 (5 V) to pin 6, and to pin 8</td><td>No beep</td></tr><tr><td>☐</td><td>P6 pin 7 to ground, button pressed</td><td>Beep</td></tr><tr><td>☐</td><td>P6 pin 7 to ground, button released</td><td>No beep</td></tr><tr><td>☐</td><td>Both speakers connected</td><td>Yes</td></tr></table></section>
@@ -144,5 +150,5 @@ speaker-test -D plughw:CARD=IQaudIODAC -c 2 -t wav -l 1</pre>
 <table><tr><th style="width:40mm">Extra</th><th>Needs</th><th>Verdict</th></tr><tr><td>Infrared remote</td><td>A TSOP38238 type receiver on J5, and a wire from J3 to Pi pin 11, soldered on top of the amplifier</td><td>The most useful extra. It also needs a hole in the front panel</td></tr><tr><td>Small display</td><td>An SSD1306 type I2C screen on J4. No extra wires</td><td>Nice for track names. It needs a window in the case, and shares the amplifier's control wires</td></tr><tr><td>Press for play or pause</td><td>Software only</td><td>Easy once the music player is known</td></tr><tr><td>More buttons</td><td>A wire each to a free Pi pin, such as 7, 13 or 29</td><td>Possible, but the front panel is small</td></tr><tr><td>A light that shows what the Pi is doing</td><td>A wire to Pi pin 8 and a small board change</td><td>Left out, because the light is there as a reminder to switch off</td></tr><tr><td>Switching off without the wall switch</td><td>A switch in the supply lead</td><td>Worth having if the wall switch is hard to reach. Always shut down with the knob first</td></tr></table>
 <h3>Sources</h3><ul>
 <li>IQaudIO User Guide v20, 2016: power (pages 5 and 12), gain (13), mute (28), GPIO use (32), P6 (34), knob (36), infrared (37)</li><li>IQaudIO Product Guide v32, December 2020: later boards and GPIO use (pages 10 and 21 to 23)</li><li>Bourns PEC11R data sheet, page 2: volume control sizes and soldering limits</li><li>Raspberry Pi documentation: audio board configuration, including older IQaudIO boards</li><li>Raspberry Pi Linux source, 6.12: the notes for <code>gpio-ir</code> and <code>iqaudio-dacplus</code></li><li>Photos and sketches of this amplifier and breadboard</li></ul>
-<h3>Changes</h3><table><tr><th>Board</th><th>What changed</th></tr><tr><td>v4, 2 January 2027</td><td>Volume control lug slots moved from 11.6 to 13.2 mm apart, to match the maker's drawing. Right edge 2 mm longer. Nothing else moved</td></tr><tr><td>v3, 2 January 2027</td><td>Spare holes for a display and infrared. Knob, light, ribbon, button plug and screw holes unmoved</td></tr><tr><td>v2, 1 January 2027</td><td>Bigger slots and holes for the volume control</td></tr><tr><td>v1</td><td>First layout</td></tr></table></section>
+<h3>Changes</h3><table><tr><th>Board</th><th>What changed</th></tr><tr><td>v4.1, 2 January 2027</td><td>More labels and a copyright line. The copper, holes and size are the same as v4</td></tr><tr><td>v4, 2 January 2027</td><td>Volume control lug slots moved from 11.6 to 13.2 mm apart, to match the maker's drawing. Right edge 2 mm longer. Nothing else moved</td></tr><tr><td>v3, 2 January 2027</td><td>Spare holes for a display and infrared. Knob, light, ribbon, button plug and screw holes unmoved</td></tr><tr><td>v2, 1 January 2027</td><td>Bigger slots and holes for the volume control</td></tr><tr><td>v1</td><td>First layout</td></tr></table></section>
 </body></html>
