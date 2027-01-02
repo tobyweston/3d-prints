@@ -83,7 +83,7 @@ def hifi_control_board(n):
 
 def hifi_speaker_enclosure(n):
     card(n, [(picture(f"{n}/guides/source/img/hero.png"), (30, 40, 500, 740), []), (picture(f"{n}/guides/source/img/new-box.svg"), (520, 40, 1590, 740), [])],
-         [("176 x 246 x 216 mm", "each, about 4.7 litres"), ("18 mm birch plywood", "one sheet makes the pair"), ("216 g of black PETG", "ports and plugs for the pair")])
+         [("164 x 234 x 210 mm", "each, about 4.7 litres"), ("Birch plywood", "12 mm walls, 18 mm front"), ("216 g of black PETG", "ports and plugs for the pair")])
 
 
 def kawaii_penguin_lamp(n):
