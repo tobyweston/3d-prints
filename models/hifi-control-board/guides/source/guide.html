@@ -163,7 +163,7 @@ sudo systemctl enable shairport-sync
 sudo systemctl restart shairport-sync
 systemctl status shairport-sync            # should say active (running)</pre>
 <p>Run this in the folder that holds the files from <code>source/software/</code>. The settings file names the speaker <b>Hifi</b> and makes the phone's slider change the amplifier's own <code>Digital</code> volume, the same one the knob changes.</p>
-<p>If <code>apt</code> has no such package, build the classic version from Shairport Sync's own instructions, in its <code>BUILD.md</code>.</p>
+<p>On 2 January 2027 the package for this system was version 4.3.7. The settings file is written for that version. Newer versions accept some settings that this one rejects.</p>
 <p style="break-after:avoid">Next, stop the Wi-Fi from sleeping, because that can make the speaker vanish from the phone's list:</p>
 <pre>printf '[connection]\nwifi.powersave = 2\n' | sudo tee /etc/NetworkManager/conf.d/wifi-awake.conf
 sudo reboot</pre></section>
