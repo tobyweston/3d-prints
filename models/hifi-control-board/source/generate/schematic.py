@@ -85,7 +85,7 @@ a=place('Connector_Generic','Conn_01x03','J5','IR receiver',g*128,Y5,fp=H%3,rp=(
 for p,n in (('1','IR_GPIO17'),('2','GND'),('3','3V3')): lab(n,a[p])
 text('J4: SSD1306 type screen. J5: TSOP38238 type receiver.',105,186,1.4)
 out=f'''(kicad_sch (version 20230121) (generator eeschema) (uuid {ROOT}) (paper "A4")
-(title_block (title "Hifi control board") (date "2027-01-02") (rev "3") (comment 1 "Checked in software only. Not built or powered.") (comment 2 "P6 pinout: IQaudIO User Guide v20, page 34"))
+(title_block (title "Hifi control board") (date "2027-01-02") (rev "4") (comment 1 "Checked in software only. Not built or powered.") (comment 2 "P6 pinout: IQaudIO User Guide v20, page 34"))
 (lib_symbols {" ".join(v.replace(f'(symbol "{k.split(":")[1]}"',f'(symbol "{k}"',1) for k,v in libs.items())})
 {chr(10).join(body)}
 (sheet_instances (path "/" (page "1"))))'''

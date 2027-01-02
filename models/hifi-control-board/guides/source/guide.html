@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../../../_template/guides/guide.css"></head><body>
 <div class="cover"><h1>Hifi control board</h1><p class="sub">A volume knob, a power light and an ON button for a Raspberry Pi Zero and DigiAMP+ amplifier. What it does, how it is wired, how to build it and how to set up the software.</p>
 <div class="hero"><img src="img/pulled-apart.png" alt=""><img src="img/joined.png" alt="The control board behind the front panel, joined to the amplifier"></div>
-<div class="meta"><div><b>Status</b>Board v3, checked in software only.<br>Not ordered, built or powered.</div><div><b>Guide date</b>2 January 2027</div><div><b>Source files</b>github.com/tobyweston/3d-prints<br>models/hifi-control-board</div></div></div>
+<div class="meta"><div><b>Status</b>Board v4, checked in software only.<br>Not ordered, built or powered.</div><div><b>Guide date</b>2 January 2027</div><div><b>Source files</b>github.com/tobyweston/3d-prints<br>models/hifi-control-board</div></div></div>
 
 <section><h2>Before you start</h2>
 <p>The light has worked on a breadboard. The knob was wired up too, but there is no record of it working, and the ON button has never been tried. Steps marked <span class="untested">Not tested</span> come from documentation and source code, not from this amplifier.</p>
@@ -41,11 +41,11 @@
 <table><tr><th style="width:42mm">Action</th><th>Result</th></tr><tr><td>Press after a shutdown</td><td>Starts the Pi again without switching the wall off and on. This is built into the Pi and needs no software</td></tr><tr><td>Press while running</td><td>Nothing, except that volume changes wait until you let go</td></tr></table>
 <p>The Pi also starts by itself whenever you switch on at the wall. If you always switch off there, you will rarely need the ON button.</p></section>
 
-<section><h2>Pin map: Raspberry Pi header</h2>
-<figure><img src="img/pi-header.svg" style="width:158mm" alt="Pin map of the 40-pin header"><figcaption>Pin numbers are in the circles. GPIO numbers are different, and the software uses those. Bold lines are used by the control board. "Free" means neither the amplifier nor this board uses it.</figcaption></figure></section>
+<section class="wide"><img src="img/ribbon-map.svg" style="width:100%;height:184mm;object-fit:contain" alt="Map from each control, along the ribbon and through the amplifier, to the Pi pins"></section>
 
-<section><h2>Pin map: amplifier header P6</h2>
-<figure><img src="img/p6-header.svg" style="width:160mm" alt="Pin map of header P6"><figcaption>P6 seen from above, with the 40-pin row nearest you. From IQaudIO User Guide v20, page 34.</figcaption></figure>
+<section><h2>Where the ribbon plugs in: header P6</h2>
+<p>The map on the page before shows which Pi pin each ribbon wire reaches. This page shows where those ten pins are on the amplifier.</p>
+<figure><img src="img/p6-header.svg" style="width:160mm" alt="Pin map of header P6"><figcaption>P6 seen from above, with the 40-pin row nearest you. From IQaudIO User Guide v20, page 34. The guide names the signals, but IQaudIO's circuit diagram was not available, so check the 3.3 V and ground links with a multimeter.</figcaption></figure>
 <figure><img src="img/amp-pins.jpg" style="width:108mm" alt="Photo of the amplifier with pins marked"><figcaption>P6 on this amplifier. Pin 1 is nearest the chip, at the end marked P6. The Pi header's pins are the solder points along the edge. Nothing is soldered to them in the normal build.</figcaption></figure></section>
 
 <section><h2>Design check</h2>
@@ -66,27 +66,27 @@
 <p>A green light drops about 2.1 V. That leaves 1.2 V across 330 ohms, or about 3.6 mA, which is safe for a Pi pin and was bright enough on the breadboard.</p>
 <h2 style="margin-top:9mm">The board</h2>
 <figure><img src="img/board-front.png" style="width:125mm" alt="Front of the board"><figcaption>Front, facing the panel: volume control, light, and resistor.</figcaption></figure>
-<figure><img src="img/board-rear.png" style="width:125mm" alt="Rear of the board"><figcaption>Rear, facing the amplifier: the plugs. 70 x 30 mm, 1.6 mm thick.</figcaption></figure></section>
+<figure><img src="img/board-rear.png" style="width:125mm" alt="Rear of the board"><figcaption>Rear, facing the amplifier: the plugs. 72 x 30 mm, 1.6 mm thick.</figcaption></figure></section>
 
 <section><h2>What you need</h2>
 <table><tr><th>On the board</th><th>Part</th><th>Notes</th></tr>
-<tr><td>SW1</td><td>Volume control with press switch</td><td>Yours. Body 6.64 mm deep, measured. Other sizes read from photos</td></tr><tr><td>D1</td><td>Green rectangular light</td><td>Yours. 5 x 2 mm assumed, not measured</td></tr><tr><td>R1</td><td>330 ohm resistor, 0.25 W</td><td>Yours</td></tr><tr><td>J1</td><td>2 x 5 shrouded box header, 2.54 mm</td><td>To buy</td></tr><tr><td>J2</td><td>Right-angle pin header, 2-way, 2.54 mm</td><td>To buy. A straight one would stand too tall for the case</td></tr><tr><td>J3, J4, J5</td><td>Nothing</td><td>Spare holes for an infrared receiver and a display</td></tr></table>
+<tr><td>SW1</td><td>Volume control with press switch</td><td>Yours. Body 6.64 mm deep, measured. Other sizes from the Bourns PEC11R drawing, which your photos match</td></tr><tr><td>D1</td><td>Green rectangular light</td><td>Yours. 5 x 2 mm assumed, not measured</td></tr><tr><td>R1</td><td>330 ohm resistor, 0.25 W</td><td>Yours</td></tr><tr><td>J1</td><td>2 x 5 shrouded box header, 2.54 mm</td><td>To buy</td></tr><tr><td>J2</td><td>Right-angle pin header, 2-way, 2.54 mm</td><td>To buy. A straight one would stand too tall for the case</td></tr><tr><td>J3, J4, J5</td><td>Nothing</td><td>Spare holes for an infrared receiver and a display</td></tr></table>
 <table><tr><th>Off the board</th><th>Notes</th></tr><tr><td>10-way ribbon cable, about 10 cm</td><td>A socket on each end, no strain-relief clips</td></tr><tr><td>Momentary push button and 2-way plug</td><td>Must spring back. Choose it before printing the final front panel</td></tr><tr><td>4 screws, M2.5 x 6</td><td>Hold the board to the front panel</td></tr></table>
 <p>UK sources for the small parts include CPC, Farnell, Pimoroni and The Pi Hut. Stock and prices were not checked.</p>
 <h3>Printed parts for the trial fit</h3>
 <table><tr><th>File</th><th>Filament</th><th>Grams</th><th>Supports</th><th>Cost, at £20 a kg</th></tr><tr><td>hifi-control-board-fit-plate.stl</td><td>PLA, any colour</td><td>4</td><td>None</td><td>about 8p</td></tr><tr><td>mini-hifi-case-front-panel.3mf</td><td>PETG, black</td><td>11</td><td>None</td><td>about 22p</td></tr></table>
 <h3>Ordering the board</h3>
-<p>Upload <code>export/hifi-control-board-gerbers.zip</code> without unpacking it. Choose 2 layers, 70 x 30 mm, FR-4, 1.6 mm, 1 oz copper and lead-free HASL. Any colour will do.</p></section>
+<p>Upload <code>export/hifi-control-board-gerbers.zip</code> without unpacking it. Choose 2 layers, 72 x 30 mm, FR-4, 1.6 mm, 1 oz copper and lead-free HASL. Any colour will do.</p></section>
 
 <section><h2>Step 1: trial fit</h2>
-<ol class="steps"><li>Print the fit plate and front panel.</li><li>Straighten the volume control's bent side lugs gently, once. They can snap if bent back and forth.</li><li>Push the volume control and light into the plate without solder. Neither should need force.</li><li>Screw the plate to the panel's four pillars. Put the washer, then the nut, on the front and tighten.</li><li>Check that the plate sits flat, the nut grips and the light lines up with its slot.</li></ol>
-<p>A fit plate from v2 is still a fair test. The knob, light and screw holes have not moved.</p>
+<ol class="steps"><li>Print the fit plate and front panel.</li><li>Leave the volume control's side lugs as they are. They flare outwards so that they snap into the board.</li><li>Push the volume control and light into the plate without solder. The volume control's lugs should snap in with a firm push. The light should drop in.</li><li>Screw the plate to the panel's four pillars. Put the washer, then the nut, on the front and tighten.</li><li>Check that the plate sits flat, the nut grips and the light lines up with its slot.</li></ol>
+<p>Use the v4 fit plate, 72 mm long. Older ones are 70 mm long and their lug slots are too close together.</p>
 <h2 style="margin-top:9mm">Step 2: breadboard test</h2>
 <p>Keep the breadboard as it is and add the button. Work with the power unplugged.</p>
 <ol class="steps"><li>Check the six wires against the table in the design check.</li><li>Connect one side of a push button to P6 pin 7, and the other side to ground.</li><li>With a multimeter, check that P6 pin 7 beeps to ground only while the button is pressed.</li><li>Connect the speakers, then plug in. The light should come on at once.</li><li>Do the software section, then the test record.</li></ol></section>
 
 <section><h2>Step 3: solder the board</h2>
-<ol class="steps"><li>Front: the resistor, either way round.</li><li>Rear: box header J1, with its notch matching the drawing on the board. Then J2, with its pins pointing away from J1.</li><li>Put the volume control and light in from the front, but don't solder them. The light's <b>short</b> leg goes in the square hole marked with a minus.</li><li>Screw the board to the panel's pillars. Put the washer and nut on the front and tighten.</li><li>Solder the volume control and light. Done in this order, a small height error doesn't strain the joints.</li></ol>
+<ol class="steps"><li>Front: the resistor, either way round.</li><li>Rear: box header J1, with its notch matching the drawing on the board. Then J2, with its pins pointing away from J1.</li><li>Put the volume control and light in from the front, but don't solder them. The light's <b>short</b> leg goes in the square hole marked with a minus.</li><li>Screw the board to the panel's pillars. Put the washer and nut on the front and tighten.</li><li>Solder the volume control and light. The maker advises against hand soldering the control, so heat each pin for no more than 3 seconds and let it cool before the next. Done in this order, a small height error doesn't strain the joints.</li></ol>
 <figure><img src="img/pulled-apart.png" style="width:150mm" alt="The parts pulled apart"></figure>
 <h3>Check before power goes on</h3>
 <p>Ribbon connected, power unplugged, multimeter on beep:</p>
@@ -105,7 +105,7 @@ systemctl list-units --type=service --state=running</pre>
 <p>If the Pi stops starting, put the SD card in a computer and copy that file back.</p>
 <h3>3. Add the sound settings</h3>
 <p>Put a # in front of any <code>dtparam=audio=on</code> line, then add this to the end of <code>config.txt</code>. It is in the repo as <code>source/software/config-additions.txt</code>.</p>
-<pre># Hifi control board v3: add to the end of /boot/firmware/config.txt
+<pre># Hifi control board: add to the end of /boot/firmware/config.txt
 # (older systems: /boot/config.txt). NOT YET TESTED on the real Pi.
 
 # Amplifier: 2015 IQaudIO-branded DigiAMP+. The empty dtoverlay line stops the
@@ -143,6 +143,6 @@ speaker-test -D plughw:CARD=IQaudIODAC -c 2 -t wav -l 1</pre>
 <section><h2>Extras you could add later</h2>
 <table><tr><th style="width:40mm">Extra</th><th>Needs</th><th>Verdict</th></tr><tr><td>Infrared remote</td><td>A TSOP38238 type receiver on J5, and a wire from J3 to Pi pin 11, soldered on top of the amplifier</td><td>The most useful extra. It also needs a hole in the front panel</td></tr><tr><td>Small display</td><td>An SSD1306 type I2C screen on J4. No extra wires</td><td>Nice for track names. It needs a window in the case, and shares the amplifier's control wires</td></tr><tr><td>Press for play or pause</td><td>Software only</td><td>Easy once the music player is known</td></tr><tr><td>More buttons</td><td>A wire each to a free Pi pin, such as 7, 13 or 29</td><td>Possible, but the front panel is small</td></tr><tr><td>A light that shows what the Pi is doing</td><td>A wire to Pi pin 8 and a small board change</td><td>Left out, because the light is there as a reminder to switch off</td></tr><tr><td>Switching off without the wall switch</td><td>A switch in the supply lead</td><td>Worth having if the wall switch is hard to reach. Always shut down with the knob first</td></tr></table>
 <h3>Sources</h3><ul>
-<li>IQaudIO User Guide v20, 2016: power (pages 5 and 12), gain (13), mute (28), GPIO use (32), P6 (34), knob (36), infrared (37)</li><li>IQaudIO Product Guide v32, December 2020: later boards and GPIO use (pages 10 and 21 to 23)</li><li>Raspberry Pi documentation: audio board configuration, including older IQaudIO boards</li><li>Raspberry Pi Linux source, 6.12: the notes for <code>gpio-ir</code> and <code>iqaudio-dacplus</code></li><li>Photos and sketches of this amplifier and breadboard</li></ul>
-<h3>Changes</h3><table><tr><th>Board</th><th>What changed</th></tr><tr><td>v3, 2 January 2027</td><td>Spare holes for a display and infrared. Knob, light, ribbon, button plug and screw holes unmoved</td></tr><tr><td>v2, 1 January 2027</td><td>Bigger slots and holes for the volume control</td></tr><tr><td>v1</td><td>First layout</td></tr></table></section>
+<li>IQaudIO User Guide v20, 2016: power (pages 5 and 12), gain (13), mute (28), GPIO use (32), P6 (34), knob (36), infrared (37)</li><li>IQaudIO Product Guide v32, December 2020: later boards and GPIO use (pages 10 and 21 to 23)</li><li>Bourns PEC11R data sheet, page 2: volume control sizes and soldering limits</li><li>Raspberry Pi documentation: audio board configuration, including older IQaudIO boards</li><li>Raspberry Pi Linux source, 6.12: the notes for <code>gpio-ir</code> and <code>iqaudio-dacplus</code></li><li>Photos and sketches of this amplifier and breadboard</li></ul>
+<h3>Changes</h3><table><tr><th>Board</th><th>What changed</th></tr><tr><td>v4, 2 January 2027</td><td>Volume control lug slots moved from 11.6 to 13.2 mm apart, to match the maker's drawing. Right edge 2 mm longer. Nothing else moved</td></tr><tr><td>v3, 2 January 2027</td><td>Spare holes for a display and infrared. Knob, light, ribbon, button plug and screw holes unmoved</td></tr><tr><td>v2, 1 January 2027</td><td>Bigger slots and holes for the volume control</td></tr><tr><td>v1</td><td>First layout</td></tr></table></section>
 </body></html>

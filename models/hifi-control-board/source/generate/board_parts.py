@@ -18,11 +18,11 @@ def put(lib,name,ref,val,rot,at,pin,mp,back=False):
     f.Value().SetVisible(False)
     return f
 enc=put('Rotary_Encoder','RotaryEncoder_Alps_EC12E-Switch_Vertical_H20mm','SW1','Encoder',90,(62,15),['MP'],{'A':'ENC_A_GPIO23','B':'ENC_B_GPIO24','C':'GND','S2':'KNOB_GPIO25','S1':'GND','MP':'GND'})
-# Measured control: PEC11-style, 12.5 x 13.2 mm body. Wider slots take lugs 11.2 to 12.5 mm apart; bigger pin holes take bent pins
-enc.SetValue('PEC11-style, photo-measured')
+# Bourns PEC11R drawing, rear pins with switch: lug slots 2.6 x 1.8 (+0.2) at 13.2 centres. The lugs flare to 14.0 and snap in
+enc.SetValue('Bourns PEC11R style')
 for p in enc.Pads():
     if p.GetNumber()=='MP':
-        q=p.GetPosition(); c=V(62,15); p.SetPosition(P.VECTOR2I(c.x+(1 if q.x>c.x else -1)*mm(5.8),c.y)); p.SetLocalCoord(); p.SetDrillSize(P.VECTOR2I(mm(3.0),mm(2.2))); p.SetSize(P.VECTOR2I(mm(3.8),mm(3.0)))
+        q=p.GetPosition(); c=V(62,15); p.SetPosition(P.VECTOR2I(c.x+(1 if q.x>c.x else -1)*mm(6.6),c.y)); p.SetLocalCoord(); p.SetDrillSize(P.VECTOR2I(mm(2.8),mm(2.0))); p.SetSize(P.VECTOR2I(mm(3.8),mm(3.0)))
     else: p.SetDrillSize(P.VECTOR2I(mm(1.2),mm(1.2))); p.SetSize(P.VECTOR2I(mm(2.0),mm(2.0)))
 led=put('LED_THT','LED_Rectangular_W5.0mm_H2.0mm','D1','Green',0,(6.12,15),['1','2'],{'1':'GND','2':'LED_A'})
 r=put('Resistor_THT','R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal','R1','330R',0,(14.08,25),['1','2'],{'1':'LED_A','2':'3V3'})

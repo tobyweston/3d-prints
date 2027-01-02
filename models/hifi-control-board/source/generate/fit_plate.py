@@ -1,7 +1,7 @@
 
 import pcbnew as P, shapely.geometry as g, trimesh, sys
 def plate(f,ex=0.0):
-    b=P.LoadBoard(f); s=g.box(2,2,68,28).buffer(2,quad_segs=16)
+    b=P.LoadBoard(f); s=g.box(2,2,70,28).buffer(2,quad_segs=16)
     for fp in b.GetFootprints():
         for p in fp.Pads():
             d=p.GetDrillSize(); c=p.GetPosition(); x,y=c.x/1e6-100,130-c.y/1e6

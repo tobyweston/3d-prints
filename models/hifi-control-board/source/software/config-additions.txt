@@ -1,4 +1,4 @@
-# Hifi control board v3: add to the end of /boot/firmware/config.txt
+# Hifi control board: add to the end of /boot/firmware/config.txt
 # (older systems: /boot/config.txt). NOT YET TESTED on the real Pi.
 
 # Amplifier: 2015 IQaudIO-branded DigiAMP+. The empty dtoverlay line stops the
