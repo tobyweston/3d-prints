@@ -29,7 +29,8 @@
 <tr><td>Power</td><td>30 W, 60 W peak</td><td>A fair match for the amplifier.</td></tr>
 <tr><td>Coil resistance</td><td>3.8 ohm</td><td>What a multimeter should roughly read.</td></tr></table>
 <h3>The amplifier</h3>
-<p>The IQaudIO DigiAMP+ uses a TI TAS5756M chip. TI lists about 15 W into 4 ohm from a 12 V supply, and 20 W from 24 V, at low distortion. It accepts loads down to 3 ohm in this arrangement, so a 4 ohm driver is fine. Going from 15 W to 20 W adds only about 1 dB.</p>
+<p>The IQaudIO DigiAMP+ uses a TI TAS5756M chip. TI lists about 15 W into 4 ohm from a 12 V supply, and 18 W from 19 V, at low distortion. It accepts loads down to 3 ohm in this arrangement, so a 4 ohm driver is fine. Going from 15 W to 18 W adds less than 1 dB.</p>
+<div class="warn"><p><b>Use a 12 to 19 V supply, never 24 V.</b> The guide for this 2015 DigiAMP+ gives 12 to 19 V. Newer boards accept more.</p></div>
 </section>
 
 <section><h2>Review: the old design</h2>
@@ -54,7 +55,7 @@
 <tr><td>Level at 60 Hz</td><td>-19 dB</td><td>-9 dB</td><td>0 dB</td><td>-10 dB</td></tr>
 <tr><td>Longest bass delay</td><td>10 ms</td><td>13 ms</td><td>30 ms</td><td>3 ms</td></tr></table>
 <h3>How loud it can go</h3>
-<figure><img src="img/loudest.svg" alt="Predicted loudest level"><figcaption>One speaker at 1 m, with 20 W, 4 mm of cone movement each way and port air under 17 m/s. Two speakers add up to 6 dB in the bass.</figcaption></figure>
+<figure><img src="img/loudest.svg" alt="Predicted loudest level"><figcaption>One speaker at 1 m, with 18 W, 4 mm of cone movement each way and port air under 17 m/s. Two speakers add up to 6 dB in the bass.</figcaption></figure>
 <p>The port buys about 10 dB at 60 Hz. These are still small speakers. They should fill a desk or a small room, not a party.</p>
 <h3>The price of the port: delay</h3>
 <figure><img src="img/delay.svg" alt="Predicted delay"><figcaption>How late each note leaves the speaker.</figcaption></figure>

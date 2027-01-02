@@ -73,7 +73,7 @@ def level(r):
     """dB against the average from 600 to 1000 Hz."""
     return r['spl'] - r['spl'][(f > 600) & (f < 1000)].mean()
 
-def loudest(fn, watts=20, move=4.0, air=17.0):
+def loudest(fn, watts=18, move=4.0, air=17.0):
     """Loudest clean level: amp power, a guessed 4 mm of cone movement each way, and port air speed."""
     r = fn(volts=1.0); v = np.sqrt(watts * 4) * np.ones_like(f); v = np.minimum(v, move / r['x'])
     if 'air' in r: v = np.minimum(v, air / r['air'])
