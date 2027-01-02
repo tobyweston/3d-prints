@@ -1,6 +1,7 @@
 partdown 3
 assembly "Mini hifi amplifier case" {
   use base = part("base.part")
+  use lettering = part("lettering.part")
   use pi = part("pi.part")
   use spacer_a = part("spacer.part")
   use spacer_b = part("spacer.part")
@@ -16,6 +17,7 @@ assembly "Mini hifi amplifier case" {
   use feet = part("foot.part", copies: 4)
   use cover = part("cover.part")
 
+  joint lettering_fix = fixed(base.word_seat, lettering.seat)
   joint pi_fix = fixed(base.pi_seat, pi.seat)
   joint amp_fix = fixed(base.amp_seat, amp.seat)
   joint spacer_a_fix = fixed(base.spacer_low, spacer_a.seat)
