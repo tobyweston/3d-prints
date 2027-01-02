@@ -2,7 +2,7 @@ partdown 3
 part "Base" {
   material "PETG"
   color "#8b8f94"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 3, infill: 20, multicolor: true, piece: "base")
   or made by print(process: "SLS"), material "PA12"
 
   param width = 104 mm in 102..200 mm "Case width"
@@ -57,6 +57,19 @@ part "Base" {
   // Four M3 screws from below hold the cover
   cover_screws = hole(plate.bottom, at: grid(center: [0, -1.5 mm], count: [2, 2], step: [width - 14 mm, 45 mm]), d: 3.4 mm)
 
+  // Shallow pockets for the lettering, which prints in a second colour. Keep these words the same as in lettering.part
+  sketch words on plate.bottom {
+    w0 = text("TO SWITCH OFF", height: 4 mm, font: bold, at: [0, 52 mm], align: center)
+    w1 = text("1 HOLD KNOB 3 SEC", height: 4 mm, font: bold, at: [0, 45.5 mm], align: center)
+    w2 = text("2 WAIT 30 SEC", height: 4 mm, font: bold, at: [0, 39 mm], align: center)
+    w3 = text("3 OFF AT THE WALL", height: 4 mm, font: bold, at: [0, 32.5 mm], align: center)
+    w4 = text("LIGHT ON = STILL HAS POWER", height: 4 mm, font: bold, at: [0, 26.5 mm], align: center)
+    w5 = text("TURN: VOLUME   PRESS: MUTE", height: 4 mm, font: bold, at: [0, -33.5 mm], align: center)
+    w6 = text("ON BUTTON: STARTS IT AGAIN", height: 4 mm, font: bold, at: [0, -40.5 mm], align: center)
+    w7 = text("12-19V DC ONLY", height: 4 mm, font: bold, at: [0, -52 mm], align: center)
+  }
+  word_pockets = cut(words, depth: 0.4 mm)
+
   frame seat = place(origin: [0, 0, t], z: [0, 0, 1])
   frame pi_seat = place(origin: [0, front_hole_y - 3.5 mm, t + pi_post], z: [0, 0, 1])
   frame amp_seat = place(origin: [0, front_hole_y - 3.5 mm, t + tall], z: [0, 0, 1])
@@ -65,5 +78,6 @@ part "Base" {
   frame spacer_low = place(origin: [-29 mm, front_hole_y, t + pi_post + pcb], z: [0, 0, 1])
   frame spacer_high = place(origin: [29 mm, front_hole_y, t + pi_post + pcb], z: [0, 0, 1])
   frame foot_seats = axis(foot_marks, at: plate.bottom)
+  frame word_seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
   frame print_bed = place(plate.bottom, at: [0, 0])
 }

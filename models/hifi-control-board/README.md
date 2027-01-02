@@ -1,13 +1,15 @@
 # Hifi control board
 
-A 70 x 30 mm circuit board that carries the volume knob, power light and ON button for the [mini hifi case](../mini-hifi-case/). One 10-way ribbon joins it to header P6 on a 2015 IQaudIO DigiAMP+. Nothing connects to the Pi itself.
+A 72 x 30 mm circuit board that carries the volume knob, power light and ON button for the [mini hifi case](../mini-hifi-case/). One 10-way ribbon joins it to header P6 on a 2015 IQaudIO DigiAMP+. Nothing connects to the Pi itself.
 
-- **Status:** v3 board, designing. Checked in software only: not ordered, built or powered.
+- **Status:** v4 board, designing. Checked in software only: not ordered, built or powered.
 - **Claude artifact:** none. The design is a KiCad 7 board.
 
 **[Read the guide (PDF)](guides/hifi-control-board-guide.pdf)**: background, pin maps, schematic, build steps, software and tests.
 
-![Schematic](photos/schematic.png)
+![Which Pi pin each control uses](photos/ribbon-map.png)
+
+The same wiring as a [schematic](photos/schematic.png).
 
 [How it fits together](photos/how-it-fits-together.png), in the 104 x 116 x 46 mm case.
 
@@ -15,7 +17,9 @@ A 70 x 30 mm circuit board that carries the volume knob, power light and ON butt
 - **Knob:** turn for volume, press to mute, hold for 3 seconds to shut the Pi down.
 - **ON button:** starts the Pi again after a shutdown.
 
-v3 adds spare holes to v2, for an I2C display (J4) and an infrared receiver (J3 and J5). Leave them empty for now. Nothing else has moved, so a fit plate from v2 is still a fair test.
+Spare holes take an I2C display (J4) and an infrared receiver (J3 and J5). Leave them empty for now.
+
+v4 moves the volume control's lug slots from 11.6 to 13.2 mm apart, to match the maker's drawing, and adds 2 mm to the right edge. Nothing else has moved. Don't use the 70 mm fit plates or order files from v1 to v3: the volume control may not fit them.
 
 ## Key dimensions
 
@@ -23,9 +27,9 @@ Positions are seen from the front, from the bottom left corner.
 
 | Dimension | Value (mm) | Why |
 | --- | --- | --- |
-| Board | 70 x 30 x 1.6 | Fits behind the case's front panel |
+| Board | 72 x 30 x 1.6 | Fits behind the case's front panel, with 6 to spare beside the right edge and 3 to the cover's rails |
 | Screw holes | (3, 3) (67, 3) (3, 27) (67, 27) | Match the case's pillars |
-| Volume control | (62, 15) | Body 6.64 tall, measured with calipers, without the washer. About 12.5 x 13.2 across, washer 0.5, M7 thread: read from photos, not measured. Looks like the Bourns PEC11 pattern |
+| Volume control | (62, 15) | Body 6.64 tall, measured with calipers, without the washer. Lugs 14.0 across, in 2.8 x 2.0 slots at 13.2 centres: from the Bourns PEC11R drawing. Photos scale to the same 14.0, but the part number is not confirmed |
 | Power light | (6.12, 15) | Assumed 5 x 2, not measured |
 | Panel to board gap | 6.8 | The 6.64 body plus 0.16 spare. The control's washer goes in front of the panel, under the nut |
 | Ribbon connector, rear | (36, 15) | Keep 15 clear behind the board |
@@ -44,22 +48,22 @@ Positions are seen from the front, from the bottom left corner.
 - `guides/hifi-control-board-guide.pdf`: the instruction booklet. Rebuild it with `python3 tools/build-guide.py hifi-control-board`
 - `source/hifi-control-board.kicad_sch`: the editable schematic
 - `source/hifi-control-board.kicad_pcb`: the editable board
-- `source/generate/`: the scripts that wrote both, for KiCad 7. `compare.py` checks that they agree
+- `source/generate/`: the scripts that wrote both, for KiCad 7. `compare.py` checks that they agree, and `board_pictures.py` draws the guide's board pictures
 - `source/software/`: settings and the knob program for the Pi. Not tested on the Pi
 - `export/hifi-control-board-fit-plate.stl`: a printed dummy of the board, to check that the parts drop in
 - `export/hifi-control-board-gerbers.zip`: files for a PCB maker. Don't order until the fit plate and breadboard both check out
-- `photos/`: the schematic and the assembly drawing
+- `photos/`: the pin map, the schematic and the assembly drawing
 
 ## Ordering the board
 
-Print the fit plate first. Order only if the volume control and light both drop in without force. Straighten the volume control's bent side lugs gently, once, because they can snap.
+Print the fit plate first. Order only if the volume control snaps in and the light drops in. Don't straighten the volume control's side lugs: they flare outwards so that they grip the board.
 
 Upload `export/hifi-control-board-gerbers.zip` as it is, with these settings:
 
 | Setting | Value |
 | --- | --- |
 | Layers | 2 |
-| Size | 70 x 30 mm |
+| Size | 72 x 30 mm |
 | Material and thickness | FR-4, 1.6 mm |
 | Copper | 1 oz |
 | Finish | Lead-free HASL |
@@ -70,7 +74,7 @@ Upload `export/hifi-control-board-gerbers.zip` as it is, with these settings:
 1. Solder the resistor, ribbon connector and right-angle header.
 2. Put the volume control and light in their holes, but don't solder them yet.
 3. Screw the board to the front panel's pillars and tighten the volume control's nut, with its washer in front of the panel.
-4. Solder the volume control and light. Done in this order, a small height error doesn't strain the joints.
+4. Solder the volume control and light. Done in this order, a small height error doesn't strain the joints. The maker advises against hand soldering the control, so heat each pin for no more than 3 seconds and let it cool before the next.
 
 ## Print settings (fit plate)
 

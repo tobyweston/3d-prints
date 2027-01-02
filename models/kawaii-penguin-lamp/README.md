@@ -4,6 +4,7 @@ A mummy penguin and her daughter leaning together on an ice pebble, lit from ins
 
 - **Status:** designing. Modelled only, not known to have been printed.
 - **Claude artifact:** https://claude.ai/artifact/JqCbvpjWa3jR7AcTLz3dPw (private to the owner)
+- **Guide:** [guides/kawaii-penguin-lamp-guide.pdf](guides/kawaii-penguin-lamp-guide.pdf). Draft: nothing in it has been tried on a real print
 
 ![Render](photos/render.png)
 

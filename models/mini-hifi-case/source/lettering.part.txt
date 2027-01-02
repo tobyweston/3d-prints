@@ -1,0 +1,21 @@
+partdown 3
+part "Lettering" {
+  material "PETG"
+  color "#1c1d1f"
+  made by print(walls: 3, infill: 20, multicolor: true, piece: "base")
+  // why: two layers of 0.2 mm, flush with the underside. The same words are cut into base.part, so change both
+  param depth = 0.4 mm in 0.2..1 mm "Lettering depth"
+  // Read from below, with the front of the case at the top
+  sketch words on xy {
+    w0 = text("TO SWITCH OFF", height: 4 mm, font: bold, at: [0, 52 mm], align: center)
+    w1 = text("1 HOLD KNOB 3 SEC", height: 4 mm, font: bold, at: [0, 45.5 mm], align: center)
+    w2 = text("2 WAIT 30 SEC", height: 4 mm, font: bold, at: [0, 39 mm], align: center)
+    w3 = text("3 OFF AT THE WALL", height: 4 mm, font: bold, at: [0, 32.5 mm], align: center)
+    w4 = text("LIGHT ON = STILL HAS POWER", height: 4 mm, font: bold, at: [0, 26.5 mm], align: center)
+    w5 = text("TURN: VOLUME   PRESS: MUTE", height: 4 mm, font: bold, at: [0, -33.5 mm], align: center)
+    w6 = text("ON BUTTON: STARTS IT AGAIN", height: 4 mm, font: bold, at: [0, -40.5 mm], align: center)
+    w7 = text("12-19V DC ONLY", height: 4 mm, font: bold, at: [0, -52 mm], align: center)
+  }
+  letters = extrude(words, depth, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

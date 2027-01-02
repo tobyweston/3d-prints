@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Kawaii penguin lamp guide (draft)</title>
+<link rel="stylesheet" href="../../../_template/guides/guide.css">
+<style>.fill td{height:10.5mm}.draft{display:inline-block;background:#d96b3f;color:#fff;font-weight:700;font-size:11pt;border-radius:1mm;padding:1mm 3mm;margin:0 0 5mm;align-self:flex-start}.box{display:inline-block;width:3.4mm;height:3.4mm;border:.3mm solid #1d2126;border-radius:.5mm;vertical-align:-.4mm;margin-right:2mm}.checks{list-style:none;padding:0}.checks li{padding-left:6mm;text-indent:-6mm;break-inside:avoid}</style></head><body>
+
+<div class="cover"><div class="draft">DRAFT: not yet printed or tested</div><h1>Kawaii penguin lamp</h1><p class="sub">A mummy penguin and her daughter, leaning together on an ice pebble and lit from inside. How to print it, build it and check it before it goes near a child.</p>
+<div class="hero"><img src="img/hero.jpg" alt="Computer drawing of the finished lamp"></div>
+<div class="meta"><div><b>Status</b>Draft. Designed on a computer only.<br>No part has been printed.</div><div><b>Guide date</b>2 January 2027</div><div><b>Source files</b>github.com/tobyweston/3d-prints<br>models/kawaii-penguin-lamp</div></div></div>
+
+<section><h2>Before you start</h2>
+<p>This guide is a draft because nobody has built the lamp yet. Every picture is a computer drawing. Steps marked <span class="untested">Not tested</span> are the ones most likely to change after the first print.</p>
+<div class="warn"><p><b>This is a lamp, not a toy</b></p><ul>
+<li><b>Small parts.</b> The eyes, beaks, screws, cable clamp and the daughter's feet are small enough to choke on. Children under 3 should never handle the lamp. Keep all children away while you build it.</li>
+<li><b>Cable.</b> The kit's cable is 1.5 m long, and a long cable can strangle. Keep the lamp and its cable at least 1 m from any cot or bed that a small child sleeps in, and fix the cable behind furniture.</li>
+<li><b>Heat.</b> Nobody has measured how warm the light gets inside this lamp. Don't leave it on unattended until it has passed the heat test on page 12.</li>
+<li><b>Falls.</b> A hard fall could crack the lamp or snap off a flipper tip, leaving a small or sharp piece.</li></ul></div>
+<p>It has not been tested to any toy or lighting standard. Have someone qualified look at the finished lamp before it goes in a child's room. Build it for your own home, not to sell.</p>
+<h3>Order of work</h3>
+<ol class="steps"><li><b>Buy the light kit and measure it.</b> The lamp is drawn around a size from a shop page. Print nothing until you have checked it.</li><li><b>Test your white filament</b> over a torch.</li><li><b>Print the daughter as a trial.</b> She uses the same kinds of joint as Mummy, and far less filament.</li><li><b>Print the rest,</b> then build it.</li><li><b>Do the safety checks</b> and fill in the test record. The lamp isn't finished until every line has a pass.</li></ol>
+<h3>What is known so far</h3>
+<table><tr><th style="width:62mm">Checked on the computer</th><th>Result</th></tr>
+<tr><td>Parts clashing</td><td>None found in a quick check of the model</td></tr>
+<tr><td>A bump at a bedside</td><td>Stayed upright when Mummy was pushed with 2 N, about the weight of a 200 g object</td></tr>
+<tr><td>Foot and flipper strength</td><td>Estimated by hand to hold a 90 N pull (about 9 kg). The feet have the smaller margin, about 1.4 times</td></tr>
+<tr><td>Heat, falls, real fit, brightness</td><td><b>Unknown.</b> Only a real print can answer these</td></tr></table></section>
+
+<section><h2>Background: the light</h2>
+<p>The light is Bambu Lab's LED Lamp Kit 001 (MH001). It is a round puck that plugs into a USB charger. Its figures come from shop pages, not from a real one on the bench.</p>
+<table><tr><th style="width:46mm">Feature</th><th>Shop page</th><th>What the lamp allows for</th></tr>
+<tr><td>Size</td><td>59 mm wide, 18 mm high</td><td>59.5 mm wide with a 0.5 mm gap all round, 18 mm high</td></tr>
+<tr><td>Power</td><td>5 V DC, 3 W</td><td>Air slots under the puck and behind each head</td></tr>
+<tr><td>Cable</td><td>1.5 m long. Thickness not given</td><td>A clamp for cables 2.5 to 4 mm thick</td></tr>
+<tr><td>Light</td><td>Warm white. Brightness not given</td><td>The glow was only simulated, with a guess of 200 lumens</td></tr>
+<tr><td>In the box</td><td>LED lamp, 2 spare screws, 1 spare double-sided tape</td><td>The tape can hold the puck down. Buy the lamp's 17 screws separately</td></tr></table>
+<p>The maker says to use a USB supply of the right voltage, to keep the light indoors at room temperature, and to keep it dry.</p>
+<h3>Why PETG, not PLA</h3>
+<p>Every part is PETG. It starts to soften at about 65 to 85 °C, depending on the brand, while PLA can soften from about 55 °C. PETG is also less brittle, so it is less likely to shatter in a fall. Don't swap it for PLA.</p>
+</section>
+
+<section><h2>How it works</h2>
+<figure><svg viewBox="0 0 1280 1090" style="width:150mm;font:600 23px Inter,Helvetica,Arial,sans-serif"><defs><marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f7fb8"/></marker></defs>
+<image href="img/section.jpg" x="0" y="0" width="1280" height="960"/>
+<g stroke="#1f7fb8" stroke-width="6" fill="none" marker-end="url(#o)"><path d="M400 990V920"/><path d="M1012 990V920"/><path d="M455 720V480"/><path d="M500 330V190"/><path d="M850 670V470"/></g>
+<g stroke="#d9531e" stroke-width="3"><path d="M1130 830H800"/><path d="M1020 120H565"/><path d="M1060 250L858 362"/><path d="M130 640H262"/><path d="M515 1020V870"/></g>
+<g fill="#d9531e"><circle cx="800" cy="830" r="6"/><circle cx="565" cy="120" r="6"/><circle cx="858" cy="362" r="6"/><circle cx="272" cy="640" r="6"/><circle cx="515" cy="868" r="6"/></g>
+<g fill="#1d2126"><text x="1140" y="826">LED puck</text><text x="1028" y="128">Air slots behind</text><text x="1028" y="156">Mummy's head</text><text x="1066" y="246">Slots behind</text><text x="1066" y="274">daughter's head</text><text x="122" y="634" text-anchor="end">White</text><text x="122" y="662" text-anchor="end">body</text><text x="515" y="1046" text-anchor="middle">Cable clamp</text></g><g fill="#1f7fb8"><text x="350" y="1046" text-anchor="middle">Cool air in</text><text x="1012" y="1024" text-anchor="middle">Cool air in</text></g></svg>
+<figcaption>The lamp cut through the middle, seen from the front. Blue arrows show the path the air is meant to take. That airflow has not been measured.</figcaption></figure>
+<p>The puck sits between the two penguins, hidden in the ice. Its light goes up into both hollow bodies and glows through their thin white fronts. The navy coats are thicker and darker, so they should stay dark. The model shows both bellies about equally bright, with a small brighter patch between the feet.</p>
+<h3>What holds it together</h3>
+<table><tr><th style="width:46mm">Part</th><th>Held by</th></tr>
+<tr><td>Eyes and beaks</td><td>A lip on the inside that is wider than the hole, so they can't come out of the front. Glue only stops them falling back in</td></tr>
+<tr><td>Coats</td><td>One screw, driven up into each coat from inside the head</td></tr>
+<tr><td>Feet</td><td>Two screws for each pair, driven up from inside the ice. They don't rely on glue</td></tr>
+<tr><td>Penguins</td><td>A ring under the ice: three screws for Mummy, two for her daughter</td></tr>
+<tr><td>Cable</td><td>A bar that bends the cable over a small ridge, so a tug should stop there and not at the light</td></tr>
+<tr><td>Floor</td><td>Four screws from below</td></tr></table></section>
+
+<section><h2>All the parts</h2><figure><img src="img/exploded.jpg" style="height:212mm" alt="Exploded drawing of every part"><figcaption>Everything pulled apart. The eyes and beaks are drawn below the bodies because they go in from underneath.</figcaption></figure></section>
+
+<section><h2>What you need</h2>
+<table><tr><th>Part</th><th>Size or type</th><th>How many</th><th>Measured?</th></tr>
+<tr><td>Bambu LED Lamp Kit 001</td><td>59 x 18 mm puck, 5 V, 3 W</td><td>1</td><td>No, shop figure</td></tr>
+<tr><td>Countersunk self-tapping screws for plastic</td><td>M3 x 8 mm</td><td>17</td><td>No, drawn size</td></tr>
+<tr><td>USB charger</td><td>5 V, UKCA or CE marked, a brand you know. It must give at least the current on the kit's label</td><td>1</td><td>n/a</td></tr>
+<tr><td>Superglue gel</td><td>Small tube, for the eyes and beaks</td><td>1</td><td>n/a</td></tr>
+<tr><td>Small cable tie</td><td>2.5 mm wide, for a cable thinner than 2.5 mm</td><td>1</td><td>n/a</td></tr></table>
+<h3>Where the 17 screws go</h3>
+<table><tr><th>Coats</th><th>Feet</th><th>Rings</th><th>Cable clamp</th><th>Floor</th><th>Total</th></tr><tr><td>2</td><td>4</td><td>5</td><td>2</td><td>4</td><td><b>17</b>. Buy a few spare</td></tr></table>
+<h3>Tools</h3>
+<p>Calipers or a ruler. A Phillips screwdriver with a shaft at least 120 mm long, to reach up inside Mummy. Eye protection, a folded towel, a pencil and some reusable tack.</p>
+<h3>Printed parts</h3>
+<table><tr><th style="width:15mm">Plate</th><th>Parts</th><th>PETG colour</th><th>Grams</th><th>Supports</th><th>Cost</th></tr>
+<tr><td>1</td><td>Ice pebble, Mummy body, Mummy ring</td><td>White</td><td>286</td><td>None</td><td>£7.15</td></tr>
+<tr><td>2</td><td>Floor, daughter body, daughter ring, cable clamp</td><td>White</td><td>84</td><td>None</td><td>£2.10</td></tr>
+<tr><td>3</td><td>Mummy coat, daughter coat</td><td>Navy</td><td>117</td><td>Yes</td><td>£2.93</td></tr>
+<tr><td>4</td><td>Both pairs of feet, both beaks</td><td>Orange</td><td>13</td><td>None</td><td>£0.33</td></tr>
+<tr><td>5</td><td>Four eyes</td><td>Black</td><td>2</td><td>None</td><td>£0.05</td></tr>
+<tr><td></td><td><b>Total</b></td><td></td><td><b>502</b></td><td></td><td><b>About £12.50</b></td></tr></table>
+<p>The files are <code>export/kawaii-penguin-lamp-plate-1.3mf</code> to <code>plate-5.3mf</code>. Grams are estimates and leave out supports. Cost assumes £25 a kilo and counts only the filament used, so buying four spools costs more. A small black sample is plenty for the eyes.</p></section>
+
+<section><h2>Measure and test first</h2>
+<ol class="steps">
+<li><b>Measure the puck.</b> Write its width and height in the test record. If either differs from 59.5 x 18 mm by more than 0.5 mm, stop. Change "LED puck width" and "LED puck height" on the floor part of the design, then export plates 1 and 2 again. The ice follows the puck's height, so both plates change.</li>
+<li><b>Measure the cable's thickness.</b> From 2.5 to 4 mm is fine. If it is thinner, plan to use the cable tie. If it is thicker, set "Gap left for the cable" on the floor part to about 1 mm less than your cable, then export plate 2 again.</li>
+<li><b>Try the light on its own</b> with the charger you will use. Check the charger's label against the kit's.</li>
+<li><b>Glow test.</b> Print a flat square in your white PETG, 40 x 40 x 2 mm. In a dark room, hold it over a phone torch. You want a soft, even glow. If it is dim, try another white. Avoid silk filament, and translucent white, which would show the screws and light as shadows.</li></ol>
+<h2 style="margin-top:9mm">Print</h2>
+<p>Open each 3MF file in Bambu Studio. The parts are already laid out for the Bambu Lab A1, and each part carries the settings below. Dry the PETG first, and use the temperatures for your brand. The design records no nozzle size. A 0.4 mm nozzle is assumed here.</p>
+<table><tr><th>Parts</th><th>Layer</th><th>Walls</th><th>Infill</th><th>Notes</th></tr>
+<tr><td>Ice pebble, rings, clamp</td><td>0.2 mm</td><td>4</td><td>100%</td><td>The ice prints upside down. Keep it as laid out</td></tr>
+<tr><td>Bodies</td><td>0.2 mm</td><td>4</td><td>15%</td><td></td></tr>
+<tr><td>Floor</td><td>0.2 mm</td><td>3</td><td>20%</td><td></td></tr>
+<tr><td>Coats</td><td>0.2 mm</td><td>5</td><td>40%</td><td>Supports on. Don't lower the walls or infill: they make the flippers strong</td></tr>
+<tr><td>Feet</td><td>0.2 mm</td><td>4</td><td>30%</td><td></td></tr>
+<tr><td>Eyes, beaks</td><td>0.12 mm</td><td>3</td><td>100%</td><td>Small, so check that they stick to the plate</td></tr></table>
+<h3>Trial print: the daughter <span class="untested">Not tested</span></h3>
+<p>Print only the daughter's parts from plates 2 to 5: her body, coat, feet, beak and two eyes. Leave out the other parts on each plate. Then do her half of steps 1 and 2 on the next page. Check that the eyes and beak fit, the coat slides on and its screw bites. Her fit in the ice can't be checked until the pebble is printed.</p>
+<h3>Clean up</h3>
+<p>Peel the supports off the coats gently, from under the flipper tips first and then from the curve above the beak, which is thin. Smooth any sharp edge you can feel. Throw away any part with a crack or with layers that are coming apart.</p></section>
+
+<section><h2>Build the penguins <span class="untested">Not tested</span></h2>
+<div class="note"><p><b>Screws cut their own thread.</b> Turn them slowly and stop as soon as the head is flush. Too tight and they strip the plastic. This matters most for the feet, which are the shallowest.</p></div>
+<figure><img src="img/coat.jpg" style="width:158mm" alt="Mummy's coat, body, eyes, beak and head screw"><figcaption>Mummy's parts. The daughter goes together in the same way.</figcaption></figure>
+<ol class="steps">
+<li><b>Push the eyes and beak in from inside the body,</b> through the open bottom. Use a finger, or stand each piece on a pencil tipped with tack. Push until its lip sits flat on the inside wall.<br>Wear eye protection for the glue, keep it off your skin and keep children away. Put superglue gel round each lip, on the inside only. Let it set, then press each piece from the front. None should move.</li>
+<li><b>Slide the coat on.</b> The penguins lean, so follow the body's slope and don't push straight down. Line up the notch in the coat with the tab at the back. Turn the penguin over and drive one screw up through the arch in the head until it is flush. Pull the coat firmly. It should not lift.</li>
+<li><b>Do the same for the other penguin.</b></li></ol></section>
+
+<section><h2>Build the ice <span class="untested">Not tested</span></h2>
+<ol class="steps" style="counter-reset:s 3"><li><b>Screw the feet on before the penguins go in.</b> Each pair fits its own shallow footprints, toes forward. Hold a pair in place and drive two screws up from inside the ice, one into each foot. Pull and twist each foot firmly. If one moves or lifts, don't use the lamp.</li></ol>
+<figure><img src="img/feet.jpg" style="width:174mm" alt="The ice from below with four foot screws"><figcaption>The ice from below, with its front at the top.</figcaption></figure>
+<ol class="steps" style="counter-reset:s 4"><li><b>Lower the daughter in, then Mummy.</b> Line up the key at the back of each plug with its slot, and lower it straight down. Mummy's inner flipper goes behind her daughter. They pass about 1.3 mm apart, so go slowly. If Mummy won't sit flat, lift her out and check the feet.</li></ol>
+<figure><img src="img/drop.jpg" style="width:160mm" alt="Both penguins above the ice"></figure></section>
+
+<section><h2>Lock the penguins in <span class="untested">Not tested</span></h2>
+<ol class="steps" style="counter-reset:s 5"><li><b>Screw both rings on.</b> Hold both penguins and turn everything over onto a folded towel. Lay each ring round its hole with the countersunk side facing you. Drive in three screws for Mummy and two for her daughter, a little at a time. Turn it back and pull each penguin up. Neither should lift or rock. Then leave everything open overnight, so the glue fumes clear.</li></ol>
+<figure><img src="img/rings.jpg" style="width:174mm" alt="The ice from below with both rings"></figure>
+<h2 style="margin-top:8mm">Fit the light <span class="untested">Not tested</span></h2>
+<ol class="steps" style="counter-reset:s 6"><li><b>Set the puck in the floor's ring,</b> light facing up. The kit's tape can hold it. Keep the tape off the air slots. Lead the cable out through the gap and over the small ridge between the two posts.</li>
+<li><b>Clamp the cable.</b> Lay the bar over it, ridges down, and tighten both screws a little at a time. A small gap under the bar is right. Stop when the cable is held firmly, without crushing it. If it still slides, pull a cable tie tight round it on the puck's side of the bar, and trim the tail.</li></ol>
+<figure><img src="img/light.jpg" style="width:174mm" alt="The floor, puck and cable clamp"><figcaption>The floor seen from behind. The puck's cable isn't drawn.</figcaption></figure></section>
+
+<section><h2>Close it up <span class="untested">Not tested</span></h2>
+<ol class="steps" style="counter-reset:s 8">
+<li><b>Tug the cable.</b> It should not slide, and the puck should not move.</li>
+<li><b>Test the light before you close it.</b> Plug it in and check that it comes on. Then <b>unplug it</b>.</li>
+<li><b>Fit the floor.</b> Lay the lamp on its back on the towel. Put the floor in with the cable in the arch at the back. Check that the cable isn't trapped anywhere.</li>
+<li><b>Drive in the four floor screws,</b> and stop when each is flush. Tug the cable once more.</li></ol>
+<figure><img src="img/close.jpg" style="width:174mm" alt="The floor and its four screws"><figcaption>The underside. Keep all the slots clear.</figcaption></figure>
+<h3>Before you plug it in</h3>
+<ul class="checks"><li><span class="box"></span>All 17 screws are in, with none left over from the count and none loose inside. Shake it gently and listen.</li><li><span class="box"></span>You can see through the slots behind each head and under the floor. None is blocked by stringy plastic or tape.</li><li><span class="box"></span>It stands flat and doesn't rock.</li><li><span class="box"></span>There are no cracks, sharp edges or exposed wires.</li></ul></section>
+
+<section><h2>Child safety checks</h2>
+<p>An adult should do all of these before the lamp goes into a child's room. Stop if any one fails. The limits are this guide's own cautious choices, not an official standard.</p>
+<h3>1. Small parts</h3>
+<ul class="checks"><li><span class="box"></span>Pull, push and twist each eye and beak hard with your fingers. Nothing moves.</li><li><span class="box"></span>Pull and twist each foot. Nothing moves or lifts.</li><li><span class="box"></span>Press and pull each flipper tip. No creaking, white marks or cracks.</li><li><span class="box"></span>Pull each coat and each penguin upwards. Nothing lifts.</li></ul>
+<h3>2. Cable</h3>
+<ul class="checks"><li><span class="box"></span>Unplugged, tug the cable firmly. It doesn't slide at the clamp.</li><li><span class="box"></span>In its final place, the cable runs behind furniture, with no loop a child can reach.</li></ul>
+<h3>3. Tipping</h3>
+<ul class="checks"><li><span class="box"></span>Unplugged, push Mummy gently from the front, back and both sides. The lamp slides or settles back, and doesn't fall.</li></ul>
+<h3>4. Heat</h3>
+<ol class="steps"><li>Stand the lamp on a hard, flat surface, clear of anything that burns. Turn it on and <b>stay with it for a full hour</b>.</li><li>Feel the heads, bellies and ice at 15, 30 and 60 minutes. <b>If any part gets more than slightly warm, unplug it and don't use it.</b> Do the same if you smell plastic, see it flicker, or see anything sag.</li><li>After the hour, unplug it, take the floor off and feel the puck and the plastic round it. If anything is too hot to hold, or has softened or changed shape, don't use the lamp.</li><li>If it passes, repeat the test while you are there for as long as you plan to leave it on. A plug-in timer helps to keep to that time. Don't run it all night.</li></ol></section>
+
+<section><h2>Where it can live</h2>
+<ul class="checks"><li><span class="box"></span>At least 1 m from any cot or bed that a small child sleeps in. That goes for the cable too.</li><li><span class="box"></span>Out of reach of children under 3, on something that can't be climbed or pulled over.</li><li><span class="box"></span>Away from the edge, so it can't be knocked off.</li><li><span class="box"></span>Never covered, never in a bed, and never near loose bedding, curtains or soft toys.</li><li><span class="box"></span>Indoors and dry.</li></ul>
+<h3>Look after it</h3>
+<ul><li>Unplug it before you clean it, and wipe it with a dry or barely damp cloth.</li><li>Check the eyes, beaks, feet, flippers and cable every month, and after any knock.</li><li><b>After a fall, unplug it and look for cracks and missing pieces.</b> Find every piece. If anything has cracked or come loose, take the lamp away.</li></ul>
+<h2 style="margin-top:9mm">Test record</h2>
+<table class="fill"><tr><th style="width:57mm">Check</th><th style="width:60mm">Expected</th><th>Result and date</th></tr>
+<tr><td>Puck width and height</td><td>59.5 x 18 mm, within 0.5 mm</td><td></td></tr>
+<tr><td>Cable thickness</td><td>2.5 to 4 mm</td><td></td></tr>
+<tr><td>Glow through a 2 mm square</td><td>Soft and even</td><td></td></tr>
+<tr><td>Trial daughter fits together</td><td>Eyes, beak and coat fit. Screw bites</td><td></td></tr>
+<tr><td>Small parts</td><td>None move</td><td></td></tr>
+<tr><td>Cable tug</td><td>Doesn't slide</td><td></td></tr>
+<tr><td>Gentle push, four sides</td><td>Stays upright</td><td></td></tr>
+<tr><td>Supervised first hour</td><td>No part more than slightly warm</td><td></td></tr>
+<tr><td>Inside, after the hour</td><td>Nothing softened or too hot to hold</td><td></td></tr>
+<tr><td>Looked at by someone qualified</td><td>No concerns</td><td></td></tr></table>
+<p>Copy the results to the print log in the model's README, so that the next version of this guide can drop its draft label.</p></section>
+
+<section><h2>If something goes wrong</h2>
+<table><tr><th style="width:62mm">What you see</th><th>Try</th></tr>
+<tr><td>The puck doesn't fit its ring</td><td>Don't force or trim it. Correct the size in the design and print the changed plates again</td></tr>
+<tr><td>An eye or beak won't push through</td><td>Clean strings out of the hole. Check that you are pushing from inside</td></tr>
+<tr><td>An eye or beak is loose after gluing</td><td>Add gel round the lip, inside only, and let it set. Test it again</td></tr>
+<tr><td>A coat won't slide down</td><td>Follow the lean of the body, and look for leftover support inside the coat</td></tr>
+<tr><td>A screw keeps turning and never grips</td><td>The plastic has stripped. Print that part again. Don't rely on glue for the feet or cable clamp</td></tr>
+<tr><td>Mummy won't sit flat</td><td>Lift her out. Check that the feet are fully down and the key is in its slot</td></tr>
+<tr><td>A flipper tip snaps</td><td>Find the piece, and print that coat again. Don't glue it: the joint could fail and leave a small part</td></tr>
+<tr><td>The glow is dim or patchy</td><td>Try a different white PETG. Don't fit a more powerful light: the lamp is only drawn for 3 W</td></tr>
+<tr><td>It gets more than slightly warm</td><td>Unplug it. Check that the slots are clear. If they are, don't use the lamp until the design changes</td></tr>
+<tr><td>It flickers or won't light</td><td>Unplug it. Try another 5 V charger, then the puck on its own outside the lamp</td></tr></table>
+<h3>Sources</h3><ul>
+<li>This lamp's design files, print files and README, in the folder named on the cover.</li>
+<li>Light kit figures: Bambu Lab store, LED Lamp Kit 001, jp.store.bambulab.com/en/products/led-lamp-kit-001.</li>
+<li>Softening temperatures: Snapmaker, "PETG glass transition temperature", blog.snapmaker.com. Figures vary by brand, so check your own filament's data sheet.</li>
+<li>Small objects and cords: NHS, "Baby and toddler safety", nhs.uk. Lamp cords near cots and beds: HSE Ireland, "Strangulation risks", hse.ie. Neither gives a distance for lamp cords. The 1 m here is this design's own minimum, and further is better.</li></ul></section>
+</body></html>

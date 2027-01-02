@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Mini hifi case guide (draft)</title>
+<link rel="stylesheet" href="../../../_template/guides/guide.css"></head><body>
+<div class="cover"><h1>Mini hifi case</h1><p class="sub">Draft. A small printed case for a Raspberry Pi Zero W and DigiAMP+ amplifier, with a volume knob, a power light and an ON button. What to buy, what to measure, and how to print and build it.</p>
+<div class="hero"><img src="img/closed.svg" style="width:150mm" alt="The closed case"></div>
+<div class="meta"><div><b>Status</b>Draft. Designed on a computer.<br>Nothing printed yet.</div><div><b>Guide date</b>2 January 2027</div><div><b>Source files</b>github.com/tobyweston/3d-prints<br>models/mini-hifi-case</div></div></div>
+
+<section><h2>Before you start</h2>
+<p><b>Don't print the whole case yet.</b> The ON button, speaker posts, power socket and power supply haven't been chosen, so their holes are guesses. Two small test prints can go ahead now.</p>
+<div class="warn"><p><b>Safety</b></p><ul>
+<li>Use a 12 to 19 V DC supply. The user guide for this 2015 amplifier sets that range. Advice for newer boards says 24 V, and that is too much for this one.</li>
+<li>Connect both speakers before you apply power. IQaudIO warns that powering the amplifier without them may damage it.</li>
+<li>Never plug power into the Pi. The amplifier feeds it.</li>
+<li>Heat inside the case has not been tested. Don't leave it running unattended until the heat test in this guide has passed.</li>
+<li>Have someone who knows electronics check the finished wiring before you first switch on.</li></ul></div>
+<h3>Order of work</h3>
+<ol class="steps"><li><b>Trial fit.</b> Front panel and the control board's fit plate. Ready to print now.</li><li><b>Fit test.</b> A flat plate that tries the boards and every bought part.</li><li><b>Update the design</b> with the sizes you measured.</li><li><b>Print the case</b> in two colours.</li><li><b>Build, check and test the heat.</b></li></ol>
+<h3>Decisions still open</h3>
+<table><tr><th style="width:42mm">Choice</th><th>What depends on it</th></tr>
+<tr><td>ON button</td><td>Its hole in the front panel. It must be momentary, which means that it springs back.</td></tr>
+<tr><td>Speaker connections</td><td>The size of the case. Separate posts make speakers easy to unplug. Using the amplifier's own connectors through the back would make the case about 20 mm shallower, but you would have to open it to change a speaker wire.</td></tr>
+<tr><td>Power socket and its lead</td><td>The hole in the back panel, and how the socket connects to the amplifier.</td></tr>
+<tr><td>Power supply</td><td>12 to 19 V. IQaudIO suggested 15 V, 3 A up to 19 V.</td></tr></table></section>
+
+<section><h2>How it goes together</h2>
+<figure><img src="img/exploded.svg" style="width:172mm" alt="All the parts pulled apart and labelled"><figcaption>The Pi sits low on the base with the amplifier plugged in above it. The control board screws to the back of the front panel. Both panels drop into slots, and the cover traps them.</figcaption></figure>
+<p>The case is four printed parts. Only the feet are stuck on. Four screws from underneath hold the cover, and everything else comes apart with a screwdriver.</p>
+<p>Air enters through slots under the boards and leaves through slots above the amplifier. The feet keep the lower slots open, so don't leave them off.</p></section>
+
+<section><h2>Instructions on the underside</h2>
+<div class="cols"><figure><img src="img/under.svg" alt="The underside with its lettering"><figcaption>The underside, with the front of the case at the top. Tip the front up to read it.</figcaption></figure>
+<div><p>The base carries a short reminder in black on grey, in capitals 4 mm high. It starts with the steps for switching off, because that is the part that is easy to forget.</p>
+<p>The lettering is 0.4 mm deep and flush with the surface. It prints in the first two layers, so it needs only a few colour changes. Nothing is stuck on, so nothing can peel off.</p>
+<h3>Check the words before you print the base <span class="untested">Not tested</span></h3>
+<p>Try these on the real Pi first. The words can't be changed afterwards.</p>
+<table><tr><th class="tick">Done</th><th>What the base says</th></tr><tr><td>☐</td><td>Holding the knob for 3 seconds shuts the Pi down</td></tr><tr><td>☐</td><td>30 seconds is long enough to wait. This is an estimate, and the line most likely to change</td></tr><tr><td>☐</td><td>Pressing the knob mutes the sound. This depends on the music player</td></tr><tr><td>☐</td><td>The ON button starts the Pi after a shutdown</td></tr></table>
+<p>To change a line, edit it in both <code>base.part.txt</code> and <code>lettering.part.txt</code>.</p></div></div></section>
+
+<section><h2>Inside the case</h2>
+<figure><img src="img/top.svg" style="width:158mm" alt="Layout from above"><figcaption>From above with the cover off. The front is at the bottom.</figcaption></figure>
+<figure><img src="img/side.svg" style="width:164mm" alt="Section from the side"><figcaption>Cut through the side, in millimetres. The 5.5 mm above the ribbon plug is for the cable to bend, so use a plug without a strain-relief clip.</figcaption></figure></section>
+
+<section><h2>The back panel</h2>
+<figure><img src="img/back.svg" style="width:140mm" alt="Back panel"><figcaption>Seen from behind. The words are shown in white here for clarity. They are really cut into the black panel.</figcaption></figure>
+<p>On this 2015 amplifier, RIGHT is the connector beside the power jack. Newer boards have left and right the other way round, so go by the markings on your board.</p>
+<h3>Joining the power socket to the amplifier <span class="untested">Not decided</span></h3>
+<table><tr><th style="width:45mm">Option</th><th>What to know</th></tr>
+<tr><td>Short lead with a right-angle plug</td><td>Plugs into the amplifier's own jack: 5.5 mm outside, 2.5 mm inside, 11 mm long. There is about 20 mm of room behind it.</td></tr>
+<tr><td>Short lead to the amplifier's 2-pin socket</td><td>A JST EH connector with a 2.5 mm pitch, rated at 3 A. Neater, but it needs the right crimped plug.</td></tr></table>
+<div class="warn"><p><b>Check the polarity.</b> The v20 user guide does not say which way round the power jack is. Compare the markings on the amplifier with the label on the supply, and check the lead with a multimeter before you connect it.</p></div>
+<h3>Spare places on the control board</h3>
+<p>Version 4 of the board has empty holes for a remote-control receiver and a small display. Left empty, they don't affect this case. Using them later means a new front panel, with a small hole for the receiver or a window for the display.</p></section>
+
+<section><h2>Sizes: measured or assumed</h2>
+<p>Only one size has been measured with calipers. Measure the rest before printing the whole case, and write them in the last column.</p>
+<table><tr><th style="width:52mm">Size, in mm</th><th style="width:30mm">In the design</th><th>Where it came from</th><th style="width:30mm">You measured</th></tr>
+<tr><td>Volume control body</td><td>6.64</td><td><b>Measured</b> with calipers, without the washer</td><td>6.64</td></tr>
+<tr><td>Amplifier holes, front to back</td><td>49</td><td>Estimated from photos</td><td></td></tr>
+<tr><td>Pi to amplifier gap</td><td>11</td><td>Estimated from photos, about 10.5</td><td></td></tr>
+<tr><td>Tallest part on the amplifier</td><td>12.5</td><td>Estimated from photos</td><td></td></tr>
+<tr><td>Knob</td><td>26 across, 17.5 long</td><td>Estimated from photos with a ruler</td><td></td></tr>
+<tr><td>Volume control hole</td><td>7.4</td><td>Assumed</td><td></td></tr>
+<tr><td>Power light slot</td><td>5.3 x 2.4</td><td>Assumed, for a 5 x 2 light</td><td></td></tr>
+<tr><td>ON button hole</td><td>12.2</td><td>Assumed. Not bought</td><td></td></tr>
+<tr><td>Speaker post holes</td><td>8.2</td><td>Assumed. Not bought</td><td></td></tr>
+<tr><td>Power socket hole</td><td>12.2</td><td>Assumed. Not bought</td><td></td></tr>
+<tr><td>Feet</td><td>10 across, 5 tall</td><td>Assumed. Not bought</td><td></td></tr></table>
+<h3>Sizes set by the design</h3>
+<table><tr><th style="width:52mm">Size, in mm</th><th style="width:30mm">Value</th><th>Why</th></tr>
+<tr><td>Case</td><td>104 x 116 x 46</td><td>As small as the boards, sockets and ribbon allow. The feet add 5</td></tr>
+<tr><td>Front panel to control board</td><td>6.8</td><td>The volume control body, plus 0.16 to spare</td></tr>
+<tr><td>Control board plugs to amplifier</td><td>2.4</td><td>After keeping 15 clear behind the board</td></tr>
+<tr><td>Speaker posts to amplifier</td><td>about 7</td><td>Depends on the posts you buy</td></tr></table></section>
+
+<section><h2>What you need</h2>
+<table><tr><th>Part</th><th>Size or type</th><th>Have it?</th></tr>
+<tr><td>Raspberry Pi Zero W</td><td>With its 40-pin header</td><td>Yes</td></tr><tr><td>IQaudIO DigiAMP+</td><td>2015 board, PCB 005v3</td><td>Yes</td></tr><tr><td>Hifi control board</td><td>With its volume control and light. It has its own guide</td><td>Not ordered</td></tr><tr><td>Knob</td><td>Check that its side grub screw is there. It may be missing</td><td>Yes</td></tr>
+<tr><td>10 screws</td><td>M2.5 x 6. Four for the amplifier, two for the back of the Pi, four for the control board</td><td>To check</td></tr><tr><td>2 screws</td><td>M2.5 x 12, up through the base and Pi</td><td>To check</td></tr><tr><td>2 spacers</td><td>M2.5, 11 mm, threaded at both ends</td><td>To check</td></tr><tr><td>4 screws</td><td>M3 x 10, for the cover</td><td>To check</td></tr>
+<tr><td>ON button</td><td>Momentary, about 12 mm</td><td>To buy</td></tr><tr><td>4 speaker posts</td><td>Two red, two black, insulated from the panel</td><td>To buy</td></tr><tr><td>Power socket and short lead</td><td>See "The back panel"</td><td>To buy</td></tr><tr><td>Power supply</td><td>12 to 19 V DC, 3 A or more</td><td>To choose</td></tr><tr><td>4 rubber feet</td><td>10 mm across, 5 mm tall</td><td>To buy</td></tr><tr><td>Speaker wire</td><td>About 50 cm. The amplifier takes 14 to 26 AWG</td><td>To check</td></tr></table>
+<p>UK sources for the small parts include CPC, Farnell, The Pi Hut and Pimoroni. Stock and prices were not checked.</p>
+<h3>Printed parts</h3>
+<table><tr><th>File in the export folder</th><th>Filament</th><th>Grams</th><th>Supports</th><th>Cost</th></tr>
+<tr><td>mini-hifi-case-front-panel.3mf</td><td>PETG, black</td><td>11</td><td>None</td><td>22p</td></tr><tr><td>mini-hifi-case-fit-test.3mf</td><td>PETG, any colour</td><td>16</td><td>None</td><td>32p</td></tr><tr><td>mini-hifi-case-base-and-cover.3mf</td><td>PETG, grey, with black lettering</td><td>111, plus under 1 of black</td><td>None</td><td>£2.25</td></tr><tr><td>mini-hifi-case-panels.3mf</td><td>PETG, black</td><td>20</td><td>None</td><td>40p</td></tr></table>
+<p>The case comes to about 132 g and £2.65, with filament at £20 a kg. Grams are estimates from the model, without the filament wasted at colour changes. Bambu Studio will give a better figure.</p></section>
+
+<section><h2>Step 1: trial fit of the knob and light</h2>
+<p>This is the next thing to do, and all you may need to buy is four M2.5 x 6 screws. It checks the front panel against the real volume control before you order the circuit board.</p>
+<ol class="steps"><li>Print <code>mini-hifi-case-front-panel.3mf</code> with its front face down.</li><li>Print the control board's fit plate, <code>hifi-control-board-fit-plate.stl</code>, from that model's export folder. It uses about 4 g of PLA. It must be version 4, which is 72 mm wide. On the earlier 70 mm plates, the volume control's slots are too close together.</li><li>Push the volume control and light into the fit plate. Don't solder them.</li><li>Put the shaft through the panel and screw the plate to the four pillars with M2.5 x 6 screws. They cut their own thread, so go slowly and stop when snug.</li><li>Put the washer and then the nut on the front, and tighten.</li></ol>
+<table><tr><th class="tick">Pass</th><th>Check</th><th>If it fails</th></tr><tr><td>☐</td><td>The plate sits flat on all four pillars</td><td>Measure the gap. The pillar height needs to change</td></tr><tr><td>☐</td><td>The nut has enough thread to grip</td><td>Measure the thread that shows. It needs 5.5 mm, and photos suggest about 6.8</td></tr><tr><td>☐</td><td>The light lines up with its slot and fits through it</td><td>Measure the light. Its size is assumed</td></tr><tr><td>☐</td><td>The knob clicks with 4.5 mm between it and the panel</td><td>Slide the knob out a little</td></tr></table>
+<h2 style="margin-top:9mm">Step 2: fit test for everything else</h2>
+<figure><img src="img/fit-test.svg" style="width:128mm" alt="The fit test plate"><figcaption>The fit test from above. It has the same holes as the case, on one flat plate.</figcaption></figure></section>
+
+<section><h2>Step 2, continued</h2>
+<ol class="steps"><li>Print <code>mini-hifi-case-fit-test.3mf</code> flat, as it comes.</li><li>With the power unplugged, lay the amplifier over its four holes and the Pi over its four. Screws should drop through without force.</li><li>Try an M2.5 and an M3 screw in the two small posts. They should bite, without splitting the plastic.</li><li>When you have bought the button, a speaker post and the power socket, try each one in its hole.</li><li>Measure the gap between the two boards while they are plugged together. Measure the tallest part on the amplifier too.</li><li>Write the results in the sizes table and update the design. Then make fresh files before you print the case.</li></ol>
+<h2 style="margin-top:9mm">Step 3: print the case</h2>
+<table><tr><th>Part</th><th>Colour</th><th>Face on the bed</th><th>Supports</th></tr><tr><td>Base</td><td>Grey PETG, black lettering</td><td>Underside</td><td>None</td></tr><tr><td>Cover</td><td>Grey PETG</td><td>Top, so it prints upside down</td><td>None</td></tr><tr><td>Front panel</td><td>Black PETG</td><td>Front</td><td>None</td></tr><tr><td>Back panel</td><td>Black PETG</td><td>Outside, with the words</td><td>None</td></tr></table>
+<table><tr><th style="width:42mm">Setting</th><th>Value</th></tr><tr><td>Walls and infill</td><td>3 walls, 20%</td></tr><tr><td>Nozzle and layers</td><td>0.4 mm and 0.2 mm are suggested. The nozzle on this printer hasn't been recorded</td></tr><tr><td>Brim</td><td>None expected</td></tr><tr><td>Plate</td><td>Use a surface suited to PETG</td></tr></table>
+<p>There are two files. For <code>mini-hifi-case-base-and-cover.3mf</code>, load grey PETG as filament 1 and black PETG as filament 2. Before you print, look at the first layer in the preview: the words should be black, and read backwards from above. That is correct, because they face the bed. The panels are all black, in <code>mini-hifi-case-panels.3mf</code>.</p>
+<p>Before you build, drop each panel into its slots in the base. It should slide in by hand. If it is tight, scrape the panel's edge and not the slot.</p></section>
+
+<section><h2>Step 4: build it <span class="untested">Not tested</span></h2>
+<p>Set up the Pi's Wi-Fi and software first. Its memory card and sockets can't be reached with the cover on. The power stays unplugged through all of this.</p>
+<ol class="steps"><li><b>Feet.</b> Stick one in each round mark under the base.</li>
+<li><b>Pi.</b> Set it on the four short posts, with its 40-pin header toward the front. Push the two M2.5 x 12 screws up through the base and the Pi's front holes, and turn a spacer onto each. Fit two M2.5 x 6 screws in the back holes.</li>
+<li><b>Amplifier.</b> Press it evenly onto the Pi's header. Fit four M2.5 x 6 screws, two into the spacers and two into the tall posts. If it doesn't rest on all four, stop: the 11 mm gap is wrong, and the screws would bend the board.</li>
+<li><b>Front panel.</b> Fit the control board as in step 1, now with the real board. Tighten the nut first, then solder the volume control and light. Fit the ON button and its plug.</li>
+<li><b>Back panel.</b> Fit the speaker posts and power socket. Solder a short wire to each, and cover the joints with heat-shrink.</li>
+<li><b>Drop in both panels.</b> The pillars and the backs of the sockets point inward.</li>
+<li><b>Speaker wires.</b> RIGHT goes to P3, beside the power jack. LEFT goes to P1. Match + and − on both, using the marks on the amplifier.</li>
+<li><b>Ribbon.</b> Plug it onto P6 so that it covers all ten pins, with pin 1 at the end marked P6. Nothing stops you fitting it the wrong way round.</li>
+<li><b>Power lead.</b> Connect it to the amplifier last.</li></ol>
+<h3>Checks before the cover goes on</h3>
+<table><tr><th class="tick">Done</th><th>Check</th><th>Expect</th></tr><tr><td>☐</td><td>Multimeter on the supply's plug, before it goes near the case</td><td>12 to 19 V, and you know which part is +</td></tr><tr><td>☐</td><td>Power socket + to the amplifier's +, on beep</td><td>Beep</td></tr><tr><td>☐</td><td>Power socket + to −</td><td>No steady beep</td></tr><tr><td>☐</td><td>Each speaker post to every other post, before its wires go onto the amplifier</td><td>No beep between separate posts</td></tr><tr><td>☐</td><td>The checks in the control board guide</td><td>All pass</td></tr><tr><td>☐</td><td>Someone who knows electronics has looked at it</td><td>Yes</td></tr></table></section>
+
+<section><h2>Step 5: first power and closing up <span class="untested">Not tested</span></h2>
+<ol class="steps"><li>Connect both speakers. Plug the supply into the case, then switch on at the wall. The power light should come on at once.</li><li>Play quietly for ten minutes with the cover off. Switch off if anything smells hot or is too hot to touch.</li><li>Switch off at the wall and unplug. Lower the cover straight down over both panels, without trapping a wire or the ribbon.</li><li>Turn the case over and fit the four M3 x 10 screws from below. Stop when snug.</li><li>Push on the knob, leave 4.5 mm to the panel and tighten its grub screw.</li></ol>
+<h3>Heat test</h3>
+<p>Nobody knows yet how warm this case gets. It is small, and PETG starts to soften at roughly 70 °C. Stay in the room for this test.</p>
+<ol class="steps"><li>Play at your normal level for an hour. Feel the cover above the amplifier every ten minutes.</li><li>Stop if the cover is uncomfortable to hold, or reaches about 50 °C on a thermometer. That limit is a cautious choice, not a published figure.</li><li>Ask the Pi for its own temperature with <code>vcgencmd measure_temp</code>, and write both down.</li><li>Repeat at the loudest level you would really use.</li></ol>
+<p>If it runs hot, a taller cover with more slots is the first change to make. Until then, keep the slots clear and don't stack anything on top.</p>
+<div class="note"><p><b>To finish listening:</b> hold the knob for 3 seconds, wait 30 seconds, then switch off at the wall. If the light is lit, the amplifier still has power.</p></div>
+<h3>What has been checked</h3>
+<table><tr><th style="width:38mm">How</th><th>What</th></tr><tr><td>On the computer</td><td>The parts don't overlap in the model. The case fits the printer, and no part needs supports</td></tr><tr><td>In simulation</td><td>Pressing the ON button with 3 N slid the light case along the table. Grippy feet, or a finger on top, should help</td></tr><tr><td>On a real print</td><td>Nothing yet</td></tr></table></section>
+
+<section><h2>Test record</h2>
+<table><tr><th style="width:60mm">Check</th><th>Expected</th><th style="width:48mm">Result and date</th></tr>
+<tr><td>Trial fit of knob and light</td><td>All four checks in step 1 pass</td><td></td></tr><tr><td>Fit test, both boards</td><td>Screws drop through</td><td></td></tr><tr><td>Fit test, bought parts</td><td>Each fits its hole</td><td></td></tr><tr><td>Words on the base</td><td>Each instruction works on the real Pi</td><td></td></tr><tr><td>Panels in the base</td><td>Slide in by hand</td><td></td></tr><tr><td>Cover</td><td>Goes down without force</td><td></td></tr><tr><td>Left and right</td><td>The correct way round</td><td></td></tr><tr><td>ON button</td><td>Starts the Pi after a shutdown. The case doesn't slide</td><td></td></tr><tr><td>One hour, normal level</td><td>Cover under 50 °C</td><td></td></tr><tr><td>One hour, loudest level</td><td>Cover under 50 °C</td><td></td></tr></table>
+<h2 style="margin-top:9mm">If something goes wrong</h2>
+<table><tr><th style="width:60mm">What you see</th><th>Try</th></tr><tr><td>A panel won't go into its slot</td><td>Scrape the rough first layer from its edge. The slot has 0.4 mm to spare</td></tr><tr><td>The cover won't go down</td><td>Look for a trapped wire, then check the ribbon plug. There is 5.5 mm above it</td></tr><tr><td>The amplifier rocks on its posts</td><td>Measure the board gap. Change <code>board_gap</code> in <code>base.part.txt</code></td></tr><tr><td>The lettering is smudged or has gaps</td><td>Clean the plate and slow the first layer. Check that black is filament 2</td></tr><tr><td>A screw spins in the plastic</td><td>Use a screw one size longer, if it doesn't touch the board or come through</td></tr><tr><td>Sound is thin, with little bass</td><td>One speaker has + and − swapped</td></tr><tr><td>No light, knob or sound problems</td><td>See the control board guide</td></tr></table>
+<h3>Sources</h3>
+<ul><li>IQaudIO User Guide v20: supply voltage, power jack, speaker warning, wire sizes, P1, P3 and P6.</li><li>Hifi control board guide, in <code>models/hifi-control-board/guides</code>: wiring, pin maps, software and its own checks.</li><li>Photos of this amplifier, Pi and knob, used for the estimated sizes.</li></ul></section>
+</body></html>

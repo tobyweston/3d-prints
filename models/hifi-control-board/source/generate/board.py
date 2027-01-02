@@ -16,18 +16,18 @@ tr('SDA_GPIO2',B,[(30.92,13.73),(30.92,4.92),(29,3)])
 tr('IR_GPIO17',Fr,[(22,8),(23.5,8),(25,6.5),(25,3),(26.8,1.2),(44.2,1.2),(46,3)],.3)
 tr('LED_A',B,[(9,25),(7.39,23.39),(7.39,15)])
 # outline with 2 mm corners
-R=2
+R=2; W=72   # the right edge is 2 mm past the holes' symmetric position, for the knob's lug slot
 def seg(a,c):
     s=P.PCB_SHAPE(b); s.SetShape(P.SHAPE_T_SEGMENT); s.SetStart(V(*a)); s.SetEnd(V(*c)); s.SetLayer(P.Edge_Cuts); s.SetWidth(mm(.1)); b.Add(s)
-for a,c in [((R,0),(70-R,0)),((70,R),(70,30-R)),((70-R,30),(R,30)),((0,30-R),(0,R))]: seg(a,c)
+for a,c in [((R,0),(W-R,0)),((W,R),(W,30-R)),((W-R,30),(R,30)),((0,30-R),(0,R))]: seg(a,c)
 import math
-for cx,cy,a0 in [(70-R,R,270),(70-R,30-R,0),(R,30-R,90),(R,R,180)]:
+for cx,cy,a0 in [(W-R,R,270),(W-R,30-R,0),(R,30-R,90),(R,R,180)]:
     pt=lambda d:V(cx+R*math.cos(math.radians(d)),cy+R*math.sin(math.radians(d)))
     s=P.PCB_SHAPE(b); s.SetShape(P.SHAPE_T_ARC); s.SetArcGeometry(pt(a0),pt(a0+45),pt(a0+90)); s.SetLayer(P.Edge_Cuts); s.SetWidth(mm(.1)); b.Add(s)
 def text(t,x,y,back=False,h=1.1):
     q=P.PCB_TEXT(b); q.SetText(t); q.SetPosition(V(x,y)); q.SetLayer(P.B_SilkS if back else P.F_SilkS); q.SetMirrored(back)
     q.SetTextSize(P.VECTOR2I(mm(h),mm(h))); q.SetTextThickness(mm(.16)); b.Add(q)
-text('HIFI CONTROL v3  FRONT',43,27.6); text('LIGHT',5.8,18.6); text('-',2.2,15,h=1.5); text('330R',14.08,22.6); text('VOLUME / PRESS',46,21.5)
+text('HIFI CONTROL v4  FRONT',43,27.6); text('LIGHT',5.8,18.6); text('-',2.2,15,h=1.5); text('330R',14.08,22.6); text('VOLUME / PRESS',46,21.5)
 text('REAR',60,27.6,True); text('AMP P6',36,20.7,True); text('1',47.4,13.7,True)
 text('ON BUTTON',18,22.2,True)
 text('IR TO PI PIN 11',17.5,5.3,True,.9)
@@ -39,7 +39,7 @@ for f in b.GetFootprints():
     if f is not enc: f.Reference().SetVisible(False)
 for layer in (P.F_Cu,P.B_Cu):
     z=P.ZONE(b); z.SetLayer(layer); z.SetNet(nets['GND']); o=z.Outline(); o.NewOutline()
-    for p in [(.5,.5),(69.5,.5),(69.5,29.5),(.5,29.5)]: o.Append(V(*p))
+    for p in [(.5,.5),(W-.5,.5),(W-.5,29.5),(.5,29.5)]: o.Append(V(*p))
     z.SetLocalClearance(mm(.3)); z.SetMinThickness(mm(.25)); z.SetPadConnection(P.ZONE_CONNECTION_THERMAL); z.SetThermalReliefGap(mm(.4)); z.SetThermalReliefSpokeWidth(mm(.5)); b.Add(z)
 P.SaveBoard('hifi-control-board.kicad_pcb',b)
 b=P.LoadBoard('hifi-control-board.kicad_pcb'); b.BuildConnectivity(); P.ZONE_FILLER(b).Fill(b.Zones()); P.SaveBoard('hifi-control-board.kicad_pcb',b)
