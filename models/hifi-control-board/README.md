@@ -2,7 +2,7 @@
 
 A 72 x 30 mm circuit board that carries the volume knob, power light and ON button for the [mini hifi case](../mini-hifi-case/). One 10-way ribbon joins it to header P6 on a 2015 IQaudIO DigiAMP+. Nothing connects to the Pi itself.
 
-- **Status:** v4 board, designing. Checked in software only: not ordered, built or powered.
+- **Status:** v4.1 board, designing. Checked in software only: not ordered, built or powered.
 - **Claude artifact:** none. The design is a KiCad 7 board.
 
 **[Read the guide (PDF)](guides/hifi-control-board-guide.pdf)**: background, pin maps, schematic, build steps, software and tests.
@@ -19,7 +19,7 @@ The same wiring as a [schematic](photos/schematic.png).
 
 Spare holes take an I2C display (J4) and an infrared receiver (J3 and J5). Leave them empty for now.
 
-v4 moves the volume control's lug slots from 11.6 to 13.2 mm apart, to match the maker's drawing, and adds 2 mm to the right edge. Nothing else has moved. Don't use the 70 mm fit plates or order files from v1 to v3: the volume control may not fit them.
+v4 moves the volume control's lug slots from 11.6 to 13.2 mm apart, to match the maker's drawing, and adds 2 mm to the right edge. Nothing else has moved. v4.1 only adds labels: a copyright line, the ribbon's pin list and the volume control's pin names. Don't use the 70 mm fit plates or order files from v1 to v3: the volume control may not fit them.
 
 ## Key dimensions
 

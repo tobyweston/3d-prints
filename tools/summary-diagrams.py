@@ -73,7 +73,7 @@ def mini_hifi_case(n):
     apart = step(n, look, (-32, 25), {"Cover": (0, 0, 85), "Front": (0, -60, 0), "Volume": (0, -95, 0), "Power": (0, -80, 0), "Control": (0, -38, 0), "Back": (0, 45, 0), "4 mm": (0, 65, 0), "DC": (0, 65, 0), "Digi": (0, 0, 22)},
                  marks={"cover": ("Cover", (40, 0, 20)), "amp": ("Digi", (22, -8, -6)), "pi": ("Raspberry", (-20, 0, 0)), "board": ("Control", (30, 0, 10)), "knob": ("Volume", (0, 0, 0)), "back": ("Back", (-40, 0, 10)), "panel": ("Front", (8, 0, -12)), "base": ("Base", (-45, 10, 0))})
     card(n, [(whole, (20, 60, 640, 740), []), (apart, (760, 30, 1460, 750), [("cover", "Cover", "air slots over the amp", 1395, 110, "r"), ("amp", "DigiAMP+", "Raspberry Pi under it", 1400, 290, "r"), ("board", "Control board", "knob, light, button", 1430, 440, "r"), ("knob", "Volume knob", "press to mute", 1450, 700, "r"), ("back", "Back panel", "power and speakers", 640, 210, "l"), ("panel", "Front panel", "slides into slots", 800, 690, "l"), ("base", "Base", "screws to the cover", 660, 560, "l")])],
-         [("104 x 116 x 46 mm", "plus 5 mm feet"), ("131 g of PETG", "grey case, black panels"), ("Fits a Pi Zero W", "and a 2015 DigiAMP+")])
+         [("104 x 116 x 46 mm", "plus 5 mm feet"), ("132 g of PETG", "grey case, black panels"), ("Fits a Pi Zero W", "and a 2015 DigiAMP+")])
 
 
 def hifi_control_board(n):

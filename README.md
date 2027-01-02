@@ -10,7 +10,7 @@ A slim desk stand for an ESP32-2432S028 touchscreen, the "Cheap Yellow Display".
 
 [![CYD desk stand: summary diagram](models/cyd-desk-stand/photos/summary.png)](models/cyd-desk-stand/)
 
-**Status:** designing, not printed.
+**Status:** designing, not printed. [Guide (PDF)](models/cyd-desk-stand/guides/cyd-desk-stand-guide.pdf)
 
 ### [Mini hifi case](models/mini-hifi-case/)
 
@@ -18,7 +18,7 @@ A case for a Pi Zero W and DigiAMP+ amplifier. The control board and speakers be
 
 [![Mini hifi case: summary diagram](models/mini-hifi-case/photos/summary.png)](models/mini-hifi-case/)
 
-**Status:** designing, not printed. Its size may still change.
+**Status:** designing, not printed. Its size may still change. [Guide (PDF)](models/mini-hifi-case/guides/mini-hifi-case-guide.pdf)
 
 ### [Hifi control board](models/hifi-control-board/)
 
