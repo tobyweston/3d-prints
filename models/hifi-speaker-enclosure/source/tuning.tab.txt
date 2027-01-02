@@ -14,7 +14,7 @@
   "plug"
  ],
  "let": {
-  "vb": "(left.width - 2 * left.stock) * (left.height - 2 * left.stock) * (left.depth - 2 * left.stock) - 600 cm3",
+  "vb": "(left.width - 2 * left.stock) * (left.height - 2 * left.stock) * (left.depth - left.stock - baffle.front) - 600 cm3",
   "area": "pi * port.bore^2 / 4",
   "bore": "new_bore",
   "len": "new_length",

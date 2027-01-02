@@ -7,6 +7,8 @@ A slim, laid-back desk stand for a "Cheap Yellow Display" (ESP32-2432S028, the v
 
 ![Cable route](photos/cable-route.png)
 
+**Guide:** [cyd-desk-stand-guide.pdf](guides/cyd-desk-stand-guide.pdf) covers measuring, buying, printing, building and faults. It is a draft until the stand has been printed.
+
 ## Key dimensions
 
 | Dimension | Value (mm) | Why |
@@ -20,7 +22,7 @@ A slim, laid-back desk stand for a "Cheap Yellow Display" (ESP32-2432S028, the v
 | Flat cable | 5.2 wide, 0.6 thick | From the cable's listing, not measured |
 | Cable exit | 8 x 12.5 | Must pass the plug head |
 
-See [board-dimensions.png](photos/board-dimensions.png) for the board sizes used, with the guesses in orange. Its 5 V socket label is from an earlier version and is not used now. USB ports are on the left, seen from the front.
+See [board-dimensions.png](photos/board-dimensions.png) for the board sizes used, with the assumed one in orange. USB ports are on the left, seen from the front.
 
 ## Parts to buy
 

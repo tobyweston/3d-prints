@@ -5,7 +5,9 @@ part "Front baffle" {
   made by saw then router then glue
   or made by cnc_router then glue
   use side = part("side.part")
-  param driver_z = 153 mm in 130..180 mm "Driver centre height"
+  // why: the driver recess and the scallops behind it need more than a 12 mm panel.
+  param front = 18 mm in 15..25 mm "Front panel thickness"
+  param driver_z = 147 mm in 125..175 mm "Driver centre height"
   // rough: the flange is listed as 108. The play is a guess.
   param recess_d = 109 mm in 107..114 mm "Driver recess"
   // rough: flange thickness judged from a photo. Measure it.
@@ -16,8 +18,8 @@ part "Front baffle" {
   param screw_circle = 96 mm in 90..102 mm "Driver screw circle"
   let iw = side.width - 2 * side.stock
   let ih = side.height - 2 * side.stock
-  sketch plate_plan on xz(-side.stock) { outline = rect(iw, ih, center: [0, side.height / 2]) }
-  plate = extrude(plate_plan, side.stock)
+  sketch plate_plan on xz(-front) { outline = rect(iw, ih, center: [0, side.height / 2]) }
+  plate = extrude(plate_plan, front)
   sketch recess_plan on plate.end { outline = circle(d: recess_d, center: [0, driver_z]) }
   recess = cut(recess_plan, depth: recess_t)
   cutout = hole(recess.floor, at: [0, driver_z], d: cutout_d)

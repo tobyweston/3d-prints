@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>CYD desk stand guide (draft)</title>
+<link rel="stylesheet" href="../../../_template/guides/guide.css">
+<style>.draft{display:inline-block;align-self:flex-start;background:#ff8a1f;color:#20262d;font-weight:700;font-size:11pt;padding:1.5mm 4mm;border-radius:1mm;margin-bottom:6mm}.sz td:nth-child(2),.sz td:nth-child(4){white-space:nowrap}.sz td{padding-top:1.2mm;padding-bottom:1.2mm}.a{display:inline-block;font-size:8pt;font-weight:600;color:#9a3d14;border:.25mm solid #d96b3f;border-radius:1mm;padding:0 1.5mm}</style></head><body>
+<div class="cover"><div class="draft">DRAFT: not printed or tested yet</div><h1>CYD desk stand</h1><p class="sub">A slim, laid-back stand for a 2.8 inch "Cheap Yellow Display" touchscreen. What to measure, buy and print, and how to put it together with the cable hidden.</p>
+<div class="hero"><img src="img/hero.png" alt="The finished stand, seen from the front"></div>
+<div class="meta"><div><b>Status</b>Designed and simulated only.<br>Some sizes are assumed.</div><div><b>Guide date</b>2 January 2027</div><div><b>Source files</b>github.com/tobyweston/3d-prints<br>models/cyd-desk-stand</div></div></div>
+
+<section><h2>Before you start</h2>
+<p>Nobody has built this stand yet. The steps come from the computer model, so expect to correct something. Anything marked <span class="a">Assumed</span> is a size taken from a listing, a photo or someone else's board, and not from yours.</p>
+<div class="warn"><p><b>Don't print the full case first.</b> Measure the board, get the cable, then print the 7 g fit test. If a size is wrong, that costs about 20p of plastic, not the whole case.</p></div>
+<h3>Order of work</h3>
+<ol class="steps"><li><b>Settle the cable.</b> The case is drawn around one slim cable, and that cable needs a small adapter behind the stand.</li>
+<li><b>Measure</b> the board and the cable's plug, and fill in the table on the next page.</li>
+<li><b>Print the fit test</b> and try the board, a screw and the plug in it.</li>
+<li><b>Correct the design</b> if anything is off.</li>
+<li><b>Print the case</b>, then assemble it.</li>
+<li><b>Fill in the test record</b> near the end of this guide.</li></ol>
+<h3>The finished size</h3>
+<table><tr><th style="width:52mm">Size</th><th>Value</th></tr>
+<tr><td>Width</td><td>104 mm</td></tr><tr><td>Height, with feet</td><td>About 60 mm</td></tr><tr><td>Front to back</td><td>79 mm</td></tr><tr><td>Thickness of the housing</td><td>16.6 mm</td></tr><tr><td>Lean</td><td>38 degrees back from upright</td></tr></table>
+<div class="warn"><p><b>Safety.</b> Unplug the board before you fit it or open the case. Bare metal tools across its pins can short it. How warm the board gets inside the closed case has not been measured, so stay nearby for the first hour of use.</p></div></section>
+
+<section><h2>Sizes to check</h2>
+<p>The design uses the sizes below. Measure yours with calipers and write them in the last column. If any differs by more than the limit shown, change the design before you print.</p>
+<table class="sz"><tr><th style="width:50mm">What</th><th style="width:44mm">Design uses</th><th>Where that came from</th><th>Limit</th><th style="width:16mm">Yours</th></tr>
+<tr><td>Board, long side</td><td>86 mm <span class="a">Assumed</span></td><td>Published. Rough measurement: 85</td><td>1 mm</td><td></td></tr>
+<tr><td>Board, short side</td><td>50 mm</td><td>Published, roughly measured</td><td>1 mm</td><td></td></tr>
+<tr><td>Hole centres, long way</td><td>78 mm <span class="a">Assumed</span></td><td>Other people's boards</td><td>0.5 mm</td><td></td></tr>
+<tr><td>Hole centres, short way</td><td>42 mm <span class="a">Assumed</span></td><td>Other people's boards</td><td>0.5 mm</td><td></td></tr>
+<tr><td>Micro-USB centre to board middle</td><td>11 mm <span class="a">Assumed</span></td><td>Estimated from a photo</td><td>1 mm</td><td></td></tr>
+<tr><td>Tallest part on the back</td><td>5.6 mm <span class="a">Assumed</span></td><td>Other people's boards</td><td>0.3 mm more</td><td></td></tr>
+<tr><td>Lit picture</td><td>57.6 x 43.2 mm <span class="a">Assumed</span></td><td>Published. The window is 60 x 45.6</td><td>1 mm</td><td></td></tr>
+<tr><td>Cable's plug head</td><td>11 x 6 x 2 mm <span class="a">Assumed</span></td><td>The seller's drawing</td><td>0.5 mm more</td><td></td></tr>
+<tr><td>Flat cable</td><td>5.2 x 0.6 mm <span class="a">Assumed</span></td><td>The seller's drawing</td><td>0.5 mm more</td><td></td></tr></table>
+<p>The easy way to measure hole spacing: measure from the left edge of one hole to the left edge of the other.</p>
+<figure><img src="img/board-sizes.png" style="width:112mm" alt="Board drawing with sizes"></figure></section>
+
+<section><h2>Background: the board</h2>
+<p>The Cheap Yellow Display, or CYD, is an ESP32 microcontroller with Wi-Fi and Bluetooth on the back of a 2.8 inch touchscreen. Its model number is ESP32-2432S028. This stand is for the version with <b>two</b> USB sockets, one USB-C and one micro-USB.</p>
+<table><tr><th style="width:38mm">Feature</th><th>What to know</th></tr>
+<tr><td>Touchscreen</td><td>It senses pressure, so anything that presses on the glass counts as a touch. The front shell is drawn with a small gap over the glass to avoid that.</td></tr>
+<tr><td>Micro-USB</td><td>The stand uses this one, for power and for loading software.</td></tr>
+<tr><td>USB-C</td><td>Covered once the stand is closed. The community guide to this board says it doesn't work with USB-C to USB-C cables, because two resistors are missing.</td></tr>
+<tr><td>Colours</td><td>On the two-socket version the screen's colours come out inverted with software written for the older one. That is a software setting, not a fault.</td></tr>
+<tr><td>MicroSD slot</td><td>Inside the case, at the top edge. Put the card in before you close the case.</td></tr></table>
+<h2 style="margin-top:9mm">How the stand works</h2>
+<p>Two printed parts make a V shape from the side. The front shell holds the board. The curved stand is the foot, the front edge and the back of the case in one piece.</p>
+<ul><li><b>Bottom edge:</b> three tongues on the stand slide into three slots in the shell, so no screws show there.</li>
+<li><b>Top edge:</b> two long screws from behind go through the stand and the board into the shell. They clamp all three together.</li>
+<li><b>Cable:</b> a flat cable runs in a channel inside the back, under two clips, and leaves through the middle.</li>
+<li><b>Front:</b> smooth, with a hammered band along the bottom curve. The lit picture is centred, so the board itself sits 2.3 mm to one side.</li></ul>
+<p>Seen from the front, the USB sockets are on the left.</p></section>
+
+<section><h2>What you need</h2>
+<figure><img src="img/exploded.png" style="width:150mm" alt="The parts pulled apart and numbered"></figure>
+<table><tr><th style="width:8mm"></th><th>Part</th><th>Size or type</th><th>Rough cost</th></tr>
+<tr><td>1</td><td>Front shell</td><td>Printed, black PETG, about 16 g</td><td>£0.40</td></tr>
+<tr><td>2</td><td>Curved stand</td><td>Printed, black PETG, about 52 g</td><td>£1.30</td></tr>
+<tr><td>3</td><td>CYD board</td><td>ESP32-2432S028 with two USB sockets</td><td>Already owned</td></tr>
+<tr><td>4</td><td>Flat cable</td><td>16 cm, micro-USB both ends, 90 degree heads, one "up" and one "down"</td><td>£5 to £8</td></tr>
+<tr><td>5</td><td>2 short screws</td><td>M3 x 6 mm, pan head</td><td rowspan="2">Under £1</td></tr>
+<tr><td>6</td><td>2 long screws</td><td>M3 x 12 mm, pan head</td></tr>
+<tr><td>7</td><td>4 rubber feet</td><td>Stick-on, 10 mm across</td><td>Under £1</td></tr>
+<tr><td></td><td>Adapter</td><td>Micro-USB socket to USB-A plug</td><td>£4 to £6</td></tr>
+<tr><td></td><td>USB extension lead</td><td>USB-A, long enough to reach a 5 V USB charger</td><td>£4 to £6</td></tr></table>
+<p>Plastic is costed at £25 a kilogram. The other prices are guesses and were not checked. You also need a small cross-head screwdriver and calipers.</p></section>
+
+<section><h2>The cable</h2>
+<p>There is only about 5 mm beside the USB socket inside the case. An ordinary angled plug doesn't fit in that, which is why the cable matters so much.</p>
+<table><tr><th style="width:42mm">Part of the cable</th><th>What it must be</th></tr>
+<tr><td>Plug head <span class="a">Assumed</span></td><td>11 x 6 x 2 mm or smaller. It also has to pass through the 8 x 12.5 mm exit.</td></tr>
+<tr><td>Cable <span class="a">Assumed</span></td><td>Flat, 5.2 mm wide and 0.6 mm thick</td></tr>
+<tr><td>Direction</td><td>The head marked "up" goes into the board</td></tr></table>
+<p>The cable the case is drawn for is the NFHK 16 cm flat micro-USB cable. Its other end is also micro-USB, so this is the chain:</p>
+<div class="note"><p>Board, then flat cable, then adapter (micro-USB socket to USB-A plug), then extension lead, then charger.</p></div>
+<p>The adapter sits on the desk behind the stand, where you can see it only from the back.</p>
+<div class="warn"><p><b>This isn't agreed yet.</b> If an adapter behind the stand isn't wanted, the alternative is a wider case, about 112 mm, for an ordinary angled plug with the cable leaving at the side. Decide before you print anything.</p></div>
+<p><b>Try the cable before the case.</b> Plug the whole chain into the bare board and leave it running for ten minutes with the screen at full brightness. Thin cables can drop the voltage. If the board restarts or the screen flickers, try another cable or charger.</p></section>
+
+<section><h2>Print the fit test</h2>
+<p>This is the USB end of the front shell. It uses about 7 g, roughly 20p.</p>
+<table><tr><th style="width:42mm">Setting</th><th>Value</th></tr>
+<tr><td>File</td><td><code>export/cyd-desk-stand-fit-test.3mf</code></td></tr><tr><td>Material</td><td>PETG, any colour</td></tr><tr><td>Walls and infill</td><td>3 walls, 20% infill</td></tr><tr><td>Supports</td><td>None</td></tr></table>
+<p>Take the clear acrylic front and brass standoffs off the board first. Then check each of these:</p>
+<table><tr><th class="tick">Pass</th><th>Check</th><th>If it fails</th></tr>
+<tr><td>☐</td><td>The board drops in without force</td><td>Measure the board's sides again</td></tr>
+<tr><td>☐</td><td>Both holes at the USB end line up with the posts</td><td>Measure the hole spacing again</td></tr>
+<tr><td>☐</td><td>An M3 x 6 screw goes in, grips, and doesn't show or bulge at the front</td><td>Note if it was too loose or too tight</td></tr>
+<tr><td>☐</td><td>The micro-USB plug goes fully home with the board in place</td><td>Measure the plug head and the gap beside the socket</td></tr>
+<tr><td>☐</td><td>The flat cable can turn towards the back without a sharp crease</td><td>The case needs to be wider</td></tr></table>
+<p>The fit test doesn't check the cable clips, the tongues or the lock between the two parts. Those can only be tried on the full print.</p></section>
+
+<section><h2>Print the case</h2>
+<div class="cols"><figure><img src="img/print-face.png" alt="Front shell, face down"><figcaption><b>Front shell:</b> flat on its front.</figcaption></figure><figure><img src="img/print-stand.png" style="max-height:62mm" alt="Stand on its side"><figcaption><b>Stand:</b> on its side, 104 mm tall, with a brim.</figcaption></figure></div>
+<table><tr><th style="width:42mm">Setting</th><th>Value</th></tr>
+<tr><td>File</td><td><code>export/cyd-desk-stand.3mf</code>, already laid out for a Bambu Lab A1</td></tr>
+<tr><td>Material</td><td>Black PETG, about 68 g, roughly £1.70</td></tr>
+<tr><td>Walls and infill</td><td>3 walls, 20% infill</td></tr>
+<tr><td>Supports</td><td>None expected. Look at the sliced preview before you print</td></tr>
+<tr><td>Brim</td><td>On the stand only</td></tr>
+<tr><td>Nozzle, layer height</td><td>Not chosen. 0.4 mm and 0.2 mm are sensible starting points <span class="untested">Not tested</span></td></tr></table>
+<h3>The plate decides how the front looks</h3>
+<p>The front shell prints face down, so the front of the finished stand copies the surface of the plate. A textured plate gives a fine, even grain. A smooth plate gives a flatter finish, but Bambu Lab's advice is to use glue on smooth PEI for anything except PLA, so that the print doesn't tear the surface. Clean the plate first: a fingerprint on it will show on the front.</p>
+<h3>Don't turn the parts to save time</h3>
+<p>The stand is on its side so that the layers follow the curve. Printed flat, it would be likely to snap at the bend.</p>
+<p>After printing, remove the brim and clear any strings from the tongues, the slots, the channel and the exit.</p></section>
+
+<section><h2>Build it <span class="untested">Not tested</span></h2>
+<ol class="steps"><li><b>Prepare the board.</b> Unplug it. Take off the clear acrylic front and the brass standoffs, and peel the film off the glass. Put in a microSD card now if you need one.</li>
+<li><b>Fit the feet.</b> Stick the four rubber feet into the round recesses under the stand.</li>
+<li><b>Screw the board into the shell.</b> Lay the shell face down on a soft cloth and lower the board in, screen down. The micro-USB socket (A) goes near the curved top corners. The three slots (B) are at the bottom. Fit the two M3 x 6 screws at the bottom edge and leave the top two holes empty. The screws cut their own thread in the plastic, so stop as soon as they are snug.
+<figure><img src="img/step-board.png" style="width:118mm" alt="The board in the shell, seen from behind"><figcaption>Seen from behind. The short screws are orange. The grey blocks stand for the larger parts on the board.</figcaption></figure></li>
+<li><b>Lay the cable in the stand.</b> Feed the "down" end out through the middle of the back (C). Slide the flat cable under the two clips (B), one edge at a time. Leave the "up" end (A) loose, with a few centimetres of slack inside.
+<figure><img src="img/step-cable.png" style="width:118mm" alt="The cable in its channel inside the stand"><figcaption>The inside of the stand. The cable is orange and its loose end is not shown. Your cable will have some slack at A until the case is closed.</figcaption></figure></li>
+<li><b>Plug in.</b> Hold the stand next to the shell and push the "up" end into the micro-USB socket. Power the board now, and check that the picture appears before you close the case. Then unplug the power.</li>
+<li><b>Close the case.</b> Tilt the stand so that its three tongues enter the slots in the shell. Swing the two parts together, and gently draw the slack out through the back as they close. Nothing should need force. If it does, open it and look for a trapped cable. Then fit the two M3 x 12 screws from behind, until snug.
+<figure><img src="img/step-close.png" style="width:104mm" alt="The stand tilting into the shell"><figcaption>Seen from behind. Bottom edge first, then swing the top together. The cable is left out of this picture.</figcaption></figure></li>
+<li><b>Connect the power.</b> Join the cable to the adapter, the extension lead and the charger. Don't let the lead pull on the flat cable.
+<figure><img src="img/back.png" style="width:104mm" alt="The finished stand from behind"><figcaption>Finished, from behind. Long screws and cable in orange.</figcaption></figure></li></ol></section>
+
+<section><h2>Using it</h2>
+<ul><li><b>Picture upside down?</b> The USB sockets are on the left, seen from the front. Turn the picture round in your software. With the common TFT_eSPI library, try <code>tft.setRotation(1)</code> or <code>tft.setRotation(3)</code>, and turn the touch readings to match.</li>
+<li><b>Tap lightly.</b> In a simulation, a 3 newton push at the top of the screen held, and 5 newtons tipped the stand back. Five newtons is roughly the weight of a half-litre bottle of water.</li>
+<li><b>Loading software</b> works through the same cable if the cable, adapter and lead all carry data. Check this before you close the case.</li>
+<li><b>Keep it out of a hot car or strong sun.</b> PETG starts to soften at around 70 to 80 °C.</li></ul>
+<h2 style="margin-top:9mm">Test record</h2>
+<table><tr><th>Check</th><th>Expected</th><th style="width:48mm">Result and date</th></tr>
+<tr><td>Board and plug sizes</td><td>Within the limits on the sizes page</td><td></td></tr>
+<tr><td>Bare board on the full cable chain</td><td>Ten minutes, no restarts</td><td></td></tr>
+<tr><td>Fit test</td><td>All five checks pass</td><td></td></tr>
+<tr><td>Supports</td><td>None needed, clean tongues and clips</td><td></td></tr>
+<tr><td>Cable clips</td><td>Hold the cable, and it still slides</td><td></td></tr>
+<tr><td>Case closes</td><td>No force, no gap along the join</td><td></td></tr>
+<tr><td>Picture</td><td>Centred in the window, edges not hidden</td><td></td></tr>
+<tr><td>Touch</td><td>No touches by themselves, and the corners respond</td><td></td></tr>
+<tr><td>Normal tap at the top</td><td>Stand doesn't tip or slide</td><td></td></tr>
+<tr><td>After one hour</td><td>Back is warm at most, no restarts</td><td></td></tr></table></section>
+
+<section><h2>If something goes wrong</h2>
+<table><tr><th style="width:55mm">What you see</th><th>Try</th></tr>
+<tr><td>Screen stays dark</td><td>Plug the board straight into a charger with a normal micro-USB cable. If that works, the fault is in the flat cable, adapter or lead.</td></tr>
+<tr><td>Board restarts or flickers</td><td>Use a stronger charger, or a shorter or thicker extension lead.</td></tr>
+<tr><td>Touches by itself</td><td>The shell is pressing on the glass. Loosen the four screws a quarter turn, and look for strings or blobs behind the window.</td></tr>
+<tr><td>Inverted colours</td><td>A software setting for the two-socket board. Try <code>tft.invertDisplay(1)</code>.</td></tr>
+<tr><td>Computer can't see the board</td><td>Check that every part of the cable chain carries data. The board's USB chip is a CH340, which may need a driver.</td></tr>
+<tr><td>Case won't close at the top</td><td>A trapped cable, or a part on the board taller than 5.6 mm. Don't pull it shut with the screws.</td></tr>
+<tr><td>Tongues don't enter the slots</td><td>Clear strings from the slots and brim from the stand. If still tight, file the tongues lightly.</td></tr>
+<tr><td>Screw turns without gripping</td><td>The plastic thread has stripped. Don't use a longer screw in the front shell, because it could push through the front. Reprint the shell, or let a drop of epoxy set in the hole and drill it again at 2.5 mm.</td></tr>
+<tr><td>Stand tips or slides</td><td>Check that all four feet are on. A longer foot is an adjustable size in the design.</td></tr></table>
+<h3>Changing the design</h3>
+<p>Width, window size, lean, foot length and cable width are adjustable sizes in the 3D Builds source, in <code>models/cyd-desk-stand/source</code>. The hole spacing is a fixed number in the source, so a change there means editing both printed parts.</p>
+<h3>Sources</h3><ul><li>Board: the community guide at github.com/witnessmenow/ESP32-Cheap-Yellow-Display, including its page on the two-socket version.</li><li>Build plates and glue: wiki.bambulab.com/en/filament-acc/acc/plates.</li><li>Cable: the seller's drawing for the NFHK 16 cm flat cable, Amazon B0F8B8HKYT.</li><li>Case sizes, weights and tipping figures: this design's own model and simulation.</li></ul></section>
+</body></html>

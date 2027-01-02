@@ -7,7 +7,7 @@
  "result": "level",
  "place": "desk",
  "let": {
-  "vb": "(left.width - 2 * left.stock) * (left.height - 2 * left.stock) * (left.depth - 2 * left.stock) - 600 cm3",
+  "vb": "(left.width - 2 * left.stock) * (left.height - 2 * left.stock) * (left.depth - left.stock - baffle.front) - 600 cm3",
   "s_p": "pi * port.bore^2 / 4",
   "fb": "343.5 m/s / (2 * pi) * sqrt(s_p / (vb * (port.length - 6 mm + 1.46 * port.bore / 2)))",
   "fs": "97 Hz",
@@ -51,7 +51,7 @@
    "on": "back",
    "at": [
     0,
-    "222 mm",
+    "216 mm",
     "back.port_z"
    ],
    "opacity": 0,

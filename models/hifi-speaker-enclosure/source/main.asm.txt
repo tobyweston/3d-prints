@@ -14,8 +14,8 @@ assembly "Hifi speaker enclosure" {
   use driver = part("driver.part")
   use terminal = part("terminal.part")
   use driver_screw = part("screw.part", length: 16 mm, copies: 6)
-  use back_screw = part("screw.part", length: 30 mm, copies: 9)
-  use port_screw = part("screw.part", length: 16 mm, copies: 3)
+  use back_screw = part("screw.part", length: 25 mm, copies: 9)
+  use port_screw = part("screw.part", length: 12 mm, copies: 3)
   use foot = part("foot.part", copies: 4)
 
   // The glued box
@@ -41,10 +41,10 @@ assembly "Hifi speaker enclosure" {
   fit back_bite = threaded(back_screw, cleats, pitch: 1.8 mm)
   fit port_bite = threaded(port_screw, back, pitch: 1.8 mm)
 
-  joint foot_on_0 = fixed(left.home, foot[0].seat, same_way: true, offset_a: place(origin: [-60 mm, 30 mm, 0], z: [0, 0, -1]))
-  joint foot_on_1 = fixed(left.home, foot[1].seat, same_way: true, offset_a: place(origin: [60 mm, 30 mm, 0], z: [0, 0, -1]))
-  joint foot_on_2 = fixed(left.home, foot[2].seat, same_way: true, offset_a: place(origin: [-60 mm, 186 mm, 0], z: [0, 0, -1]))
-  joint foot_on_3 = fixed(left.home, foot[3].seat, same_way: true, offset_a: place(origin: [60 mm, 186 mm, 0], z: [0, 0, -1]))
+  joint foot_on_0 = fixed(left.home, foot[0].seat, same_way: true, offset_a: place(origin: [-55 mm, 30 mm, 0], z: [0, 0, -1]))
+  joint foot_on_1 = fixed(left.home, foot[1].seat, same_way: true, offset_a: place(origin: [55 mm, 30 mm, 0], z: [0, 0, -1]))
+  joint foot_on_2 = fixed(left.home, foot[2].seat, same_way: true, offset_a: place(origin: [-55 mm, 180 mm, 0], z: [0, 0, -1]))
+  joint foot_on_3 = fixed(left.home, foot[3].seat, same_way: true, offset_a: place(origin: [55 mm, 180 mm, 0], z: [0, 0, -1]))
 
   // The plug swaps with the port to make a sealed cabinet. It lies beside the speaker.
   frame plug_place = place(origin: [160 mm, 60 mm, 5 mm], z: [0, 0, 1])

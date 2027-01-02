@@ -4,9 +4,10 @@ part "Control board" {
   color "#2f7d4f"
   bought
   // rough: outline and plug places from the circuit board design, not a made board
-  param width = 70 mm in 50..90 mm "Board width"
+  param width = 72 mm in 50..90 mm "Board width"
   param height = 30 mm in 24..36 mm "Board height"
-  sketch plan on xy { outline = rect(width, height) - repeat(circle(d: 2.7 mm), at: grid(center: [0, 0], count: [2, 2], step: [width - 6 mm, height - 6 mm])) }
+  // why: version 4 of the board grew 2 mm on the right only, so the screw holes stay centred on 0
+  sketch plan on xy { outline = rect(width, height, center: [width / 2 - 35 mm, 0]) - repeat(circle(d: 2.7 mm), at: grid(center: [0, 0], count: [2, 2], step: [64 mm, height - 6 mm])) }
   board = extrude(plan, 1.6 mm)
   // Space kept for the plugs on the back
   sketch plug_plan on board.top { ribbon = rect(20 mm, 9 mm, center: [1 mm, 0])

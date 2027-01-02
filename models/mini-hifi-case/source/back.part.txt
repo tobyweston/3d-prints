@@ -8,6 +8,7 @@ part "Back panel" {
   param width = 97.2 mm in 95..190 mm "Panel width"
   param height = 39.4 mm in 38..66 mm "Panel height"
   param t = 3 mm in 2..3.2 mm "Panel thickness"
+  // why: IQaudIO user guide v20 gives 12 to 19 V for this 2015 board. Later boards take 24 V
   // why: sockets follow the order on the amp board, so wires run straight. On this older board RIGHT is beside the power socket
   // rough: hole sizes are guesses until the real parts are bought and measured
   param terminal_d = 8.2 mm in 4..12 mm "Speaker terminal hole"
@@ -22,7 +23,7 @@ part "Back panel" {
   sketch label_plan on panel.front {
     a = text("RIGHT", height: 3.5 mm, font: bold, at: [-9 mm, 29 mm], align: center)
     b = text("LEFT", height: 3.5 mm, font: bold, at: [29 mm, 29 mm], align: center)
-    c = text("12-24V", height: 3.5 mm, font: bold, at: [-36.5 mm, 29 mm], align: center)
+    c = text("12-19V", height: 3.5 mm, font: bold, at: [-36.5 mm, 29 mm], align: center)
     d = text("DC", height: 3.5 mm, font: bold, at: [-38 mm, 5 mm], align: center)
     plus = repeat(rect(4 mm, 1 mm) + rect(1 mm, 4 mm), at: [[0.5 mm, 7.5 mm], [38.5 mm, 7.5 mm]])
     minus = repeat(rect(4 mm, 1 mm), at: [[-18.5 mm, 7.5 mm], [19.5 mm, 7.5 mm]])
