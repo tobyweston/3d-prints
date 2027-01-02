@@ -22,6 +22,7 @@ A design that lives only in an artifact or scratchpad is not saved. After each f
 1. Copy the editable source to `models/<name>/source/`. For a 3D Builds artifact, that is its `project/` folder: `design.json`, the part and assembly `.txt` files, and any imported originals. Leave out generated `.mesh`, `.result` and `.stress` files. For OpenSCAD, build123d or similar, it is the script.
 2. Put fresh exports in `export/`, so they match the source.
 3. Update the model's README, including the artifact link.
+4. Update the guide, `guides/<name>-guide.pdf`. Start a new one by copying `models/_template/guides/source/` to `models/<name>/guides/source/`, and build it with `python3 tools/build-guide.py <name>`. Don't copy `guide.css`: every guide shares the one in `_template`.
 
 When the user reports how a print went, add it to that model's print log.
 

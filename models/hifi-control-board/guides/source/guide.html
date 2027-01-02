@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Hifi control board guide</title>
+<link rel="stylesheet" href="../../../_template/guides/guide.css"></head><body>
+<div class="cover"><h1>Hifi control board</h1><p class="sub">A volume knob, a power light and an ON button for a Raspberry Pi Zero and DigiAMP+ amplifier. What it does, how it is wired, how to build it and how to set up the software.</p>
+<div class="hero"><img src="img/pulled-apart.png" alt=""><img src="img/joined.png" alt="The control board behind the front panel, joined to the amplifier"></div>
+<div class="meta"><div><b>Status</b>Board v3, checked in software only.<br>Not ordered, built or powered.</div><div><b>Guide date</b>2 January 2027</div><div><b>Source files</b>github.com/tobyweston/3d-prints<br>models/hifi-control-board</div></div></div>
+
+<section><h2>Before you start</h2>
+<p>The light has worked on a breadboard. The knob was wired up too, but there is no record of it working, and the ON button has never been tried. Steps marked <span class="untested">Not tested</span> come from documentation and source code, not from this amplifier.</p>
+<div class="warn"><p><b>Four rules that protect the amplifier</b></p><ul>
+<li>Connect both speakers before you apply power. IQaudIO warns that powering the board without speakers may damage it.</li>
+<li>Power the amplifier only through its own socket, 12 to 19 V DC. Never plug power into the Pi.</li>
+<li>Unplug the supply before you fit or remove the ribbon or the gain jumper.</li>
+<li>The plug on P6 must cover all ten pins, with pin 1 at the end marked P6. P6 has no key to stop you getting it wrong, and it carries 5 V next to 3.3 V.</li></ul></div>
+<h3>Order of work</h3>
+<ol class="steps"><li><b>Trial fit.</b> Print the fit plate and front panel, and try the knob and light in them.</li><li><b>Breadboard test.</b> Add the ON button, then set up the software.</li><li><b>Order the board</b>, only after both of those pass.</li><li><b>Solder and check</b> with a multimeter before power goes on.</li><li><b>Fill in the test record</b> near the end of this guide.</li></ol>
+<h3>What is in this guide</h3>
+<table><tr><th>Section</th><th>Use it to</th></tr><tr><td>Background</td><td>Understand the DigiAMP+ and its settings</td></tr><tr><td>How it works</td><td>See what each control does</td></tr><tr><td>Pin maps, design check and schematic</td><td>Trace any wire</td></tr><tr><td>What you need, build steps</td><td>Buy, solder and check</td></tr><tr><td>Software</td><td>Set up the sound and the knob</td></tr><tr><td>Test record, faults, extras</td><td>Prove that it works, and fix it if not</td></tr></table></section>
+
+<section><h2>Background: the DigiAMP+</h2>
+<p>The DigiAMP+ is an amplifier that plugs onto a Raspberry Pi's 40-pin header. The Pi sends it digital sound, and it drives a pair of ordinary passive speakers. It also makes the 5 V that runs the Pi, so the whole hifi has one power supply and one plug to switch off.</p>
+<p>This one is the 2015 IQaudIO board, marked PCB 005v3. Raspberry Pi later took over the range. Its documentation says the older black boards are electrically equivalent to its own green ones, but hold different identity data, which is why the software setup needs two extra lines.</p>
+<table><tr><th style="width:34mm">Feature</th><th>What to know</th></tr>
+<tr><td>Chip</td><td>Texas Instruments TAS5756M: the sound converter and amplifier in one. The marking is readable on this board.</td></tr>
+<tr><td>Power output</td><td>Up to 2 x 35 W. The real figure depends on the supply and speakers.</td></tr>
+<tr><td>Supply</td><td>12 to 19 V DC in the v20 guide. IQaudIO suggested 15 V, 3 A up to 19 V. The 2020 guide says 12 to 24 V for later boards. Stay within 19 V for this one.</td></tr>
+<tr><td>Volume</td><td>Set inside the chip, over the I2C control wires. Linux shows it as a mixer control called <code>Digital</code>.</td></tr>
+<tr><td>Mute</td><td>The amplifier starts muted, with its MUTE light on. The Pi unmutes it through GPIO22.</td></tr>
+<tr><td>Gain jumper P7</td><td>+20 dB or +26 dB. Use +20 dB unless it is too quiet: +26 dB adds a little noise. Move it only with the power off.</td></tr>
+<tr><td>Header P6</td><td>Ten pins that bring out the knob, mute, infrared and I2C signals. The control board uses this.</td></tr></table>
+<figure><img src="img/system.svg" style="width:165mm" alt="System diagram"><figcaption>The whole hifi. One ribbon carries everything between the amplifier and the control board.</figcaption></figure></section>
+
+<section><h2>How the controls behave</h2>
+<div class="note"><p><b>To finish listening:</b> hold the knob for 3 seconds, wait 30 seconds, then switch off at the wall. The light goes out only when the power is really off. If it is lit, you have not finished.</p></div>
+<h3>Power light</h3>
+<table><tr><th style="width:42mm">Light</th><th>Meaning</th></tr><tr><td>Lit</td><td>The amplifier has power. This is true while music plays, and also after the Pi has shut down.</td></tr><tr><td>Off</td><td>The supply is off at the wall or unplugged.</td></tr></table>
+<p>The light is fed from 3.3 V, so it needs no software. It cannot tell you whether the Pi is running. That was a choice: its job is to remind you to switch off.</p>
+<h3>Knob <span class="untested">Not tested</span></h3>
+<table><tr><th style="width:42mm">Action</th><th>Result</th></tr><tr><td>Turn</td><td>Volume up or down</td></tr><tr><td>Short press</td><td>Mute or unmute</td></tr><tr><td>Hold 3 seconds</td><td>Shuts the Pi down cleanly, which protects its SD card. Allow 30 seconds before you switch off at the wall</td></tr></table>
+<h3>ON button <span class="untested">Not tested</span></h3>
+<table><tr><th style="width:42mm">Action</th><th>Result</th></tr><tr><td>Press after a shutdown</td><td>Starts the Pi again without switching the wall off and on. This is built into the Pi and needs no software</td></tr><tr><td>Press while running</td><td>Nothing, except that volume changes wait until you let go</td></tr></table>
+<p>The Pi also starts by itself whenever you switch on at the wall. If you always switch off there, you will rarely need the ON button.</p></section>
+
+<section><h2>Pin map: Raspberry Pi header</h2>
+<figure><img src="img/pi-header.svg" style="width:158mm" alt="Pin map of the 40-pin header"><figcaption>Pin numbers are in the circles. GPIO numbers are different, and the software uses those. Bold lines are used by the control board. "Free" means neither the amplifier nor this board uses it.</figcaption></figure></section>
+
+<section><h2>Pin map: amplifier header P6</h2>
+<figure><img src="img/p6-header.svg" style="width:160mm" alt="Pin map of header P6"><figcaption>P6 seen from above, with the 40-pin row nearest you. From IQaudIO User Guide v20, page 34.</figcaption></figure>
+<figure><img src="img/amp-pins.jpg" style="width:108mm" alt="Photo of the amplifier with pins marked"><figcaption>P6 on this amplifier. Pin 1 is nearest the chip, at the end marked P6. The Pi header's pins are the solder points along the edge. Nothing is soldered to them in the normal build.</figcaption></figure></section>
+
+<section><h2>Design check</h2>
+<p>The breadboard photos and sketches were compared with the v20 user guide and the board.</p>
+<figure><img src="img/breadboard.jpg" style="width:74mm" alt="The breadboard prototype"><figcaption>The breadboard prototype. The light is on because its green wire goes to P6 pin 6, which is always 3.3 V.</figcaption></figure>
+<table><tr><th>Breadboard wire</th><th>P6 pin, traced in the photos</th><th>v20 guide</th><th>Board</th></tr>
+<tr><td>Blue, knob</td><td>1, GPIO23</td><td>Knob left, pages 34 and 36</td><td>Matches</td></tr><tr><td>Green, knob</td><td>3, GPIO24</td><td>Knob right, pages 34 and 36</td><td>Matches</td></tr><tr><td>Grey, knob centre</td><td>10, ground</td><td>Ground, page 36</td><td>Matches</td></tr><tr><td>White, knob press</td><td>4, GPIO25</td><td>Infrared, page 37</td><td>Matches. Used for the press</td></tr><tr><td>Green, light</td><td>6, 3.3 V</td><td>3.3 V, page 34</td><td>Matches</td></tr><tr><td>Blue, ground rail</td><td>8, ground</td><td>Ground, page 34</td><td>Matches</td></tr><tr><td>No wire</td><td>2, GPIO22</td><td>Amplifier mute, page 32</td><td>Left alone</td></tr></table>
+<h3>What the sketches got right and wrong</h3>
+<table><tr><th style="width:52mm">Sketch</th><th>Verdict</th></tr><tr><td>P6 pin map</td><td>Correct, all ten pins.</td></tr><tr><td>Light on pin 8, GPIO14</td><td>The breadboard never used this. It would show what the Pi is doing, but it needs a wire soldered to the Pi header. Not needed for a power light.</td></tr><tr><td>Power switch on pin 3, GPIO2</td><td>Wrong pin, and the sketch's own note spotted the clash with the amplifier. Only GPIO3, pin 5, wakes a halted Pi.</td></tr><tr><td>Latching on/off switch</td><td>Use a push button that springs back. A switch left closed would hold the amplifier's clock wire low and block volume changes.</td></tr></table></section>
+
+<section class="wide"><img src="img/schematic.svg" style="width:100%;height:184mm;object-fit:contain" alt="Schematic"></section>
+
+<section><h2>Reading the schematic</h2>
+<p>Labels with the same name are joined. The editable version is <code>source/hifi-control-board.kicad_sch</code>. Its connections were compared with the circuit board by software, and all 9 match.</p>
+<h3>Why the button is on GPIO3</h3>
+<p>GPIO3 is the only pin that wakes a halted Pi. It is also the amplifier's control clock. A quick press does no harm, but while the button is down, volume changes can't get through. That is why it must be a button that springs back, and why shutting down uses the knob.</p>
+<h3>Why the resistor is 330 ohms</h3>
+<p>A green light drops about 2.1 V. That leaves 1.2 V across 330 ohms, or about 3.6 mA, which is safe for a Pi pin and was bright enough on the breadboard.</p>
+<h2 style="margin-top:9mm">The board</h2>
+<figure><img src="img/board-front.png" style="width:125mm" alt="Front of the board"><figcaption>Front, facing the panel: volume control, light, and resistor.</figcaption></figure>
+<figure><img src="img/board-rear.png" style="width:125mm" alt="Rear of the board"><figcaption>Rear, facing the amplifier: the plugs. 70 x 30 mm, 1.6 mm thick.</figcaption></figure></section>
+
+<section><h2>What you need</h2>
+<table><tr><th>On the board</th><th>Part</th><th>Notes</th></tr>
+<tr><td>SW1</td><td>Volume control with press switch</td><td>Yours. Body 6.64 mm deep, measured. Other sizes read from photos</td></tr><tr><td>D1</td><td>Green rectangular light</td><td>Yours. 5 x 2 mm assumed, not measured</td></tr><tr><td>R1</td><td>330 ohm resistor, 0.25 W</td><td>Yours</td></tr><tr><td>J1</td><td>2 x 5 shrouded box header, 2.54 mm</td><td>To buy</td></tr><tr><td>J2</td><td>Right-angle pin header, 2-way, 2.54 mm</td><td>To buy. A straight one would stand too tall for the case</td></tr><tr><td>J3, J4, J5</td><td>Nothing</td><td>Spare holes for an infrared receiver and a display</td></tr></table>
+<table><tr><th>Off the board</th><th>Notes</th></tr><tr><td>10-way ribbon cable, about 10 cm</td><td>A socket on each end, no strain-relief clips</td></tr><tr><td>Momentary push button and 2-way plug</td><td>Must spring back. Choose it before printing the final front panel</td></tr><tr><td>4 screws, M2.5 x 6</td><td>Hold the board to the front panel</td></tr></table>
+<p>UK sources for the small parts include CPC, Farnell, Pimoroni and The Pi Hut. Stock and prices were not checked.</p>
+<h3>Printed parts for the trial fit</h3>
+<table><tr><th>File</th><th>Filament</th><th>Grams</th><th>Supports</th><th>Cost, at £20 a kg</th></tr><tr><td>hifi-control-board-fit-plate.stl</td><td>PLA, any colour</td><td>4</td><td>None</td><td>about 8p</td></tr><tr><td>mini-hifi-case-front-panel.3mf</td><td>PETG, black</td><td>11</td><td>None</td><td>about 22p</td></tr></table>
+<h3>Ordering the board</h3>
+<p>Upload <code>export/hifi-control-board-gerbers.zip</code> without unpacking it. Choose 2 layers, 70 x 30 mm, FR-4, 1.6 mm, 1 oz copper and lead-free HASL. Any colour will do.</p></section>
+
+<section><h2>Step 1: trial fit</h2>
+<ol class="steps"><li>Print the fit plate and front panel.</li><li>Straighten the volume control's bent side lugs gently, once. They can snap if bent back and forth.</li><li>Push the volume control and light into the plate without solder. Neither should need force.</li><li>Screw the plate to the panel's four pillars. Put the washer, then the nut, on the front and tighten.</li><li>Check that the plate sits flat, the nut grips and the light lines up with its slot.</li></ol>
+<p>A fit plate from v2 is still a fair test. The knob, light and screw holes have not moved.</p>
+<h2 style="margin-top:9mm">Step 2: breadboard test</h2>
+<p>Keep the breadboard as it is and add the button. Work with the power unplugged.</p>
+<ol class="steps"><li>Check the six wires against the table in the design check.</li><li>Connect one side of a push button to P6 pin 7, and the other side to ground.</li><li>With a multimeter, check that P6 pin 7 beeps to ground only while the button is pressed.</li><li>Connect the speakers, then plug in. The light should come on at once.</li><li>Do the software section, then the test record.</li></ol></section>
+
+<section><h2>Step 3: solder the board</h2>
+<ol class="steps"><li>Front: the resistor, either way round.</li><li>Rear: box header J1, with its notch matching the drawing on the board. Then J2, with its pins pointing away from J1.</li><li>Put the volume control and light in from the front, but don't solder them. The light's <b>short</b> leg goes in the square hole marked with a minus.</li><li>Screw the board to the panel's pillars. Put the washer and nut on the front and tighten.</li><li>Solder the volume control and light. Done in this order, a small height error doesn't strain the joints.</li></ol>
+<figure><img src="img/pulled-apart.png" style="width:150mm" alt="The parts pulled apart"></figure>
+<h3>Check before power goes on</h3>
+<p>Ribbon connected, power unplugged, multimeter on beep:</p>
+<table><tr><th class="tick">Done</th><th>Check</th><th>Expect</th></tr><tr><td>☐</td><td>P6 pin 1 to the knob's left pin</td><td>Beep</td></tr><tr><td>☐</td><td>P6 pin 6 to the end of the resistor farthest from the light</td><td>Beep</td></tr><tr><td>☐</td><td>P6 pin 6 (3.3 V) to pin 8 (ground)</td><td>No beep</td></tr><tr><td>☐</td><td>P6 pin 5 (5 V) to pin 6, and to pin 8</td><td>No beep</td></tr><tr><td>☐</td><td>P6 pin 7 to ground, button pressed</td><td>Beep</td></tr><tr><td>☐</td><td>P6 pin 7 to ground, button released</td><td>No beep</td></tr><tr><td>☐</td><td>Both speakers connected</td><td>Yes</td></tr></table></section>
+
+<section><h2>Step 4: software <span class="untested">Not tested</span></h2>
+<p>These steps are for Raspberry Pi OS. What is on this Pi is not known yet. Ready-made music systems such as moOde, Volumio or piCorePlayer have their own sound and knob settings, so look first and change nothing until you know.</p>
+<h3>1. Look at what is installed</h3>
+<pre>cat /etc/os-release                  # which system
+grep -a . /proc/device-tree/hat/*    # which amplifier board
+aplay -l                             # sound cards
+cat /boot/firmware/config.txt        # or /boot/config.txt on older systems
+systemctl list-units --type=service --state=running</pre>
+<h3>2. Make a copy of the settings</h3>
+<pre>sudo cp /boot/firmware/config.txt /boot/firmware/config.txt.before-hifi</pre>
+<p>If the Pi stops starting, put the SD card in a computer and copy that file back.</p>
+<h3>3. Add the sound settings</h3>
+<p>Put a # in front of any <code>dtparam=audio=on</code> line, then add this to the end of <code>config.txt</code>. It is in the repo as <code>source/software/config-additions.txt</code>.</p>
+<pre># Hifi control board v3: add to the end of /boot/firmware/config.txt
+# (older systems: /boot/config.txt). NOT YET TESTED on the real Pi.
+
+# Amplifier: 2015 IQaudIO-branded DigiAMP+. The empty dtoverlay line stops the
+# board&#x27;s own memory chip from loading a second sound setup.
+# Also comment out any existing dtparam=audio=on line.
+dtoverlay=
+dtoverlay=iqaudio-dacplus,unmute_amp
+
+# Optional infrared remote on GPIO17 (Pi pin 11). Remove the # to use it.
+#dtoverlay=gpio-ir,gpio_pin=17</pre></section>
+
+<section class="flow"><h3>4. Install the knob program</h3>
+<p>Copy the files in <code>source/software/</code> to the Pi, then run this in that folder:</p>
+<pre>sudo apt install python3-gpiozero python3-lgpio alsa-utils
+sudo install -m 755 hifi_knob.py /usr/local/bin/
+sudo cp hifi-knob.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable hifi-knob
+sudo reboot</pre>
+<h3>5. Check the sound</h3>
+<p>Start quietly. 30% is a safe first setting.</p>
+<pre>amixer -M -c IQaudIODAC sset Digital 30%
+speaker-test -D plughw:CARD=IQaudIODAC -c 2 -t wav -l 1</pre>
+<p>In the music player, choose hardware volume with the mixer control <code>Digital</code>. If the player changes the volume in its own software, the knob and the app will not agree.</p>
+<h3>How the knob program works</h3>
+<p><code>hifi_knob.py</code> turns movement into volume changes, a short press into mute and a 3 second hold into a shutdown. The pin numbers, volume step, hold time and turning direction are at the top of the file. Its logic passed a simulated test, not a real one.</p></section>
+
+<section><h2>Test record</h2><p>Fill this in on the breadboard, then again with the finished board.</p>
+<table><tr><th style="width:62mm">Test</th><th>Expected</th><th style="width:27mm">Breadboard</th><th style="width:27mm">Finished board</th></tr>
+<tr><td>Plug in</td><td>Power light on at once</td><td></td><td></td></tr><tr><td>Play music at 30%</td><td>Both speakers, left and right the correct way round</td><td></td><td></td></tr><tr><td>Turn the knob right, then left</td><td>Louder, then quieter, with no jumps</td><td></td><td></td></tr><tr><td>Press the knob twice</td><td>Silent, then sound again</td><td></td><td></td></tr><tr><td>Press the ON button while music plays</td><td>Music keeps playing</td><td></td><td></td></tr><tr><td>Hold the knob 3 seconds</td><td>Music stops and the Pi shuts down. Power light stays on. No loud pop</td><td></td><td></td></tr><tr><td>Wait 30 seconds, press the ON button</td><td>The Pi starts</td><td></td><td></td></tr><tr><td>Shut down, then switch off at the wall</td><td>Power light goes out within a few seconds</td><td></td><td></td></tr><tr><td>Play for an hour</td><td>No unwanted shutdowns. Amp warm, not too hot to touch</td><td></td><td></td></tr></table>
+<h2 style="margin-top:9mm">If something goes wrong</h2>
+<table><tr><th style="width:55mm">What you see</th><th>Try</th></tr>
+<tr><td>Power light never comes on</td><td>Check that the amplifier's own PWR light is lit, then that the light's short leg is in the square hole</td></tr><tr><td>Knob does nothing</td><td><code>systemctl status hifi-knob</code></td></tr><tr><td>No sound, amp MUTE light on</td><td>Check that <code>unmute_amp</code> is in config.txt, and that <code>aplay -l</code> lists the amplifier</td></tr><tr><td>Turning right makes it quieter</td><td>Set <code>SWAP = True</code> in hifi_knob.py</td></tr><tr><td>Holding the knob won't shut down</td><td>Check that a short press mutes. If not, check P6 pin 4 and the knob's two switch pins</td></tr><tr><td>ON button won't start the Pi</td><td>Check P6 pin 7. Switching off and on at the wall always starts it</td></tr><tr><td>Amplifier not found, or volume stuck</td><td>The button or its wiring is holding P6 pin 7 low. Unplug the button</td></tr></table></section>
+
+<section><h2>Extras you could add later</h2>
+<table><tr><th style="width:40mm">Extra</th><th>Needs</th><th>Verdict</th></tr><tr><td>Infrared remote</td><td>A TSOP38238 type receiver on J5, and a wire from J3 to Pi pin 11, soldered on top of the amplifier</td><td>The most useful extra. It also needs a hole in the front panel</td></tr><tr><td>Small display</td><td>An SSD1306 type I2C screen on J4. No extra wires</td><td>Nice for track names. It needs a window in the case, and shares the amplifier's control wires</td></tr><tr><td>Press for play or pause</td><td>Software only</td><td>Easy once the music player is known</td></tr><tr><td>More buttons</td><td>A wire each to a free Pi pin, such as 7, 13 or 29</td><td>Possible, but the front panel is small</td></tr><tr><td>A light that shows what the Pi is doing</td><td>A wire to Pi pin 8 and a small board change</td><td>Left out, because the light is there as a reminder to switch off</td></tr><tr><td>Switching off without the wall switch</td><td>A switch in the supply lead</td><td>Worth having if the wall switch is hard to reach. Always shut down with the knob first</td></tr></table>
+<h3>Sources</h3><ul>
+<li>IQaudIO User Guide v20, 2016: power (pages 5 and 12), gain (13), mute (28), GPIO use (32), P6 (34), knob (36), infrared (37)</li><li>IQaudIO Product Guide v32, December 2020: later boards and GPIO use (pages 10 and 21 to 23)</li><li>Raspberry Pi documentation: audio board configuration, including older IQaudIO boards</li><li>Raspberry Pi Linux source, 6.12: the notes for <code>gpio-ir</code> and <code>iqaudio-dacplus</code></li><li>Photos and sketches of this amplifier and breadboard</li></ul>
+<h3>Changes</h3><table><tr><th>Board</th><th>What changed</th></tr><tr><td>v3, 2 January 2027</td><td>Spare holes for a display and infrared. Knob, light, ribbon, button plug and screw holes unmoved</td></tr><tr><td>v2, 1 January 2027</td><td>Bigger slots and holes for the volume control</td></tr><tr><td>v1</td><td>First layout</td></tr></table></section>
+</body></html>

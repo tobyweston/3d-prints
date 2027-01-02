@@ -1,15 +1,21 @@
 # Hifi control board
 
-A 70 x 30 mm circuit board that carries the volume knob, power light and ON button plug for the [mini hifi case](../mini-hifi-case/). One 10-way ribbon joins it to header P6 on a 2015 IQaudIO DigiAMP+. Nothing connects to the Pi itself.
+A 70 x 30 mm circuit board that carries the volume knob, power light and ON button for the [mini hifi case](../mini-hifi-case/). One 10-way ribbon joins it to header P6 on a 2015 IQaudIO DigiAMP+. Nothing connects to the Pi itself.
 
-- **Status:** v2 board, designing. Checked in software only: not ordered, built or powered.
+- **Status:** v3 board, designing. Checked in software only: not ordered, built or powered.
 - **Claude artifact:** none. The design is a KiCad 7 board.
 
-![Wiring](photos/wiring-sheet.png)
+**[Read the guide (PDF)](guides/hifi-control-board-guide.pdf)**: background, pin maps, schematic, build steps, software and tests.
+
+![Schematic](photos/schematic.png)
 
 [How it fits together](photos/how-it-fits-together.png), in the 104 x 116 x 46 mm case.
 
-v2 has bigger slots for the volume control's side lugs (2.2 x 3 mm) and bigger pin holes (1.2 mm). The first board's holes were too tight. The wiring and the position of every part are unchanged. A fit plate printed from the first version doesn't count as a test of this one.
+- **Power light:** lit whenever the amplifier has power, as a reminder to switch off at the wall. It stays lit after the Pi shuts down.
+- **Knob:** turn for volume, press to mute, hold for 3 seconds to shut the Pi down.
+- **ON button:** starts the Pi again after a shutdown.
+
+v3 adds spare holes to v2, for an I2C display (J4) and an infrared receiver (J3 and J5). Leave them empty for now. Nothing else has moved, so a fit plate from v2 is still a fair test.
 
 ## Key dimensions
 
@@ -28,16 +34,21 @@ Positions are seen from the front, from the bottom left corner.
 ## Parts to buy
 
 - Right-angle 2-pin header for the ON button, 2.54 mm pitch. With a straight one, the plug would stand about 16.5 mm behind the board, over the 15 mm limit
+- Momentary push button. A latching switch would block volume changes
 - 10-way ribbon cable, about 10 cm, with plugs that have no strain-relief clip
 - Shrouded 2 x 5 ribbon connector, 2.54 mm pitch
 - 330 ohm resistor, and the volume control and power light listed above
 
 ## Files
 
+- `guides/hifi-control-board-guide.pdf`: the instruction booklet. Rebuild it with `python3 tools/build-guide.py hifi-control-board`
+- `source/hifi-control-board.kicad_sch`: the editable schematic
 - `source/hifi-control-board.kicad_pcb`: the editable board
+- `source/generate/`: the scripts that wrote both, for KiCad 7. `compare.py` checks that they agree
+- `source/software/`: settings and the knob program for the Pi. Not tested on the Pi
 - `export/hifi-control-board-fit-plate.stl`: a printed dummy of the board, to check that the parts drop in
 - `export/hifi-control-board-gerbers.zip`: files for a PCB maker. Don't order until the fit plate and breadboard both check out
-- `photos/wiring-sheet.png`: wiring, assembly steps and the checks to make before power goes on
+- `photos/`: the schematic and the assembly drawing
 
 ## Ordering the board
 
@@ -74,8 +85,8 @@ Upload `export/hifi-control-board-gerbers.zip` as it is, with these settings:
 
 - The fit plate tests the fit, not the wiring. Try the wiring on a breadboard before ordering.
 - The ribbon plug must cover all ten P6 pins. One row out can short 3.3 V or 5 V to ground.
-- The software for volume and hold-to-shut-down is not written.
-- The light stays on after shutdown until the power supply is off.
+- The software is written from documentation and has not run on the Pi. The Pi's system and music player are not known yet.
+- Shutting down halts the Pi. The amplifier still has power, and the light stays on, until the supply is switched off.
 
 ## Print log
 

@@ -1,0 +1,11 @@
+# Hifi control board v3: add to the end of /boot/firmware/config.txt
+# (older systems: /boot/config.txt). NOT YET TESTED on the real Pi.
+
+# Amplifier: 2015 IQaudIO-branded DigiAMP+. The empty dtoverlay line stops the
+# board's own memory chip from loading a second sound setup.
+# Also comment out any existing dtparam=audio=on line.
+dtoverlay=
+dtoverlay=iqaudio-dacplus,unmute_amp
+
+# Optional infrared remote on GPIO17 (Pi pin 11). Remove the # to use it.
+#dtoverlay=gpio-ir,gpio_pin=17

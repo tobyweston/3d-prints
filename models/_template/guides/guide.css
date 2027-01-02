@@ -1,0 +1,26 @@
+/* Shared look for every print guide. Change it here, then rebuild the guides. */
+@page { size: A4; margin: 17mm 16mm 18mm; @bottom-right { content: counter(page); font: 9pt Inter, Helvetica, Arial, sans-serif; color: #666; } }
+@page cover { margin: 0; @bottom-right { content: none; } }
+@page wide { size: A4 landscape; margin: 12mm; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 10.2pt/1.5 Inter, Helvetica, Arial, sans-serif; color: #1d2126; -webkit-print-color-adjust: exact; }
+h1 { font-size: 34pt; line-height: 1.08; letter-spacing: -.02em; margin: 0 0 5mm; }
+h2 { font-size: 18pt; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 4mm; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 6mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.8mm; } ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; } li { margin-bottom: 1.3mm; }
+section { break-before: page; } section.flow { break-before: auto; margin-top: 10mm; } section.wide { page: wide; }
+.cover { page: cover; height: 297mm; padding: 24mm 18mm 18mm; background: #20262d; color: #fff; display: flex; flex-direction: column; }
+.cover .sub { font-size: 13pt; line-height: 1.45; color: #cdd5dd; max-width: 145mm; }
+.cover .hero { flex: 1; min-height: 0; margin: 10mm 0; background: #fff; border-radius: 3mm; display: flex; align-items: center; justify-content: center; padding: 6mm; flex-direction: column; gap: 6mm; }
+.cover .hero img { max-width: 100%; flex: 0 1 auto; min-height: 0; object-fit: contain; } .cover .meta { display: flex; gap: 10mm; font-size: 9.5pt; color: #cdd5dd; } .cover .meta b { display: block; color: #fff; }
+table { width: 100%; border-collapse: collapse; margin: 1mm 0 4mm; font-size: 9.2pt; line-height: 1.4; } tr { break-inside: avoid; }
+th { text-align: left; border-bottom: .4mm solid #1d2126; padding: 1.4mm 2mm 1.4mm 0; } td { border-bottom: .2mm solid #d5d9de; padding: 1.6mm 2mm 1.6mm 0; vertical-align: top; }
+figure { margin: 2mm 0 4mm; break-inside: avoid; text-align: center; } figure img, figure svg { max-width: 100%; } figcaption { font-size: 8.8pt; color: #59626c; text-align: left; margin-top: 1.5mm; }
+.warn, .note { border: .3mm solid #c9ced4; background: #f4f6f8; border-radius: 1.5mm; padding: 3mm 4mm; margin: 0 0 4mm; break-inside: avoid; } .warn { border-color: #d96b3f; background: #fdf1ec; }
+.warn > :last-child, .note > :last-child { margin-bottom: 0; }
+pre { background: #f4f6f8; border: .2mm solid #d5d9de; border-radius: 1.5mm; padding: 2.5mm 3mm; font: 8.2pt/1.45 "DejaVu Sans Mono", Menlo, monospace; white-space: pre-wrap; margin: 1mm 0 3.5mm; break-inside: avoid; }
+code { font: .88em "DejaVu Sans Mono", Menlo, monospace; }
+.steps { list-style: none; padding: 0; counter-reset: s; } .steps > li { counter-increment: s; position: relative; padding-left: 9mm; margin-bottom: 2.6mm; break-inside: avoid; }
+.steps > li::before { content: counter(s); position: absolute; left: 0; top: .1mm; width: 6mm; height: 6mm; border-radius: 50%; background: #20262d; color: #fff; font-size: 8.5pt; font-weight: 600; text-align: center; line-height: 6mm; }
+.untested { display: inline-block; font-size: 8pt; font-weight: 600; color: #9a3d14; border: .25mm solid #d96b3f; border-radius: 1mm; padding: 0 1.5mm; vertical-align: middle; letter-spacing: 0; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; } .tick { width: 11mm; }

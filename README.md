@@ -12,6 +12,9 @@ models/
     source/          the editable design
     export/          STEP / STL / 3MF, and the Bambu Studio project
     photos/          optional
+    guides/          PDF instruction booklet, with its source
+tools/
+  build-guide.py     rebuilds a guide's PDF
 ```
 
 `source/` is what matters most: exports can be regenerated from it, but not the other way round.
