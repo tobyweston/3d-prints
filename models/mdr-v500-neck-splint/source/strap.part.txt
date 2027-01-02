@@ -1,0 +1,42 @@
+partdown 2
+part "Arch strap" {
+  use splint = part("splint.part")
+  material "PETG"
+  color "#d9813b"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "MJF"), material "PA12"
+
+  param hand: count = 0 in 0..1 "0 is the strap on the right seen from outside, 1 the left"
+
+  let m = [1, -1][hand]
+  let y = splint.strap_y
+  let t = splint.strap_t
+  let mid_q = (splint.near_q + splint.tip_q) / 2
+  let r_max = splint.r_out + splint.gap + splint.wall
+  // A thin plate behind the arch and the wing. why: two of its screws sit close together at the tip, which carries most, so the straps are a left and a right.
+  let from_q = mid_q - 31 deg
+  let to_q = mid_q + 31 deg
+  let wedge = formula(lo, hi, is: polygon([[0, 0], [70 * m * sin(lo * 1 deg), 70 * cos(lo * 1 deg)], [90 * m * sin((lo + hi) / 2 * 1 deg), 90 * cos((lo + hi) / 2 * 1 deg)], [70 * m * sin(hi * 1 deg), 70 * cos(hi * 1 deg)]]))
+  sketch plan on xz(-y) {
+    band = circle(r: r_max) - circle(r: splint.channel_r - 1.4)
+    outline = round(band & wedge(from_q / 1 deg, to_q / 1 deg), 3)
+  }
+  plate = extrude(plan, t, down: true)
+  // The key that sits in the arch's empty channel, with room for epoxy. rough: the arch's wall outside the channel may be very thin at its bottom, so the key only locates the strap and holds epoxy. Count on neither it nor that wall for strength.
+  let key_w = splint.channel_w - 0.7
+  sketch key_plan on xz(-y - 0.2) {
+    ring = circle(r: splint.channel_r + key_w / 2) - circle(r: splint.channel_r - key_w / 2)
+    outline = ring & wedge(from_q / 1 deg + 3, to_q / 1 deg - 3)
+  }
+  key = extrude(key_plan, y + 0.2 - splint.a + splint.channel_deep - 0.4)
+  // A hair's step where the plate leaves the wing, which also gives the epoxy a little more room.
+  sketch step_plan on xz(-y) { inner = circle(r: splint.r_out + 0.3) - circle(r: splint.channel_r + key_w / 2 + 0.05) }
+  glue_step = cut(step_plan, depth: 0.03)
+  // Seats for the flat heads.
+  let q = [splint.near_q, splint.outer_q, splint.tip_q]
+  let r = splint.screw_r
+  seat = hole(plate.end, at: [[m * r * sin(q[0]), y + t, r * cos(q[0])], [m * r * sin(q[1]), y + t, r * cos(q[1])], [m * r * sin(q[2]), y + t, r * cos(q[2])]], d: 2.3, countersink_d: 4.3)
+  frame home = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, y + t, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

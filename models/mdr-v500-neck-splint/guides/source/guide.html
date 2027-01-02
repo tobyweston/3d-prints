@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>MDR-V500 neck splint guide (draft)</title>
+<link rel="stylesheet" href="../../../_template/guides/guide.css">
+<style>.draft{display:inline-block;align-self:flex-start;background:#ff8a1f;color:#20262d;font-weight:700;font-size:11pt;padding:1.5mm 4mm;border-radius:1mm;margin-bottom:6mm}.a{display:inline-block;font-size:8pt;font-weight:600;color:#9a3d14;border:.25mm solid #d96b3f;border-radius:1mm;padding:0 1.5mm}a{color:#1f5fa8}</style></head><body>
+<div class="cover"><div class="draft">DRAFT: not printed or tested yet</div><h1>MDR-V500 neck splint</h1><p class="sub">A clamp-on repair for Sony MDR-V500 headphones that have snapped at the neck above an earcup. How to check the fit, print it, and glue it on.</p>
+<div class="hero"><img src="img/hero.png" alt="The splint fitted over the arch and neck"></div>
+<div class="meta"><div><b>Status</b>Modelled and simulated only.<br>Some sizes are assumed.</div><div><b>Guide date</b>2 January 2027</div><div><b>Source files</b>github.com/tobyweston/3d-prints<br>models/mdr-v500-neck-splint</div></div></div>
+
+<section><h2>Before you start</h2>
+<p>Nobody has printed or fitted this splint yet. The steps come from a computer model of one pair of headphones, so expect to correct something. The pictures use orange and green to tell the parts apart. Print yours in black.</p>
+<div class="warn"><p><b>Epoxy can't be undone.</b> Don't glue anything until a full print has passed every dry-fit check in this guide.</p></div>
+<h3>Order of work</h3>
+<ol class="steps"><li><b>Check the sound.</b> Play something through the broken side. If it is silent, mend the wire first, because the splint covers it.</li>
+<li><b>Tape the break</b> so that the earcup doesn't hang from its wire.</li>
+<li><b>Print the fit gauge</b> and try it on. It uses 7 g.</li>
+<li><b>Print the full splint as a draft</b> and dry-fit it, without glue or screws.</li>
+<li><b>Buy the screws and epoxy</b> once the draft fits.</li>
+<li><b>Print the final splint</b> in black, then fit and glue it.</li></ol>
+<h3>What it does and doesn't do</h3>
+<ul><li>It holds the barrel, the broken neck and the top of the arch as one piece. The old arch is not drilled and the wire is not cut.</li>
+<li>The small swivel at the neck is lost. The folding hinge above it is meant to keep working.</li>
+<li>It is a visible collar about 77 mm wide, not an invisible mend.</li></ul>
+<div class="warn"><p><b>Safety.</b> The estimates leave little margin. If the splint cracks, creaks or shifts, stop wearing the headphones. Don't lift or carry them by the mended cup. Have someone who knows printed parts look the design over before you rely on it. Wear gloves with epoxy and work with a window open. Wear a dust mask when you sand.</p></div></section>
+
+<section><h2>How it works</h2>
+<figure><img src="img/apart.png" style="width:112mm" alt="The parts pulled apart"></figure>
+<ul><li><b>Front half</b> (left, orange): covers the outside of the arch and neck, and carries the load past the break.</li>
+<li><b>Neck clamp</b> (right, orange): closes behind the neck and barrel. Four long screws pull it to the front half.</li>
+<li><b>Two straps</b> (green): thin plates behind the arch. Three screws hold each one, and they pass just outside the arch. There is a left and a right.</li></ul>
+<h3>A slice through one side of the arch</h3>
+<figure><img src="img/section.svg" style="width:140mm" alt="A slice through the splint and the old arch"><figcaption>Drawn from the model. The white gaps are for epoxy.</figcaption></figure>
+<p>The old arch is a wedge, so a plain clamp would slide off its slope. The front half has a ledge under the thin edge to stop that. Each strap has a ridge that drops into the empty track. The wire runs in the other track, nearer the cup, and nothing covers it there.</p></section>
+
+<section><h2>Sizes to check</h2>
+<p>These come from one pair of MDR-V500s. If yours differ by more than about 0.3 mm, change the design before you print. Take the neck's height from the good side.</p>
+<table><tr><th>What</th><th>Design uses</th><th>Where from</th><th style="width:24mm">Yours</th></tr>
+<tr><td>Barrel diameter, at its widest</td><td>14.06 mm</td><td>Measured</td><td></td></tr>
+<tr><td>Barrel diameter, at its bottom end</td><td>13.12 mm</td><td>Measured</td><td></td></tr>
+<tr><td>Barrel below the side stubs</td><td>4.2 mm</td><td>Measured</td><td></td></tr>
+<tr><td>Neck height, arch to barrel</td><td>11.94 mm</td><td>Measured, good side</td><td></td></tr>
+<tr><td>Neck width, top and break</td><td>11.72 and 10.7 mm</td><td>Measured</td><td></td></tr>
+<tr><td>Neck, front to back</td><td>12.7 mm</td><td>Measured</td><td></td></tr>
+<tr><td>Arch, front to back</td><td>8 mm</td><td>Measured</td><td></td></tr>
+<tr><td>Arch's front face to the barrel</td><td>4.64 mm</td><td>Measured</td><td></td></tr>
+<tr><td>Room between arch and cup</td><td>1.45 mm</td><td>Measured</td><td></td></tr>
+<tr><td>Empty track, width and depth</td><td>2.0 and 2.17 mm</td><td>Measured</td><td></td></tr>
+<tr><td>Wall outside that track</td><td>1.5 mm <span class="a">Assumed even</span></td><td>One reading</td><td></td></tr>
+<tr><td>Arch thickness, front and back</td><td>2.5 and 7 mm <span class="a">Assumed</span></td><td>Read by eye</td><td></td></tr>
+<tr><td>Arch outside diameter</td><td>67.7 mm <span class="a">Assumed</span></td><td>A photo with a ruler, good to about 1 mm</td><td></td></tr></table>
+<h2 style="margin-top:8mm">What you need</h2>
+<table><tr><th>Part</th><th>Size or type</th><th>Where from</th></tr>
+<tr><td>6 countersunk screws</td><td>M2 x 14, heads no wider than 4.3 mm</td><td><a href="https://uk.rs-online.com/web/p/machine-screws/1795654">RS 179-5654</a>, £9.24 for 100, slotted</td></tr>
+<tr><td>2 pan head screws</td><td>M2 x 16</td><td><a href="https://uk.rs-online.com/web/p/machine-screws/1795689">RS 179-5689</a>, £9.40 for 100 in October</td></tr>
+<tr><td>2 pan head screws</td><td>M3 x 20</td><td>Any hardware or hobby shop</td></tr>
+<tr><td>8 M2 and 2 M3 nuts</td><td>4 mm and 5.5 mm across the flats</td><td>Any hardware or hobby shop</td></tr>
+<tr><td>Epoxy</td><td>Two-part, slow-setting</td><td><a href="https://toolstation.com/araldite-standard-syringe-epoxy-adhesive/p25865">Araldite Standard, Toolstation</a>, £10.99 for 24 ml</td></tr>
+<tr><td>Preparation</td><td>120 grit paper, isopropyl alcohol, masking tape</td><td>You may have these</td></tr></table>
+<p>Prices include VAT but not postage, and were read on 2 January 2027 unless noted. A mixed box of M2 screws and nuts is likely to cost less than two bags of 100. Check that it has both lengths.</p></section>
+
+<section><h2>Print the fit gauge</h2>
+<figure><img src="img/plate-gauge.png" style="width:120mm" alt="The fit gauge and two straps on the plate"></figure>
+<p><code>export/mdr-v500-neck-splint-fit-gauge.3mf</code> has a thin copy of the front half and the two real straps. It uses about 7 g of any PETG, roughly 18p, with no supports. It is too thin to use as the repair.</p>
+<p>In the sliced preview, check that each strap lies with its flat side on the plate and its ridge on top.</p>
+<h3>Try it on, without glue or screws</h3>
+<table><tr><th class="tick">Pass</th><th>Check</th><th>If it fails</th></tr>
+<tr><td>☐</td><td><b>Curve.</b> The gauge follows the arch without rocking</td><td>Measure straight across the arch, outside to outside</td></tr>
+<tr><td>☐</td><td><b>Front edge.</b> The arch's thin front edge drops onto the ledge</td><td>Note how far short it stops</td></tr>
+<tr><td>☐</td><td><b>Height.</b> With the break held closed, the barrel sits in the cradle and both cups hang level</td><td>Measure the good side's neck again</td></tr>
+<tr><td>☐</td><td><b>Straps.</b> Each ridge drops into the empty track all the way along, clear of the wire</td><td>Measure the track's outer wall in several places</td></tr>
+<tr><td>☐</td><td><b>Tilt.</b> The cup still tilts with the straps held in place</td><td>Measure the room behind the arch</td></tr></table>
+<p>"Rocks slightly" or "ridge 0.5 mm too far out" is enough to correct the model.</p>
+</section>
+
+<section><h2>Print the splint</h2>
+<figure><img src="img/plate-splint.png" style="width:120mm" alt="The four splint parts on the plate"></figure>
+<table><tr><th style="width:42mm">Setting</th><th>Value</th></tr>
+<tr><td>File</td><td><code>export/mdr-v500-neck-splint.3mf</code>, laid out for a Bambu Lab A1</td></tr>
+<tr><td>Material</td><td>PETG, about 21 g before supports, roughly 53p at £25/kg. Dry an old spool first</td></tr>
+<tr><td>Walls, infill, layers</td><td>4 walls, 100% infill, 0.2 mm</td></tr>
+<tr><td>Supports</td><td>On the front half only, set in the file</td></tr>
+<tr><td>Orientation</td><td>Don't turn the parts. The strength estimates assume this way up</td></tr></table>
+<h2 style="margin-top:8mm">Dry fit</h2>
+<p>Use the first full print for this. Clear all the support plastic from the pockets, nut holes and barrel cradle. Hold the parts with masking tape.</p>
+<table><tr><th class="tick">Pass</th><th>Check</th></tr>
+<tr><td>☐</td><td>All five gauge checks pass with the full parts</td></tr>
+<tr><td>☐</td><td>The neck clamp closes, leaving a thin even gap between the halves</td></tr>
+<tr><td>☐</td><td>The wire runs freely and isn't pinched by the clamp or the straps</td></tr>
+<tr><td>☐</td><td>The cup tilts as far as you need to wear them. The model allows only about 1.5 degrees inward</td></tr>
+<tr><td>☐</td><td>The headphones fold without the hinge hitting the splint</td></tr>
+<tr><td>☐</td><td>A screwdriver reaches all six strap screws from behind. The ear pad may need to come off</td></tr></table>
+</section>
+
+<section><h2>Fit it for good <span class="untested">Not tested</span></h2>
+<ol class="steps"><li><b>Test with screws only.</b> Put the nuts in their pockets and do up all ten screws gently, without epoxy. Play something and repeat the dry-fit checks. Then take it apart.</li>
+<li><b>Prepare both surfaces.</b> Sand the old plastic and the inside of the splint until they are dull, then wipe them with isopropyl alcohol. PETG is hard to glue, so this step matters most.</li>
+<li><b>Protect the wire.</b> Tape over the wire's track and keep epoxy away from it, the folding hinge and the cup.</li>
+<li><b>Glue the front half.</b> Spread a thin layer in the arch pocket and barrel cradle. Close the break, then press the arch onto the ledge and the barrel into the cradle.</li>
+<li><b>Add the straps.</b> Put a little epoxy on each ridge and in the empty track. Fit three M2 x 14 screws to each strap, from behind.</li>
+<li><b>Add the neck clamp.</b> Spread a thin layer, then fit the two M3 x 20 screws at the top and the two M2 x 16 screws below them, from the front.</li>
+<li><b>Level and tighten.</b> Check that both cups hang level. Tighten the screws a little at a time, in pairs, and stop when they are snug.</li>
+<li><b>Clean and wait.</b> Wipe off what squeezes out, check that the cup still moves, and take off the tape. Leave it still for as long as the epoxy's label says. Araldite Standard is listed at 14 hours to full strength.</li></ol>
+<figure><img src="img/back.png" style="width:78mm" alt="The fitted splint from the head side, without the cup"><figcaption>From the head side, with the earcup left out. The six strap screws go in here.</figcaption></figure></section>
+
+<section><h2>Strength estimates</h2>
+<p>These come from a computer stress test of solid PETG, with a brief 4 kg pull or push at the earcup. That load is a rough guess at the worst it would meet. A factor of 2 means that the part is estimated to take twice the load.</p>
+<table><tr><th>Check</th><th>Factor</th><th>Target</th></tr>
+<tr><td>Front half, cup pulled outward</td><td>2.02</td><td>2</td></tr><tr><td>Front half, cup pushed inward</td><td>2.07</td><td>2</td></tr><tr><td>Strap, tip end</td><td>2.22</td><td>2</td></tr><tr><td>Strap, neck end</td><td>5.6</td><td>2</td></tr><tr><td>Lower and upper nut pockets</td><td>2.91 and 3.53</td><td>2</td></tr></table>
+<p>There is nothing to spare. With a poor print, the pull test drops to 0.75, which means it could break at about 3 kg. The tests leave out the epoxy, the screws, the old arch, heat, drops and repeated use. Only the epoxy is meant to stop the arch sliding down out of the splint.</p>
+<h2 style="margin-top:8mm">Test record</h2>
+<table><tr><th>Check</th><th>Expected</th><th style="width:78mm">Result and date</th></tr>
+<tr><td>Fit gauge</td><td>All five checks pass</td><td></td></tr><tr><td>Full draft, dry fit</td><td>All six checks pass</td><td></td></tr><tr><td>Screws only</td><td>Snug, sound still works</td><td></td></tr><tr><td>After the epoxy cures</td><td>No movement at the break, cups level</td><td></td></tr><tr><td>Tilt and fold</td><td>Same as the dry fit</td><td></td></tr><tr><td>After a week of use</td><td>No cracks, creaks or gaps</td><td></td></tr></table></section>
+
+<section><h2>If something goes wrong</h2>
+<table><tr><th style="width:55mm">What you see</th><th>Try</th></tr>
+<tr><td>The pocket won't go over the arch</td><td>Clear the support plastic first. Then measure the arch's thickness at the front and back.</td></tr>
+<tr><td>The gauge rocks on the arch</td><td>The arch's diameter is the least certain size. Measure it and correct the model.</td></tr>
+<tr><td>The cup jams against the straps</td><td>Only about 0.25 mm is free there. Don't sand the straps thinner, because they carry load. Correct the model.</td></tr>
+<tr><td>Sound cuts out</td><td>Stop and loosen the neck clamp. Look for a pinched wire.</td></tr>
+<tr><td>The arch slides in the splint</td><td>The glue has let go. Take it apart, sand both surfaces again and re-glue.</td></tr>
+<tr><td>A crack beside a screw</td><td>Stop using it. Reprint with dry filament, and do the screws up less tightly.</td></tr></table>
+<h3>Finding a spare instead</h3>
+<p>A good used arch would look better than any splint. Sony's service manual for the MDR-V500DJ calls the right-hand one "Hanger (R)", part 4-214-988-01. It looks to be discontinued. The MDR-7505's manual appears to list the same number, so look for faulty MDR-V500, V500DJ and 7505 pairs, and compare the arch in the photos. A used one is old plastic with the same thin neck.</p>
+<h3>Changing the design</h3>
+<p>Every measured size is an adjustable size in <code>source/splint.part.txt</code>. The gauge has its own copy in <code>source/gauge.part.txt</code>, so change both.</p>
+<h3>Sources</h3><ul><li>Sizes: caliper readings from one pair, and photos.</li><li>Part number: Sony's MDR-V500DJ service manual, which is not copied here, and the <a href="https://www.manualslib.com/manual/690819/Sony-Mdr-7505.html?page=6">MDR-7505 manual</a>.</li><li>Prices: the shop pages linked in the parts table.</li><li>Weights and strength: this design's own model.</li></ul></section>
+</body></html>

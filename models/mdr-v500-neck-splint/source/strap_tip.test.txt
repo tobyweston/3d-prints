@@ -1,0 +1,83 @@
+{
+ "title": "Strap tips",
+ "format": "5.163",
+ "target": 2,
+ "body": "straps",
+ "inputs": [
+  "outside_half.arch_d",
+  "outside_half.rise",
+  "outside_half.step",
+  "outside_half.arch_w",
+  "outside_half.neck_d"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1bfyidp2166136261@3;axis=z;parts=05zr4,1,1 ch33q,1,1 czyni,4,1 dybfw,1,0 gzcab,10,0 h3v7s,1,1 modrc,6,3 p1bpw,1,0 w3ezi,2,2;05zr4:contact=9.465,38.234,9.465,34.967 2.23,5.2,2.23,5.2 6.209,37.002,6.209,34.967;ch33q:contact=9.465,38.234,9.465,33.85 2.23,5.2,2.23,5.2 6.209,37.002,6.209,34.75;czyni:contact=9.465,38.234,9.465,12.41 2.23,5.2,2.23,5.2 6.209,37.002,36.05,37.002;h3v7s:contact=9.465,38.234,9.465,15 2.23,5.2,2.23,5.2 6.209,37.002,34.85,37.002;modrc:contact=9.465,38.234,12.966,28.401,32.861,16.766,32.201,36.661 2.23,5.2,2.23,2.23,2.23,5.2,5.2,5.2 6.209,37.002,9.395,18.539,31.49,13.195,22.339,35.29;w3ezi:contact=9.465,38.234,9.465,9.465,19.122,38.234 2.23,5.2,2.23,4.55,5.2,5.2 6.209,37.002,6.209,34.655,37.002,37.002;ch33q:material=ABS;h3v7s:material=PLA;w3ezi:material=PETG;05zr4:material=ABS;modrc:material=304 stainless;outside_half.arch_d @ outside_half.arch_d:mm1:67.7=67.7;outside_half.rise @ outside_half.rise:mm1:11.94=11.94;outside_half.step @ outside_half.step:mm1:4.64=4.64;outside_half.arch_w @ outside_half.arch_w:mm1:8=8;outside_half.neck_d @ outside_half.neck_d:mm1:12.7=12.7;ch33q:layout=2600,0,0,1.5,15.5,28.8,3,30.8;w3ezi:layout=4460,9.4,0,4.9,36.9,28.8,3,30.8;05zr4:layout=4890,0,0,8.2,0,28.8,3,30.8;modrc:layout=319,28.5,0,-1.8,21.7,28.8,3,30.8;#=btr23i",
+  "touches": "0=1;0:ch33q=1;0:h3v7s=0.33;0:w3ezi=1;0:05zr4=1;0:modrc=1;1=1;1:ch33q=1;1:w3ezi=1;1:05zr4=1;1:modrc=1;2=1;2:ch33q=0.51;2:w3ezi=1;2:05zr4=0.78;2:modrc=1;3=1;3:ch33q=0.85;3:w3ezi=1;3:05zr4=0.91;3:modrc=0.4;4=1;4:ch33q=1;4:w3ezi=1;4:05zr4=1;4:modrc=1;5=1;5:ch33q=1;5:w3ezi=1;5:05zr4=1;6=1;6:ch33q=1;6:w3ezi=1;6:05zr4=1",
+  "strength": "formed=",
+  "answer": "source=d1bfyidp2166136261@3;axis=z;solid=2941226983;strength=2228295616;up=[0,0,1];asked=728069156;seconds=12"
+ },
+ "partBox": [
+  [9.46,2.23,6.21],
+  [38.23,5.2,37]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Near screw head",
+   "faces": [
+    "seat concave [0,1,0] from [12.72,4.2,31.24] to [17.02,5.2,35.54] 0t7z-bqqz-79-a5on-elk0-@we5n"
+   ]
+  },
+  {
+   "name": "Outer screw head",
+   "faces": [
+    "seat concave [0,1,0] from [28.15,4.2,18.29] to [32.45,5.2,22.59] 0t7z-zu0h-79-elk0-i5k4-@l5te"
+   ]
+  },
+  {
+   "name": "Tip screw head",
+   "faces": [
+    "seat concave [0,1,0] from [32.61,4.2,9.14] to [36.91,5.2,13.44] 0t7z-e7qj-79-a5on-i5k4-@njf9"
+   ]
+  },
+  {
+   "name": "Wing",
+   "faces": [
+    "plate flat [0,-1,0] from [9.98,4.1,6.52] to [38.23,4.1,37] 0t7z-10xk-23-r7zj-@cva5"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Arch 1",
+   "faces": [
+    "glue_step flat [0,-1,0] from [9.46,4.13,6.21] to [33.52,4.13,32.66] 0t7z-lpm3-12-@jx8r"
+   ],
+   "spot": ["27.84 mm","4.13 mm","18.08 mm"],
+   "force": [0,"12 N",0],
+   "supports": false
+  },
+  {
+   "name": "Arch 2",
+   "faces": [
+    "glue_step flat [0,-1,0] from [9.46,4.13,6.21] to [33.52,4.13,32.66] 0t7z-lpm3-12-@jx8r"
+   ],
+   "spot": ["30.09 mm","4.13 mm","14.03 mm"],
+   "force": [0,"12 N",0],
+   "supports": false
+  },
+  {
+   "name": "Arch 3",
+   "faces": [
+    "glue_step flat [0,-1,0] from [9.46,4.13,6.21] to [33.52,4.13,32.66] 0t7z-lpm3-12-@jx8r"
+   ],
+   "spot": ["31.75 mm","4.13 mm","9.71 mm"],
+   "force": [0,"12 N",0],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Hex nut" {
+  material "304 stainless"
+  color "#b9bcc2"
+  bought
+  designation "ISO 4032 M{size}"
+  param size: count = 2 in 2..3 "Thread size"
+  param below: length = 10.2 in 5..18 "Distance under the screw's head"
+  sketch plan on xy { outline = ngon(6, across: [4, 5.5][size - 2]) - circle(d: size - 0.05) }
+  nut = extrude(plan, [1.6, 2.4][size - 2], down: true)
+  frame seat = place(origin: [0, 0, below], z: [0, 0, 1])
+}

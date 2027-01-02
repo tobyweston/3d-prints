@@ -1,0 +1,94 @@
+{
+ "title": "Pull outward",
+ "format": "5.163",
+ "target": 2,
+ "body": "outside_half",
+ "inputs": [
+  "outside_half.arch_d",
+  "outside_half.rise",
+  "outside_half.step",
+  "outside_half.arch_w",
+  "outside_half.neck_d"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1bfyidp2166136261@3;axis=z;parts=05zr4,1,1 ch33q,1,1 czyni,4,4 dybfw,1,1 gzcab,10,6 h3v7s,1,1 modrc,6,6 p1bpw,2,2 w3ezi,1,1;05zr4:contact=-38.4,38.4,-35,35 -9.1,7,-8,7 5.3,53.8,5.3,35;ch33q:contact=-38.4,38.4,-33.8,33.8 -9.1,7,-4,7 5.3,53.8,5.3,34.8;czyni:contact=-38.4,38.4,-13.2,-12.4,7.6,8.4,-8.4,-7.6,12.4,13.2 -9.1,7,-6.5,-6.5,-6.5,-6.5,7,7,7,7 5.3,53.8,36,36,41.1,41.1,40,40,46.7,46.7;dybfw:contact=-38.4,38.4,-18.6,18.6 -9.1,7,-0.1,7 5.3,53.8,48.5,53.8;gzcab:contact=-38.4,38.4,-37.1,-32.6,-17.2,12.6,28,32.5,-32.5,-28,-12.6,17.2,32.6,37.1 -9.1,7,-8.6,-8.6,-8.6,-8.6,-8.6,-8.6,-7,-7,-7,-7,-7,-7 5.3,53.8,9.3,9.3,18.4,18.4,31.4,31.4,13.3,13.3,22.4,22.4,35.4,35.4;h3v7s:contact=-38.4,38.4,-15,15 -9.1,7,-2.5,7 5.3,53.8,34.8,53.8;modrc:contact=-38.4,38.4,-36.7,-32.2,-16.8,13,28.4,32.9,-32.9,-28.4,-13,16.8,32.2,36.7 -9.1,7,-8.8,-8.8,-8.8,-8.8,-8.8,-8.8,5.2,5.2,5.2,5.2,5.2,5.2 5.3,53.8,9.4,9.4,18.5,18.5,31.5,31.5,13.2,13.2,22.3,22.3,35.3,35.3;p1bpw:contact=-38.4,38.4,-38.2,9.5,-9.5,38.2 -9.1,7,2.2,2.2,5.2,5.2 5.3,53.8,6.2,6.2,37,37;w3ezi:contact=-38.4,38.4,-19.1,19.1 -9.1,7,4.6,7 5.3,53.8,34.7,53.8;h3v7s:material=PLA;dybfw:material=ABS;outside_half.arch_d @ outside_half.arch_d:mm1:67.7=67.7;outside_half.rise @ outside_half.rise:mm1:11.94=11.94;outside_half.step @ outside_half.step:mm1:4.64=4.64;outside_half.arch_w @ outside_half.arch_w:mm1:8=8;outside_half.neck_d @ outside_half.neck_d:mm1:12.7=12.7;ch33q:layout=2600,0,0,1.5,15.5,76.8,16.1,48.5;h3v7s:layout=988,0,0,5.9,51.3,76.8,16.1,48.5;w3ezi:layout=0,0,0,0,0,76.8,16.1,48.5;p1bpw:layout=1770,23.8,0,3.7,21.6,76.8,16.1,48.5;05zr4:layout=4890,0,0,8.2,0,76.8,16.1,48.5;czyni:layout=392,10.9,0,3.5,41,76.8,16.1,48.5;gzcab:layout=218,25.8,0,0.2,29.4,76.8,16.1,48.5;modrc:layout=319,28.5,0,-1.8,21.7,76.8,16.1,48.5;#=1k41emi",
+  "touches": "0=1;0:h3v7s=1;0:dybfw=1;1=1;1:ch33q=1;1:05zr4=1;2=1;2:ch33q=1;2:05zr4=1;3=1;3:05zr4=1;3:gzcab=1;3:modrc=1;4=1;4:ch33q=1;4:h3v7s=1;4:w3ezi=1;4:p1bpw=1;4:05zr4=1;4:modrc=1;5=1;5:ch33q=1;5:h3v7s=1;5:w3ezi=1;5:p1bpw=1;5:05zr4=1;5:modrc=1;6=1;6:czyni=1",
+  "strength": "formed=",
+  "answer": "source=d1bfyidp2166136261@3;axis=z;solid=3299844423;strength=1470830439;up=[0,0,1];asked=1086312124;seconds=27"
+ },
+ "partBox": [
+  [-38.4,-9.05,5.3],
+  [38.4,7,53.79]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Barrel",
+   "faces": [
+    "barrel_room concave [0,0,-1] from [-7.38,-0.18,47.59] to [7.38,7,53.79] 0t7z-bt4j-77-svil-@0cfp"
+   ],
+   "between": {
+    "z": ["50 mm","53.79 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Arch left",
+   "faces": [
+    "arch_room flat [0,1,0] from [-28.34,-4.35,5.69] to [28.34,-4.35,28.91] 0t7z-lpm3-6-@pdq9"
+   ],
+   "spot": ["-27.2 mm","-4.35 mm","8.84 mm"],
+   "force": [0,"-27.6 N",0],
+   "supports": false
+  },
+  {
+   "name": "Arch right",
+   "faces": [
+    "arch_room flat [0,1,0] from [-28.34,-4.35,5.69] to [28.34,-4.35,28.91] 0t7z-lpm3-6-@pdq9"
+   ],
+   "spot": ["27.2 mm","-4.35 mm","8.84 mm"],
+   "force": [0,"-27.6 N",0],
+   "supports": false
+  },
+  {
+   "name": "Neck screws",
+   "faces": [
+    "nuts_arch flat [0,-1,0] from [12.44,-6.95,31.29] to [17.29,-6.95,35.49] 0t7z-9fhd-53-r3rm-e2i5-@di76",
+    "nuts_arch flat [0,-1,0] from [-17.29,-6.95,31.29] to [-12.44,-6.95,35.49] 0t7z-3kou-53-aazd-rdme-@di76"
+   ],
+   "force": [0,"36.3 N",0],
+   "supports": false
+  },
+  {
+   "name": "Strap edge left",
+   "faces": [
+    "strap_room flat [0,1,0] from [-38.4,4.1,5.96] to [-9.17,4.1,39.07] 0t7z-m3x4-21-iv2r-@8jjr"
+   ],
+   "spot": ["-15.7 mm","4.1 mm","35.26 mm"],
+   "force": [0,"-10.2 N",0],
+   "supports": false
+  },
+  {
+   "name": "Strap edge right",
+   "faces": [
+    "strap_room flat [0,1,0] from [9.17,4.1,5.96] to [38.4,4.1,39.07] 0t7z-s0yb-21-ubgc-@8jjr"
+   ],
+   "spot": ["15.7 mm","4.1 mm","35.26 mm"],
+   "force": [0,"-10.2 N",0],
+   "supports": false
+  },
+  {
+   "name": "Screw heads",
+   "faces": [
+    "sunk_mid flat [0,-1,0] from [8.21,-4.88,35.85] to [12.61,-4.88,40.25] 0t7z-s0yb-55-4jpo-@67nr",
+    "sunk_mid flat [0,-1,0] from [-12.61,-4.88,35.85] to [-8.21,-4.88,40.25] 0t7z-m3x4-55-445t-@67nr"
+   ],
+   "force": [0,"143 N",0],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+partdown 2
+part "Your old arch" {
+  use splint = part("splint.part")
+  material "ABS"
+  color "#55585e"
+  bought
+  designation "Original Sony part, kept"
+
+  // rough: a stand-in drawn from the photos and the service manual, only to show the fit.
+  let r = splint.r_out
+  let r_in = splint.r_in
+  let a = splint.a
+  sketch plan on xz(a) {
+    ring = circle(r: r) - circle(r: r_in) - rect(200, 200, center: [0, -100])
+    leg = rect(r - r_in - 0.2, 3.7, center: [(r + r_in) / 2, -1.8], corner: [1.5, 1.5, 0, 0])
+    outline = ring + leg + mirror(leg, across: y)
+  }
+  arch = extrude(plan, 2 * a, down: true)
+  // It is a wedge: level inside, and sloping down outside from the back to the front.
+  let r_front = splint.r_front
+  sketch taper on yz { outer = polygon([[-a - 1, r_front - 0.1], [-a, r_front], [a, r], [a + 1, r + 0.1], [a + 1, r + 5], [-a - 1, r + 5]]) }
+  slope = cut(taper, axis: x)
+  // Behind, it has a shallow empty channel, a thin rib, and a narrow track. The wire is meant to run in the narrow one.
+  let c = splint.channel_r
+  let w = splint.channel_w / 2
+  sketch troughs on yz {
+    wide = polygon([[a + 1, c - w], [a - splint.channel_deep, c - w], [a - splint.channel_deep, c + w], [a + 1, c + w]])
+    narrow = rect(2 * splint.channel_deep, 1, center: [a, c - w - 1.3])
+  }
+  hollow = cut(troughs, axis: x)
+  // The stump where the neck snapped, already leaning toward the barrel.
+  let up = 3.9 / (splint.rise + 0.6)
+  sketch stump_low on xy(r - 3) { low = rect(splint.neck_w, 2 * a) }
+  sketch stump_high on xy(r + 0.9) { high = rect(splint.neck_w + (splint.neck_top - splint.neck_w) * up, 2 * a + (splint.neck_d - 2 * a) * up, center: [0, splint.jog * up]) }
+  stump = loft([stump_low, stump_high])
+  // The two pins that the earcup clips onto.
+  sketch pin_plan on yz(r_in + 1) { pin = circle(d: 5.6) }
+  pin = extrude(pin_plan, 9.5, down: true)
+  other_pin = mirror(pin, across: yz)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

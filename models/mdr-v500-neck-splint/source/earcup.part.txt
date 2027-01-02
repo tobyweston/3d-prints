@@ -1,0 +1,26 @@
+partdown 2
+part "Your earcup" {
+  use splint = part("splint.part")
+  material "ABS"
+  color "#5f6166"
+  bought
+  designation "Original Sony part, kept"
+
+  // rough: a stand-in drawn from the photos, only to show how the arch fits.
+  let r = splint.r_out - splint.cover
+  let y = splint.a + splint.behind
+  sketch side_view on yz {
+    dial = path([-8, 0], line([-8, r - 6]), line([-6.5, r - 2.7]), line([y + 1, r - 2.7]), line([y + 1, 0]))
+    flange = path([y, 0], line([y, r - 1]), line([y + 2.5, r + 3.8]), line([y + 5, r + 3.8]), line([y + 5, 0]))
+    pad = path([y + 4, 0], line([y + 4, r + 3]), arc([y + 19, r + 2], through: [y + 12, r + 7]), line([y + 19, 17]), line([y + 11, 14]), line([y + 11, 0]))
+    outline = dial + flange + pad
+  }
+  cup = revolve(side_view, axis: x)
+  sketch badge_plan on cup.front { ring = circle(r: r - 7) - circle(r: r - 8) }
+  badge = cut(badge_plan, depth: 0.5)
+
+  // The two sockets that the pegs turn in.
+  sketch socket_plan on yz(-r) { hole = circle(d: 6.2) }
+  sockets = cut(socket_plan)
+  frame pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "M2 x 14 flat head screw" {
+  material "304 stainless"
+  color "#b9bcc2"
+  bought
+  designation "ISO 7046 M2 x 14"
+  // Measured over its head, as flat head screws are.
+  sketch side_view on xz { half = polygon([[0, 0], [1.9, 0], [1.9, -0.2], [0.95, -1.15], [0.95, -14], [0, -14]]) }
+  screw = revolve(side_view, axis: y)
+  sketch slot_plan on screw.top { cross = rect(2, 0.5) + rect(0.5, 2) }
+  drive = cut(slot_plan, depth: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

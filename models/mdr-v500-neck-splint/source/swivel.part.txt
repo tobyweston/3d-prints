@@ -1,0 +1,32 @@
+partdown 2
+part "Your old swivel and neck stub" {
+  use splint = part("splint.part")
+  material "PLA"
+  planned material "ABS"
+  color "#6f737a"
+  bought
+  designation "Original Sony part, kept"
+
+  // rough: drawn from the measured sizes and the photos, only to show the fit.
+  let r = splint.r_out
+  let a = splint.a
+  let j = splint.jog
+  let foot = splint.foot_z
+  let pin_z = foot + splint.stub_gap + 5.85
+  // What is left of the neck, slanting back from the arch to the barrel.
+  sketch neck_low on xy(r - 3) { low = rect(splint.neck_w, 2 * a) }
+  sketch neck_high on xy(foot - 2.4) { high = rect(splint.neck_top, splint.neck_d, center: [0, j], corner: 2) }
+  neck = loft([neck_low, neck_high])
+  sketch neck_collar on xy(foot - 2.6) { ring = circle(d: splint.neck_d, center: [0, j]) }
+  neck_round = extrude(neck_collar, 3.6)
+  // Snapped just above the arch.
+  break_line = cut(below: xy(r + 1))
+  sketch channel_plan on yz { wire = polygon([[a, r + 1], [j + 2, foot - 4], [j + 2, foot - 1], [j + 12, foot - 1], [a + 12, r + 1]]) }
+  channel = cut(channel_plan, depth: 2, both: true)
+  // The barrel, narrower at its bottom end, and the side stubs that it folds on.
+  sketch barrel_side on xz(-j) { half_barrel = polygon([[0, foot], [splint.barrel_tip / 2, foot], [splint.barrel_d / 2, foot + 1.9], [splint.barrel_d / 2, foot + 21], [splint.barrel_d / 2 - 1, foot + 22], [0, foot + 22]]) }
+  barrel = revolve(barrel_side, axis: y)
+  cross_pin = tube(along: [[-15, j, pin_z], [15, j, pin_z]], d: 11.7)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge = place(origin: [0, j, pin_z], z: [1, 0, 0], x: [0, 1, 0])
+}

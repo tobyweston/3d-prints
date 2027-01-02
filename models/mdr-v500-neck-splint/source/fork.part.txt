@@ -1,0 +1,17 @@
+partdown 2
+part "Your old folding fork" {
+  material "ABS"
+  color "#55585e"
+  bought
+  designation "Original Sony part, kept"
+
+  // rough: a stand-in read from photos, only to check that the splint clears it. Its round ends are about 14.6 across.
+  sketch arm_plan on yz(7.6) { arm = circle(d: 14.6) + rect(8, 30, center: [0, 15]) - circle(d: 11.9) }
+  arm = extrude(arm_plan, 7.5)
+  sketch cap_plan on yz(15.1) { cap = circle(d: 14.6) }
+  cap = extrude(cap_plan, 3.5)
+  other_arm = mirror(arm + cap, across: yz)
+  sketch bridge_plan on xy(16) { bridge = rect(30, 9) }
+  bridge = extrude(bridge_plan, 14)
+  frame hinge = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

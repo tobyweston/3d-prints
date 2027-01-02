@@ -44,6 +44,14 @@ Two penguins on an ice pebble, lit from inside by an LED puck.
 
 **Status:** designing, not printed. [Guide (PDF)](models/kawaii-penguin-lamp/guides/kawaii-penguin-lamp-guide.pdf)
 
+### [MDR-V500 neck splint](models/mdr-v500-neck-splint/)
+
+A clamp-on repair for Sony MDR-V500 headphones that have snapped at the neck above an earcup.
+
+[![MDR-V500 neck splint: summary diagram](models/mdr-v500-neck-splint/photos/summary.png)](models/mdr-v500-neck-splint/)
+
+**Status:** designing, not printed. [Guide (PDF)](models/mdr-v500-neck-splint/guides/mdr-v500-neck-splint-guide.pdf)
+
 ## Layout
 
 ```

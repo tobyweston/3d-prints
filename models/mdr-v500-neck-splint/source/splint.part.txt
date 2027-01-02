@@ -1,0 +1,154 @@
+partdown 2
+part "Neck splint" {
+  material "PETG"
+  color "#d9813b"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "MJF"), material "PA12"
+
+  // Measured on the headphones.
+  param barrel_d: length = 14.06 in 10..16 "Old barrel: diameter"
+  param barrel_tip: length = 13.12 in 9..16 "Old barrel: diameter at its bottom end"
+  param stub_gap: length = 4.2 in 2..8 "Old barrel: bottom end to the side stubs"
+  param neck_d: length = 12.7 in 8..15 "Old neck: front to back"
+  param neck_top: length = 11.72 in 8..15 "Old neck: width at the barrel"
+  param neck_w: length = 10.7 in 8..15 "Old neck: width at the break"
+  param arch_w: length = 8 in 5..12 "Old arch: front to back"
+  param rise: length = 11.94 in 5..16 "Old neck: height from the arch's top to the barrel's end"
+  param step: length = 4.64 in 0..10 "Old neck: step from the arch's front back to the barrel's bottom end"
+  param behind: length = 1.45 in 0.5..6 "Old cup: room between the arch and the cup's back plate"
+  // rough: both read by eye. The arch is a wedge: its inner face is level, and its outer face slopes down toward the front.
+  param arch_t: length = 2.5 in 1.5..8 "Old arch: thickness at its front face"
+  param arch_back_t: length = 7 in 3.5..11 "Old arch: thickness at its back face"
+  param channel_w: length = 2 in 1..5 "Old arch: width of the empty channel behind it"
+  param channel_deep: length = 2.17 in 1..7 "Old arch: depth of the empty channel"
+  // Measured as a 1.5 wall plus half the channel. rough: one reading, so it may vary along the arch.
+  param channel_s: length = 2.5 in 1.2..5 "Old arch: outer edge to the middle of the empty channel"
+  // rough: from the ruler photo, good to about 1 mm.
+  param arch_d: length = 67.7 in 60..76 "Old arch: outside diameter, at its back face"
+  param gap: length = 0.35 in 0.1..1 "Room for epoxy on each side"
+  param wall: length = 5.4 in 1.6..7 "Splint wall round the arch"
+  param collar: length = 6.3 in 2..7 "Splint wall in front of the barrel"
+  param collar_back: length = 2.6 in 2..7 "Splint wall behind the barrel"
+  param face: length = 4.7 in 2..7 "Splint thickness in front of the arch"
+  param cover: length = 5.9 in 3..8 "How far the front plate reaches down over the arch"
+  param reach: angle = 80 in 30..84 "How far the wings follow the arch, each side"
+  param grip: length = 8 in 2..9 "How far the splint reaches up the barrel, front and back"
+  param half: count = 0 in 0..1 "0 is the outside half, 1 the half toward your head"
+
+  let r_out = arch_d / 2
+  let r_in = r_out - arch_back_t
+  let r_front = r_in + arch_t
+  let a = arch_w / 2
+  let channel_r = r_out - channel_s
+  // How far the barrel's centre sits behind the arch's.
+  let jog = step + barrel_tip / 2 - a
+  let foot_z = r_out + rise
+  let top_z = foot_z + grip
+  let b = a + gap
+  let front = -b - face
+  let tower_front = jog - barrel_d / 2 - gap - collar
+  let back = jog + barrel_d / 2 + gap + collar_back
+  let side = [1, -1][half]
+  let up_x = neck_d / 2 + gap + 3.7
+  let mid_x = neck_top / 2 + gap + 4.2
+  let mid_z = r_out + 4.2
+  let up_z = foot_z - 1.9
+  // The screws that hold the two straps behind the arch.
+  // why: they pass outside the arch's edge, so the old part needs no drilling.
+  let screw_r = r_out + 2.7
+  let near_q = 24 deg
+  let outer_q = 56 deg
+  let tip_q = 72 deg
+  let strap_y = a + 0.1
+  let strap_t = 1.1
+  let arch_seats = [[screw_r * sin(near_q), screw_r * cos(near_q)], [-screw_r * sin(near_q), screw_r * cos(near_q)], [screw_r * sin(outer_q), screw_r * cos(outer_q)], [-screw_r * sin(outer_q), screw_r * cos(outer_q)], [screw_r * sin(tip_q), screw_r * cos(tip_q)], [-screw_r * sin(tip_q), screw_r * cos(tip_q)]]
+  // why: the fork's round ends reach down to about 2.7 above the barrel's end, so the sides stop below them.
+  let shoulder = foot_z + 2
+
+  // The outline seen from outside: a tower round the neck, two wings that follow the arch for leverage, and a tongue up the barrel between the fork's ends.
+  sketch outline on xz(-tower_front + 40) {
+    ring = circle(r: r_out + gap + wall) - circle(r: r_out - cover)
+    fan = polygon([[0, 0], [60 * sin(reach), 60 * cos(reach)], [60 * sin(reach), 80], [-60 * sin(reach), 80], [-60 * sin(reach), 60 * cos(reach)]])
+    wings = round(ring & fan, 3)
+    tower = rect(2 * up_x + 7.8, shoulder - r_out + 5, center: [0, (shoulder + r_out - 5) / 2]) - circle(r: r_out - 1)
+    outline = round(wings + tower, 2.5)
+  }
+  body = extrude(outline, 80, down: true)
+
+  // Follows the neck's slant on both sides. why: only about 1.4 mm is free behind the arch, so nothing of the splint goes there.
+  let bend_z = r_out + 1
+  let bend_y = a + (jog + neck_d / 2 - a) / (rise + 0.6) * (bend_z - r_out + 3) + gap * 1.4 + 4.6
+  sketch side_view on yz {
+    keep_in = polygon([[front, 0], [front, r_out + 1], [tower_front, foot_z - 2], [tower_front, top_z + 5], [back, top_z + 5], [back, foot_z - 3.6], [bend_y, bend_z], [b, bend_z - 0.2], [b, 0]])
+  }
+  profile = cut(side_view, outside: true)
+  // Softens the outer edges.
+  soft = fillet(edges(profile.near([0, front, r_out - 1]) + profile.near([0, (front + tower_front) / 2, (r_out + 1 + foot_z - 2) / 2]) + profile.near([0, tower_front, foot_z]) + profile.near([0, back, foot_z]), body.sides), 0.8)
+  // A tongue reaches up the barrel, between the ends of the fork.
+  sketch tongue_plan on xz(-tower_front) { outline = polygon([[-6.6, foot_z - 2], [6.6, foot_z - 2], [6.6, foot_z + 3.6], [4.7, foot_z + 6], [4.7, top_z], [-4.7, top_z], [-4.7, foot_z + 6], [-6.6, foot_z + 3.6]], corner: [0, 0, 1.2, 1, 0.9, 0.9, 1, 1.2]) }
+  tongue = extrude(tongue_plan, back - tower_front, down: true)
+  // Room for the old arch, neck and barrel, each with space for epoxy.
+  // why: the arch's pocket is a wedge too, and its front face sits on a flat ledge, so that tightening the screws can't slide it off the slope.
+  // The room's inside corners are rounded, so the lips do not peel off there.
+  sketch arch_section on yz { rim = polygon([[-b, r_in - 4], [-b, r_front + gap * 1.15 - 0.2], [b, r_out + gap * 1.15 + 0.2], [b, r_in - 4]], corner: [0, 1.1, 0, 0]) }
+  arch_room = cut(arch_section, axis: x)
+  let g = gap * 1.4
+  sketch neck_low on xy(r_out - 3) { low = rect(neck_w + 2 * gap, 2 * a + 2 * g, corner: 0.8) }
+  sketch neck_high on xy(foot_z - 2) { high = rect(neck_top + 2 * gap, neck_d + 2 * g, center: [0, jog], corner: 0.8) }
+  neck_room = cut(loft: [neck_low, neck_high])
+  sketch collar_top on xy(foot_z + 0.1) { ring = circle(d: neck_d + 2 * gap, center: [0, jog]) }
+  collar_room = cut(collar_top, depth: 3)
+  sketch barrel_side on xz(-jog) {
+    half_barrel = polygon([[0, foot_z - gap], [barrel_tip / 2 + gap, foot_z - gap], [barrel_d / 2 + gap, foot_z + 1.8], [barrel_d / 2 + gap, top_z + 8], [0, top_z + 8]])
+  }
+  barrel_room = cut(barrel_side, axis: y)
+
+  // Room for the straps, which lie flat across the back of the wings.
+  sketch strap_plan on xz(-strap_y) {
+    band = circle(r: r_out + gap + wall + 1) - circle(r: 25)
+    fan_right = polygon([[0, 0], [60 * sin(15.5 deg), 60 * cos(15.5 deg)], [60, 60], [60 * sin(reach + 2 deg), 60 * cos(reach + 2 deg)]])
+    outline = band & (fan_right + mirror(fan_right, across: y))
+  }
+  strap_room = cut(strap_plan, depth: strap_t + 0.2)
+
+  // Two M3 x 20 and two M2 x 16 screws pull the halves together, with their heads sunk in front and nuts behind.
+  let up_seats = [[up_x, up_z], [-up_x, up_z]]
+  let mid_seats = [[mid_x, mid_z], [-mid_x, mid_z]]
+  sketch hole_plan on xz { holes = repeat(circle(d: 3.4), at: up_seats) + repeat(circle(d: 2.4), at: mid_seats) + repeat(circle(d: 2.4), at: arch_seats) }
+  screw_holes = cut(hole_plan)
+  let up_head = tower_front + 2.4
+  let mid_head = tower_front + 1.6
+  sketch up_heads on xz(-front + 1) { heads = repeat(circle(d: 6), at: up_seats) }
+  sunk_up = cut(up_heads, depth: up_head - front + 1)
+  sketch mid_heads on xz(-front + 1) { heads = repeat(circle(d: 4.4), at: mid_seats) }
+  sunk_mid = cut(mid_heads, depth: mid_head - front + 1)
+  sketch up_nuts on xz(-up_head - 17) { nuts = repeat(ngon(6, across: 5.7), at: up_seats) }
+  nuts_up = cut(up_nuts, depth: 20)
+  sketch mid_nuts on xz(-mid_head - 14) { nuts = repeat(ngon(6, across: 4.2), at: mid_seats) }
+  nuts_mid = cut(mid_nuts, depth: 20)
+  // Eight M2 x 14 flat head screws come through the straps from behind, into nuts sunk in the front plate.
+  let nut_y = -b - 2.6
+  sketch arch_nuts on xz(-front + 1) { nuts = repeat(ngon(6, across: 4.2), at: arch_seats) }
+  nuts_arch = cut(arch_nuts, depth: nut_y - front + 1)
+
+  // Two halves with a 0.4 mm gap, so the screws squeeze the old parts and not each other.
+  sketch seam_plan on yz {
+    other = polygon([[b - 0.2 * side, 0], [b - 0.2 * side, r_out + 2], [jog - 0.2 * side, foot_z - 3.5], [jog - 0.2 * side, 80], [80 * side, 80], [80 * side, 0]])
+  }
+  seam = cut(seam_plan)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame up_right = place(origin: [up_x, up_head, up_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame up_left = place(origin: [-up_x, up_head, up_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame mid_right = place(origin: [mid_x, mid_head, mid_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame mid_left = place(origin: [-mid_x, mid_head, mid_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame strap_seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame near_right = place(origin: [screw_r * sin(near_q), strap_y + strap_t, screw_r * cos(near_q)], z: [0, 1, 0], x: [1, 0, 0])
+  frame near_left = place(origin: [-screw_r * sin(near_q), strap_y + strap_t, screw_r * cos(near_q)], z: [0, 1, 0], x: [1, 0, 0])
+  frame tip_right = place(origin: [screw_r * sin(tip_q), strap_y + strap_t, screw_r * cos(tip_q)], z: [0, 1, 0], x: [1, 0, 0])
+  frame tip_left = place(origin: [-screw_r * sin(tip_q), strap_y + strap_t, screw_r * cos(tip_q)], z: [0, 1, 0], x: [1, 0, 0])
+  frame outer_right = place(origin: [screw_r * sin(outer_q), strap_y + strap_t, screw_r * cos(outer_q)], z: [0, 1, 0], x: [1, 0, 0])
+  frame outer_left = place(origin: [-screw_r * sin(outer_q), strap_y + strap_t, screw_r * cos(outer_q)], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, [front, back][half], [r_out, up_z][half]], z: [0, [-1, 1][half], 0], x: [1, 0, 0])
+}

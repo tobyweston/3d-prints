@@ -1,0 +1,56 @@
+{
+ "title": "Upper nuts",
+ "format": "5.163",
+ "target": 2,
+ "body": "head_half",
+ "inputs": [
+  "outside_half.arch_d",
+  "outside_half.rise",
+  "outside_half.step",
+  "outside_half.arch_w",
+  "outside_half.neck_d"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1bfyidp2166136261@3;axis=z;parts=05zr4,1,1 ch33q,1,1 czyni,4,4 dybfw,1,1 gzcab,10,4 h3v7s,1,1 modrc,6,2 p1bpw,2,2 w3ezi,1,1;05zr4:contact=-19.122,19.122,-19.122,19.122 4.55,17.18,4.55,17.18 34.655,53.79,34.655,34.967;ch33q:contact=-19.122,19.122,-19.122,19.122 4.55,17.18,4.55,6.97 34.655,53.79,34.655,34.75;czyni:contact=-19.122,19.122,-13.2,-12.41,7.6,8.41,-8.41,-7.6,12.41,13.2 4.55,17.18,4.55,4.55,4.55,4.55,11.12,11.12,15.92,15.92 34.655,53.79,36.05,36.05,41.09,41.09,40.05,40.05,46.69,46.69;dybfw:contact=-19.122,19.122,-18.6,18.6 4.55,17.18,4.55,14.5 34.655,53.79,48.544,53.79;gzcab:contact=-19.122,19.122,-13.575,-12.719,7.225,8.101,-8.101,-7.225,12.719,13.575 4.55,17.18,9.12,9.12,12.92,12.92,10.72,10.72,15.32,15.32 34.655,53.79,36.05,36.05,41.14,41.14,40.05,40.05,46.64,46.64;h3v7s:contact=-19.122,19.122,-15,15 4.55,17.18,4.55,14.226 34.655,53.79,34.85,53.79;modrc:contact=-19.122,19.122,-16.766,12.966,-12.966,16.766 4.55,17.18,4.55,4.55,5.2,5.2 34.655,53.79,34.655,34.655,35.29,35.29;p1bpw:contact=-19.122,19.122,-19.122,9.465,-9.463,19.122 4.55,17.18,4.55,4.55,5.2,5.2 34.655,53.79,34.655,34.655,37.002,37.002;w3ezi:contact=-19.122,19.122,-19.122,19.122 4.55,17.18,4.55,7 34.655,53.79,34.655,53.79;h3v7s:material=PLA;dybfw:material=ABS;outside_half.arch_d @ outside_half.arch_d:mm1:67.7=67.7;outside_half.rise @ outside_half.rise:mm1:11.94=11.94;outside_half.step @ outside_half.step:mm1:4.64=4.64;outside_half.arch_w @ outside_half.arch_w:mm1:8=8;outside_half.neck_d @ outside_half.neck_d:mm1:12.7=12.7;h3v7s:layout=988,0,0,5.9,51.3,38.2,12.6,19.1;w3ezi:layout=0,0,0,0,0,38.2,12.6,19.1;czyni:layout=392,10.9,0,3.5,41,38.2,12.6,19.1;gzcab:layout=218,25.8,0,0.2,29.4,38.2,12.6,19.1;#=koi9iy",
+  "touches": "0=1;0:h3v7s=1;0:dybfw=0.64;1=1;1:h3v7s=1;2=1;2:h3v7s=1;2:czyni=1;2:gzcab=1",
+  "strength": "formed=",
+  "answer": "source=d1bfyidp2166136261@3;axis=z;solid=4047159398;strength=2228295616;up=[0,0,1];asked=3446313517;seconds=10"
+ },
+ "partBox": [
+  [-19.12,4.55,34.66],
+  [19.12,17.18,53.79]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Barrel",
+   "faces": [
+    "barrel_room concave [0,0,-1] from [-7.38,7.4,47.59] to [7.38,14.58,53.79] 0t7z-bt4j-77-73k3-@0cfp",
+    "barrel_room concave [0,0,1] from [-7.38,7.4,45.44] to [7.38,14.58,47.59] 0t7z-m3x4-46-o6yv-@dcqc"
+   ]
+  },
+  {
+   "name": "Neck",
+   "faces": [
+    "neck_room flat [0,-0.8,0.59] from [-5.41,7.35,34.73] to [5.41,14.04,43.79] 0t7z-lpm3-117-@ealc"
+   ],
+   "between": {
+    "z": ["35.5 mm","40 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Upper nuts",
+   "faces": [
+    "nuts_up flat [0,1,0] from [7.11,12.92,41.04] to [13.69,12.92,46.74] 0t7z-s0yb-51-0sea-@mz5l",
+    "nuts_up flat [0,1,0] from [-13.69,12.92,41.04] to [-7.11,12.92,46.74] 0t7z-m3x4-51-3cov-@mz5l"
+   ],
+   "force": [0,"-193 N",0],
+   "supports": false
+  }
+ ]
+}

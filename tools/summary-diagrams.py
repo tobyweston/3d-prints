@@ -94,5 +94,18 @@ def kawaii_penguin_lamp(n):
          [("494 g of PETG", "white, navy, orange and black"), ("Five print plates", "one file for each"), ("Lit by an LED puck", "under the ice")])
 
 
-ALL = {f.__name__.replace("_", "-"): f for f in (cyd_desk_stand, hifi_control_board, hifi_speaker_enclosure, kawaii_penguin_lamp, mini_hifi_case)}
-for name in sys.argv[1:] or ALL: ALL[name](name)
+SPLINT_LOOK = {"Your old": "#4a4d53", "Your earcup": "#73777f", "Neck splint": "#e07b2a", "Arch strap": "#2f9488", "Pan": "#b9bec4", "M2": "#b9bec4", "Hex": "#b9bec4"}   # Neck splint is the front, Neck splint_1 the neck clamp
+SPLINT_APART = {"Neck splint": (0, -45, 0), "Neck splint_1": (0, 40, 0), "Arch strap": (0, 32, 0), "M2": (0, 52, 0), "Pan": (0, -62, 0), "Hex nut": (0, 56, 0), "Hex nut_1": (0, 56, 0), "Hex nut_2": (0, 56, 0), "Hex nut_3": (0, 56, 0), "Hex nut_4": (0, -54, 0), "Hex nut_5": (0, -54, 0), "Hex nut_6": (0, -54, 0), "Hex nut_7": (0, -54, 0), "Hex nut_8": (0, -54, 0), "Hex nut_9": (0, -54, 0)}
+
+
+def mdr_v500_neck_splint(n):
+    whole = step(n, SPLINT_LOOK, (28, 14))
+    apart = step(n, SPLINT_LOOK, (50, 20), SPLINT_APART, hide=("Your earcup", "Your old folding"),
+                 marks={"arch": ("Your old arch", (26, 0, 4)), "clamp": ("Neck splint_1", (4, 5, 4)), "barrel": ("Your old swivel", (0, 0, 14))})
+    card(n, [(whole, (20, 30, 600, 750), []), (apart, (800, 40, 1420, 750), [((.08, .65), "Front half", "orange, outside", 640, 600, "l"), ("barrel", "Old barrel", "and broken neck", 760, 80, "l"), ("arch", "Old arch", "not drilled", 1060, 700, "r"), ("clamp", "Neck clamp", "orange, head side", 1400, 90, "r"), ((.806, .527), "Two straps", "ridge sits in the track", 1400, 500, "r")])],
+         [("For a Sony MDR-V500", "broken neck above the earcup"), ("21 g of black PETG", "four parts, ten screws, epoxy"), ("Print the fit gauge first", "7 g, no supports")])
+
+
+ALL = {f.__name__.replace("_", "-"): f for f in (cyd_desk_stand, hifi_control_board, hifi_speaker_enclosure, kawaii_penguin_lamp, mdr_v500_neck_splint, mini_hifi_case)}
+if __name__ == "__main__":
+    for name in sys.argv[1:] or ALL: ALL[name](name)
