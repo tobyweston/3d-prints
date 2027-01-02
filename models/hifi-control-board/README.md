@@ -9,7 +9,7 @@ A 72 x 30 mm circuit board that carries the volume knob, power light and ON butt
 
 ![Which Pi pin each control uses](photos/ribbon-map.png)
 
-The same wiring as a [schematic](photos/schematic.png).
+The same wiring as a [schematic](photos/schematic.png), and the whole board on a [one-page wiring sheet](photos/wiring-sheet.png).
 
 [How it fits together](photos/how-it-fits-together.png), in the 104 x 116 x 46 mm case.
 
@@ -52,7 +52,7 @@ Positions are seen from the front, from the bottom left corner.
 - `source/software/`: settings and the knob program for the Pi. Not tested on the Pi
 - `export/hifi-control-board-fit-plate.stl`: a printed dummy of the board, to check that the parts drop in
 - `export/hifi-control-board-gerbers.zip`: files for a PCB maker. Don't order until the fit plate and breadboard both check out
-- `photos/`: the pin map, the schematic and the assembly drawing
+- `photos/`: the wiring sheet, the pin map, the schematic and the assembly drawing
 
 ## Ordering the board
 
