@@ -27,16 +27,6 @@ tools/
 4. **Print**, then add a line to the model's print log.
 5. **Commit.** Git history holds the versions, so there are no `_v2` files.
 
-## What's next
-
-Each print has an issue with one next action. Start with the first list.
-
-- [Waiting on me](https://github.com/tobyweston/3d-prints/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+waiting+on+me%22)
-- [Doing](https://github.com/tobyweston/3d-prints/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+doing%22), three at most
-- [Next](https://github.com/tobyweston/3d-prints/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+next%22)
-- [Inbox](https://github.com/tobyweston/3d-prints/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+inbox%22)
-- [Done](https://github.com/tobyweston/3d-prints/issues?q=is%3Aissue+is%3Aclosed)
-
 ## Models
 
 | Model | What it is | Status |
