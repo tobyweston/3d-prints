@@ -1,0 +1,21 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2027-01-02T06:51:56.109Z"
+ },
+ "title": "Hifi speaker enclosure",
+ "units": "metric",
+ "couldInjure": true,
+ "risks": [],
+ "suggest": [
+  {
+   "title": "Build it",
+   "about": "Cut, glue, print the port and wire it"
+  },
+  {
+   "title": "Make pair",
+   "about": "Lay out two cabinets on one sheet"
+  }
+ ]
+}

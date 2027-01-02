@@ -1,0 +1,15 @@
+partdown 3
+part "Sealing plug" {
+  material "PETG"
+  color "#26282b"
+  made by print(walls: 4, infill: 40)
+  or made by turn, material "Birch plywood" (density: 680 kg/m3)
+  sketch flange_plan on xy { outline = circle(d: 76 mm) }
+  flange = extrude(flange_plan, 4 mm)
+  sketch spigot_plan on flange.bottom { outline = circle(d: 53 mm) }
+  spigot = extrude(spigot_plan, 10 mm)
+  lead_in = chamfer(edges(spigot.end), 1.5 mm)
+  screws = hole(flange.top, at: ring(center: [0, 0], d: 65 mm, count: 3, start: 90 deg), d: 4.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(flange.top, at: [0, 0])
+}

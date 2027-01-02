@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Hifi speaker enclosure guide</title>
+<link rel="stylesheet" href="../../../_template/guides/guide.css"></head><body>
+<div class="cover"><h1>Hifi speaker enclosure</h1><p class="sub">A birch plywood box designed around the <span style="white-space:nowrap">Tectonic TEBM65C20F-4</span>, with a printed bass port that swaps for a sealing plug. Why the old box booms, what to build instead, and how to check it worked.</p>
+<div class="hero"><img src="img/hero.png" alt="The new speaker, with the sealing plug beside it"></div>
+<div class="meta"><div><b>Status</b>Designed and modelled.<br>Not built, printed or measured.</div><div><b>Guide date</b>2 January 2027</div><div><b>Source files</b>github.com/tobyweston/3d-prints<br>models/hifi-speaker-enclosure</div></div></div>
+
+<section><h2>Before you start</h2>
+<p>The box you built probably booms. The model puts a peak of about 12 dB near 140 Hz, with very little below 90 Hz. The workmanship is not the problem: the slot is tuned too high for this driver and this much air. Real air losses may shrink the peak to 8 to 12 dB.</p>
+<div class="note"><p><b>Test this first. It is free.</b> Pack the slot firmly with foam or a rolled towel and play something with a bass line you know. The model says the boom should go and the bass should become lean but even. If it does, the diagnosis is right and the new box is worth building. If you hear no difference, stop and measure before cutting wood.</p></div>
+<table><tr><th style="width:42mm">What</th><th>How sure</th></tr>
+<tr><td>Driver model</td><td>Certain. The label and the purchase record agree: TEBM65C20F-4, 4 ohm.</td></tr>
+<tr><td>Driver figures</td><td>Listed in a driver database. I could not get the maker's own sheet for the 4 ohm version. The maker's sheet for the 8 ohm version is close, and allows 20% either way.</td></tr>
+<tr><td>Existing box</td><td>Sizes read from photos, good to about 10 mm. The tuning could be 116 to 140 Hz.</td></tr>
+<tr><td>New box</td><td>Modelled. No sound has come out of it. The 3D model has no clashing parts.</td></tr>
+<tr><td>Driver mounting sizes</td><td>Not measured. Check them before cutting the baffle. The list is under "What you need".</td></tr></table>
+<div class="warn"><p><b>Safety.</b> The router and table saw are the real hazards here. The parts are small, so cut long strips first, use push sticks, and clamp the baffle to rout it. Wear a mask for birch dust. Make or change speaker wiring only with the amplifier unplugged. Each finished speaker weighs about 3.6 kg, so keep it back from a shelf edge and keep cables where nobody can pull them. Have someone qualified check the design before you rely on it.</p></div></section>
+
+<section><h2>Background: the driver</h2>
+<p>This is a balanced mode radiator, or BMR. An ordinary cone moves as one piece and starts to beam treble forwards as the notes get higher. A BMR is a flat disc that moves as one piece in the bass, then bends in a controlled way higher up. Small weights on the disc balance the bending. The result is one driver that covers almost everything and spreads treble widely, with no crossover.</p>
+<p>That has two consequences for the box. The cabinet only has to get the bass right, and must otherwise stay quiet. And because sound spreads widely along the front panel, sharp cabinet edges matter more than usual.</p>
+<table><tr><th style="width:52mm">Figure</th><th style="width:28mm">Listed</th><th>What it means for the box</th></tr>
+<tr><td>Resonance, Fs</td><td>97 Hz</td><td>Bass falls away below here without help.</td></tr>
+<tr><td>Damping, Qts</td><td>0.83</td><td>High. The driver is lightly controlled, so a badly tuned port booms.</td></tr>
+<tr><td>Equivalent air, Vas</td><td>0.99 litres</td><td>Small. More than about 4 litres of air gains little in a sealed box.</td></tr>
+<tr><td>Cone area, Sd</td><td>37 cm²</td><td>Small, so deep bass is limited by how far it can move.</td></tr>
+<tr><td>Sensitivity</td><td>82 dB at 1 W, 1 m</td><td>Quiet. Needs more power than most speakers.</td></tr>
+<tr><td>Movement</td><td>10 mm in all</td><td>The 8 ohm sheet's mechanical limit. This guide uses 4 mm each way, a guess.</td></tr>
+<tr><td>Power</td><td>30 W, 60 W peak</td><td>A fair match for the amplifier.</td></tr>
+<tr><td>Coil resistance</td><td>3.8 ohm</td><td>What a multimeter should roughly read.</td></tr></table>
+<h3>The amplifier</h3>
+<p>The IQaudIO DigiAMP+ uses a TI TAS5756M chip. TI lists about 15 W into 4 ohm from a 12 V supply, and 20 W from 24 V, at low distortion. It accepts loads down to 3 ohm in this arrangement, so a 4 ohm driver is fine. Going from 15 W to 20 W adds only about 1 dB.</p>
+</section>
+
+<section><h2>Review: the old design</h2>
+<p>The drawing shows a box 9 inches high and 9 inches deep, in 0.75 inch stock, with a 1 inch slot and two shelves that fold the air path. It gives no width and no driver name. Nothing on it ties it to this driver. Your version follows the idea at a smaller size: about 130 wide x 210 high x 183 deep, in roughly 12 mm ply.</p>
+<figure><img src="img/old-box.svg" style="width:128mm" alt="Side view of the existing box"><figcaption>The existing box from the side, redrawn from your photos. Not to scale.</figcaption></figure>
+<table><tr><th style="width:42mm">Point</th><th>Verdict</th></tr>
+<tr><td>Slot tuning</td><td><b>The main fault.</b> The slot is large and short for so little air, which puts its resonance near 140 Hz. This driver already rises there, so the two add up.</td></tr>
+<tr><td>Folded path</td><td>It adds length, but not enough. The dead-end spaces also give the path its own resonances, which the model shows as ripples near 550 and 900 Hz. Their exact place is uncertain.</td></tr>
+<tr><td>Port on the front</td><td>Midrange leaks out beside the driver. A rear port hides most of it.</td></tr>
+<tr><td>Square front edges</td><td>Sound reaching a sharp edge radiates again and ripples the response.</td></tr>
+<tr><td>Driver on the surface</td><td>The raised rim is another small edge. A recess removes it.</td></tr>
+<tr><td>12 mm ply</td><td>Reasonable at this size. Thicker and braced is better.</td></tr>
+<tr><td>Joinery</td><td>Good. Mitred, wrapped and airtight is right, and the new box keeps it.</td></tr></table>
+<p>The drawing at its own size would do better than your smaller copy, but it still peaks about 11 dB near 100 Hz, if the inside width is 108 mm.</p></section>
+
+<section><h2>Predicted performance</h2>
+<p>These curves come from a computer model using the listed driver figures. They are educated guesses, not measurements. They show bass only: no room, no treble and no cabinet edges. In a real room, placement can move the bass by more than the gap between some of these lines.</p>
+<figure><img src="img/response.svg" alt="Predicted frequency response"><figcaption>Bass level compared with the midrange. Flat on the dashed line is the aim.</figcaption></figure>
+<table><tr><th>Modelled result</th><th>Existing box</th><th>Drawing</th><th>New, port</th><th>New, plug</th></tr>
+<tr><td>Biggest peak</td><td>12 dB at 139 Hz</td><td>11 dB at 100 Hz</td><td>1.7 dB at 133 Hz</td><td>0.5 dB at 181 Hz</td></tr>
+<tr><td>3 dB down at</td><td>90 Hz</td><td>67 Hz</td><td>47 Hz</td><td>91 Hz</td></tr>
+<tr><td>Level at 60 Hz</td><td>-19 dB</td><td>-9 dB</td><td>0 dB</td><td>-10 dB</td></tr>
+<tr><td>Longest bass delay</td><td>10 ms</td><td>13 ms</td><td>30 ms</td><td>3 ms</td></tr></table>
+<h3>How loud it can go</h3>
+<figure><img src="img/loudest.svg" alt="Predicted loudest level"><figcaption>One speaker at 1 m, with 20 W, 4 mm of cone movement each way and port air under 17 m/s. Two speakers add up to 6 dB in the bass.</figcaption></figure>
+<p>The port buys about 10 dB at 60 Hz. These are still small speakers. They should fill a desk or a small room, not a party.</p>
+<h3>The price of the port: delay</h3>
+<figure><img src="img/delay.svg" alt="Predicted delay"><figcaption>How late each note leaves the speaker.</figcaption></figure>
+<p>A port stores energy, so notes near its tuning start and stop late. At 50 Hz, 30 ms is one and a half cycles. Published opinion on hearing this is mixed: one engineering note puts the threshold in the bass at about one cycle, and a 2018 study suggests delays over 10 ms can go unheard below 200 Hz. That is why the plug exists. Your ears decide.</p>
+<h3 style="break-before:page">What can go wrong: cone movement</h3>
+<figure><img src="img/cone.svg" alt="Predicted cone movement"><figcaption>At 10 W. Below the port tuning, nothing holds the cone back.</figcaption></figure>
+<p>Loud music with very deep bass is the one way to hurt the driver in the ported box. A software cut-off at 38 Hz reduces the movement, but at 10 W it still just passes the 4 mm guess. Turn down if you hear a flap or a click.</p>
+<h3>How much real drivers vary</h3>
+<p>One builder on diyAudio measured four of the 8 ohm version and found resonances well under the listed figure, the lowest at 48 Hz. So the box has to work with a driver that differs from its sheet. This one does in the model:</p>
+<figure><img src="img/spread.svg" style="width:150mm" alt="Predicted bass for three driver resonances"><figcaption>The new box with three different drivers. All reach about 50 Hz. The worst dip is about 2.5 dB.</figcaption></figure></section>
+
+<section><h2>How the new design works</h2>
+<figure><img src="img/new-box.svg" style="width:158mm" alt="The new box cut down the middle"><figcaption>The new box cut down the middle. Outside: 176 wide x 246 high x 216 deep. Air inside: about 4.7 litres.</figcaption></figure>
+<table><tr><th style="width:42mm">Choice</th><th>Why</th></tr>
+<tr><td>4.7 litres, tuned to 56 Hz</td><td>A port tuned far below the driver's resonance fills in the bottom without adding to the hump. The usual advice is never to port a driver with Qts this high. I disagree for this case: that advice assumes ordinary tuning, and the low tuning avoids the boom. The risk is delay, which the plug removes.</td></tr>
+<tr><td>Round flared port</td><td>34 mm bore and 165 mm long. Rounded mouths quieten the air. Printing is ideal for this shape.</td></tr>
+<tr><td>Plug instead of port</td><td>Turns it into a sealed box. Three screws, no other change.</td></tr>
+<tr><td>45 degree front edges</td><td>Olson's classic tests, retold in Stereophile, found sharp edges cost several dB of ripple, and a good bevel works almost as well as a rounded edge. Ours is 12 mm, so it helps the treble and does little below about 3 kHz.</td></tr>
+<tr><td>Driver above centre</td><td>Keeps it at different distances from the top and bottom edges, so their ripples don't line up. It is still centred left to right, so the pair match.</td></tr>
+<tr><td>Recess and scallops</td><td>The recess removes the rim's edge. Scallops behind the cut-out let air leave the basket freely.</td></tr>
+<tr><td>Brace</td><td>Ties the baffle to both sides, just below the driver.</td></tr></table></section>
+
+<section><h2>Best material</h2>
+<p>Birch plywood, 18 mm. Plastic is the wrong choice for the box, and the right one for the port.</p>
+<table><tr><th style="width:36mm">Material</th><th>For</th><th>Against</th><th style="width:28mm">Verdict</th></tr>
+<tr><td>18 mm birch ply</td><td>Stiff for its weight, holds screws, looks good on the edge, suits your tools</td><td>Costs more than MDF</td><td><b>Use this</b></td></tr>
+<tr><td>18 mm MDF</td><td>Cheap, uniform, routs cleanly</td><td>Nasty dust, swells when wet, weak screw hold at edges, needs paint</td><td>Good second choice</td></tr>
+<tr><td>Printed PETG or PLA</td><td>Any shape</td><td>Much less stiff, rings when thin. A solid one would take kilograms of filament and days of printing</td><td>Port and plug only</td></tr>
+<tr><td>Solid hardwood</td><td>Looks</td><td>Moves with the seasons and can split a sealed box</td><td>Avoid</td></tr></table>
+<p>A 2025 preprint that compared speaker cabinets found birch ply and MDF close to each other, and found that damping cut the cabinet resonances by about 2 to 4 dB. So the choice between the two boards matters less than good joints, a brace and lining. One hobby lab that compared printed boxes found clear resonance dips in them.</p>
+<p>At this size each panel is small, so its own ringing starts high, very roughly above 1.5 kHz by a simple plate estimate. Ply is not magic. It is stiff enough, and you can build it well.</p></section>
+
+<section><h2>What you need</h2>
+<h3>Measure these before you cut</h3>
+<table><tr><th>Size</th><th>In the design</th><th>Where it came from</th><th>Yours</th></tr>
+<tr><td>Driver rim, across</td><td>108, in a 109 recess</td><td>Driver database</td><td></td></tr><tr><td>Driver rim, thickness</td><td>4</td><td>Judged from a photo</td><td></td></tr><tr><td>Hole the driver needs</td><td>83</td><td>Driver database</td><td></td></tr><tr><td>Screw circle, 6 holes</td><td>96</td><td>Photo, to about 1.5</td><td></td></tr><tr><td>Terminal cup hole</td><td>54</td><td>Assumed. One hole saw does both openings</td><td></td></tr><tr><td>Your plywood</td><td>18</td><td>Nominal. Often 17.5 to 18.3</td><td></td></tr></table>
+<h3>Parts for the pair</h3>
+<table><tr><th>Part</th><th>Quantity</th><th>Note</th></tr>
+<tr><td>Birch plywood, 18 mm, 1220 x 610</td><td>1 sheet</td><td>£55.68 with VAT for a pre-cut BB/BB sheet at Harlow Bros, 2 January 2027. Delivery extra</td></tr>
+<tr><td>Tectonic TEBM65C20F-4</td><td>2</td><td>You have them</td></tr>
+<tr><td>Speaker terminals for a 54 mm hole</td><td>2</td><td>Reuse yours if they fit</td></tr>
+<tr><td>Pan-head wood screws, 4 x 16</td><td>18</td><td>Drivers and ports</td></tr>
+<tr><td>Pan-head wood screws, 4 x 30</td><td>18</td><td>Backs</td></tr>
+<tr><td>Closed-cell foam tape, 2 mm thick</td><td>About 3 m</td><td>Seals backs, drivers and ports</td></tr>
+<tr><td>Polyester wadding</td><td>A cushion's worth</td><td>Lining</td></tr>
+<tr><td>Rubber feet, 16 x 5, speaker wire, wood glue</td><td>8 feet, 1 m</td><td></td></tr></table>
+<h3>Printed parts</h3>
+<table><tr><th>File</th><th>Filament</th><th>Each</th><th>Pair</th><th>Supports</th></tr>
+<tr><td>hifi-speaker-port-and-plug.3mf, print twice</td><td>PETG, black</td><td>Port 79 g, plug 29 g</td><td>216 g, about £4</td><td>None</td></tr></table>
+<p>The filament cost assumes about £18 a kilogram. Total for the pair, without drivers, terminals or delivery: about £60 plus screws, tape and wadding.</p></section>
+
+<section><h2>Cutting plan</h2>
+<figure><img src="img/cutting-plan.svg" style="width:176mm" alt="Cutting plan"><figcaption>One 1220 x 610 sheet makes both boxes. Sizes in millimetres, with about 5 mm between parts for the blade.</figcaption></figure>
+<table><tr><th>Part</th><th>Per box</th><th>Size</th><th>Notes</th></tr>
+<tr><td>Side</td><td>2</td><td>246 x 216</td><td>Mitre both 216 edges at 45 degrees. 246 is the long, outside length</td></tr><tr><td>Top and bottom</td><td>2</td><td>176 x 216</td><td>Same mitres. 176 is the outside length</td></tr><tr><td>Baffle</td><td>1</td><td>140 x 210</td><td>Fits inside the wrap, flush at the front</td></tr><tr><td>Back</td><td>1</td><td>138 x 208</td><td>1 mm gap all round</td></tr><tr><td>Brace</td><td>1</td><td>140 x 60</td><td></td></tr><tr><td>Long cleat</td><td>2</td><td>15 x 15 x 180</td><td>Upright. Cut from 18 mm and plane to 15</td></tr><tr><td>Short cleat</td><td>2</td><td>15 x 15 x 140</td><td>Top and bottom</td></tr></table>
+<p>If your sheet is not exactly 18 mm, keep the outside sizes and cut the baffle, back, brace and cleats to fit the inside you get. A millimetre either way changes the tuning by about 1 Hz.</p></section>
+
+<section><h2>Print and build</h2>
+<h3>Print</h3><ol class="steps"><li>Print the port and plug in PETG, flat flange on the bed, 0.2 mm layers, 4 walls, 30% infill, no supports. The port is 165 mm tall and narrow, so add a 5 mm brim.</li><li>Check that the port drops into a 54 mm trial hole in an offcut.</li></ol>
+<h3>Make the baffle</h3><ol class="steps"><li>On an offcut, rout the recess and cut-out, and try the driver. Change the sizes until the rim sits flush. Only then cut the real one.</li><li>Mark the driver centre 135 mm up from the baffle's bottom edge, in the middle of its width.</li><li>Rout the 109 mm recess first, 4 mm deep, then the 83 mm hole.</li><li>On the back face, drill six 30 mm scallops with a Forstner bit, 9 mm deep, centred on an 84 mm circle. Put them between the screw holes, not on them.</li><li>Put the driver in, mark the six screw holes from it, and drill 3 mm pilots 12 mm deep. Keep one hole at the top.</li></ol>
+<h3>Glue the box</h3><ol class="steps"><li>Lay the four wrap pieces in a row, outside face up, edge to edge. Tape the joints and turn the row over. Glue the mitres and fold the box round the baffle.</li><li>Glue the baffle in flush at the front and check the corners are square. Glue the brace across behind it. Its underside sits 69 mm above the inside floor.</li><li>Glue the cleats with their back faces 19 mm in from the rear edge. That leaves 18 mm for the back and 1 mm for squeezed tape.</li><li>Run a bead of glue round every inside joint. An air leak ruins the tuning.</li><li>When dry, rout or plane the 12 mm, 45 degree bevel round the front. Sand and finish.</li></ol>
+<h3>Make the back and fit out</h3><ol class="steps"><li>Cut two 54 mm holes on the centre line: 39 mm up from the back's bottom edge for the port, and 159 mm up for the terminals.</li><li>Drill nine 4.2 mm screw holes, 6.5 mm in from the edges: four corners, one halfway up each side, one top centre, and two at the bottom 30 mm each side of centre. Then drill 3 mm pilots into the cleats. Drill the port's three pilots from the port itself.</li><li>Line the sides, top and back with about 25 mm of wadding. Keep it 40 mm clear of the port's inner end and off the driver's vent.</li><li>Put foam tape on the cleats and under the driver's rim and port flange. Wire the terminals to the driver, red to the terminal marked +. Keep both speakers the same way round.</li><li>Fit the driver, back and port. Turn screws by hand: ply strips easily.</li></ol>
+</section>
+
+<section><h2>Placement and software</h2>
+<figure><img src="img/back.png" style="width:110mm" alt="The back of the speaker, with the plug beside it"><figcaption>The back. Terminals at the top, port at the bottom, and the plug beside it.</figcaption></figure>
+<h3>Placement</h3><p>Keep at least 80 mm between the port and the wall. Closer walls lift the bass. Start with the drivers near ear height, pointing roughly at you. If the bass is thick, pull the speakers out or try the plug.</p>
+<h3>Bass cut-off on the Pi <span class="untested">Not tested</span></h3>
+<p>Ask for a second-order Butterworth high-pass filter at 38 Hz, on both channels, when the ports are fitted. With the plugs fitted it isn't needed. How to add it depends on the music software, which isn't known yet, so this guide gives the setting and not the commands.</p>
+<h3>Tone</h3><p>A narrow box sends midrange and treble forwards and lets bass spread behind it. In theory that costs up to 6 dB below about 650 Hz. In a room near a wall it is usually 3 dB or less. If the speakers sound thin, try cutting everything above 650 Hz by 2 dB with a gentle shelf. Do it by ear, after they are built.</p></section>
+
+<section><h2>Test record</h2>
+<table><tr><th style="width:52mm">Check</th><th>Expected</th><th style="width:48mm">Result and date</th></tr>
+<tr><td>Old box, slot packed</td><td>Boom near 140 Hz goes, bass gets leaner</td><td></td></tr>
+<tr><td>Resistance at the terminals, amplifier unplugged</td><td>About 4 ohm, both the same</td><td></td></tr>
+<tr><td>Air leak: plug fitted, press the disc gently and evenly, let go</td><td>It returns slowly, not at once</td><td></td></tr>
+<tr><td>Quiet sweep, 30 to 200 Hz</td><td>No buzz, rattle or whistle</td><td></td></tr>
+<tr><td>Cone movement, port fitted, slow sweep</td><td>The disc almost stops near 56 Hz. That is the port tuning</td><td></td></tr>
+<tr><td>Impedance sweep, if you have a tester</td><td>Port: humps near 49 and 110 Hz, dip near 60. Plug: one hump near 107 Hz</td><td></td></tr>
+<tr><td>Port against plug, same music, same loudness</td><td>Port deeper, plug tighter. Write down which you prefer</td><td></td></tr>
+<tr><td>Both speakers, mono music</td><td>Voice sits in the middle. If it is vague, one is wired backwards</td><td></td></tr></table>
+<figure><img src="img/impedance.svg" alt="Predicted impedance"><figcaption>What an impedance tester should show.</figcaption></figure></section>
+
+<section><h2>If something goes wrong</h2>
+<table><tr><th style="width:52mm">What you hear or see</th><th>Try</th></tr>
+<tr><td>Still boomy</td><td>Move away from walls and corners. Then fit the plug. Then add wadding</td></tr>
+<tr><td>Port tuned too high</td><td>Print it longer. 10 mm more lowers it by about 1.5 Hz</td></tr>
+<tr><td>Thin, with no bass</td><td>One speaker wired backwards, or an air leak at the back</td></tr>
+<tr><td>Chuffing from the port</td><td>Turn down, add the 38 Hz cut-off, or use the plug</td></tr>
+<tr><td>Flap or click on deep notes</td><td>Turn down at once. The cone is at its limit</td></tr>
+<tr><td>Buzz at one note</td><td>A loose wire, screw or terminal. Press each part while the note plays</td></tr></table>
+<h3>Sources</h3><ul>
+<li>Driver figures: loudspeakerdatabase.com, Tectonic TEBM65C20F-4. Checked against Tectonic's sheet for the 8 ohm version, DOC004305813</li>
+<li>How a BMR works: Tectonic, BMR White Paper, revision 2.0</li>
+<li>Measured samples and builds: diyAudio threads 262391 and 287955</li>
+<li>Cabinet edges: Stereophile, "Cutting Corners", which retells Olson's tests</li>
+<li>Bafflestep: Elliott Sound Products, sound-au.com/bafflestep.htm</li>
+<li>Delay: Liski, Mäkivirta and Välimäki, AES, 2018. True Audio, trueaudio.com/post_010.htm</li>
+<li>Materials: Horák and Borůvka, 2025, preprints.org 202507.0061. A preprint, not peer reviewed when read</li>
+<li>Amplifier: Texas Instruments TAS5756M data sheet. raspberrypi.com, DigiAMP+</li>
+<li>The model: <code>source/acoustics/model.py</code> in this folder. Run it to get these numbers again</li></ul></section>
+</body></html>

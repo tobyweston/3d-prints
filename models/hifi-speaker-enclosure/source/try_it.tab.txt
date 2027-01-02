@@ -1,0 +1,200 @@
+{
+ "title": "Try it",
+ "about": "Play a bass note, then give it a shove",
+ "show": "world",
+ "format": "4.163",
+ "physics": 8,
+ "result": "level",
+ "place": "desk",
+ "let": {
+  "vb": "(left.width - 2 * left.stock) * (left.height - 2 * left.stock) * (left.depth - 2 * left.stock) - 600 cm3",
+  "s_p": "pi * port.bore^2 / 4",
+  "fb": "343.5 m/s / (2 * pi) * sqrt(s_p / (vb * (port.length - 6 mm + 1.46 * port.bore / 2)))",
+  "fs": "97 Hz",
+  "qt": "0.83",
+  "al": "0.99 L / vb",
+  "x": "f / fs",
+  "h": "fb / fs",
+  "re4": "x^4 / h^2 - x^2 * ((al + 1) / h^2 + 1 / (h * 10 * qt) + 1) + 1",
+  "im4": "x * (1 / (h * 10) + 1 / qt) - x^3 * (1 / (h^2 * qt) + 1 / (h * 10))",
+  "level": "20 * log10(x^4 / h^2 / sqrt(re4^2 + im4^2))",
+  "share": "1 / sqrt((1 - (f / fb)^2)^2 + (f / fb / 10)^2)",
+  "puff": "min(1, share / 6)"
+ },
+ "camera": {
+  "from": [
+   "145 deg",
+   "10 deg"
+  ],
+  "at": [
+   0,
+   "130 mm",
+   "115 mm"
+  ],
+  "span": "620 mm"
+ },
+ "props": {
+  "phone": {
+   "model": "phone",
+   "at": [
+    "170 mm",
+    "190 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "70 deg"
+   ]
+  },
+  "air_out": {
+   "on": "back",
+   "at": [
+    0,
+    "222 mm",
+    "back.port_z"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ghost": true,
+     "tube": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       "60 mm",
+       0
+      ],
+      [
+       0,
+       "150 mm",
+       "6 mm"
+      ]
+     ],
+     "d": [
+      "30 mm",
+      "44 mm",
+      "80 mm"
+     ],
+     "flow": "2 m/s",
+     "color": "#9fc4e8",
+     "opacity": 0.6
+    }
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "title": "Play a note",
+   "duration": "5 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "30 mm <= port.bore <= 38 mm"
+   ],
+   "sliders": [
+    {
+     "name": "Note",
+     "id": "f",
+     "range": [
+      "30 Hz",
+      "150 Hz"
+     ],
+     "value": "50 Hz",
+     "step": "5 Hz",
+     "shownAs": "frequency"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Predicted level",
+     "text": "{level:0} dB"
+    }
+   ],
+   "sounds": {
+    "bass": [
+     {
+      "wave": "sine",
+      "t": 0,
+      "for": "2 s",
+      "frequency": "60 Hz",
+      "level": [
+       0,
+       0.5,
+       0.5,
+       0
+      ]
+     }
+    ]
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "0.3 s",
+     "change": "air_out",
+     "opacity": "puff",
+     "button": "Play the note",
+     "sound": "bass"
+    },
+    {
+     "t": "3 s",
+     "for": "0.6 s",
+     "change": "air_out",
+     "opacity": 0
+    }
+   ]
+  },
+  {
+   "title": "Shove it",
+   "duration": "4 s",
+   "camera": {
+    "from": [
+     "40 deg",
+     "12 deg"
+    ]
+   },
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "200 mm <= left.height <= 300 mm"
+   ],
+   "sliders": [
+    {
+     "name": "Shove",
+     "id": "shove",
+     "range": [
+      "2 N",
+      "15 N"
+     ],
+     "value": "8 N",
+     "step": "1 N",
+     "shownAs": "force"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "0.6 s",
+     "push": [
+      "design",
+      0,
+      0,
+      "all.zmax - 15 mm"
+     ],
+     "force": [
+      0,
+      "shove",
+      0
+     ],
+     "button": "Shove the top"
+    }
+   ]
+  }
+ ]
+}

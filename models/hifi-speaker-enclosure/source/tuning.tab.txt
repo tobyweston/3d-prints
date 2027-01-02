@@ -1,0 +1,153 @@
+{
+ "title": "Tuning",
+ "about": "Predicted bass with the port or the plug",
+ "show": "model",
+ "format": "4.163",
+ "headline": "Port tuned to {fb / 1 Hz:0} Hz",
+ "note": "Worked out from listed driver figures, not measured.",
+ "section": {
+  "axis": "x",
+  "position": "1 mm"
+ },
+ "look": "right",
+ "hide": [
+  "plug"
+ ],
+ "let": {
+  "vb": "(left.width - 2 * left.stock) * (left.height - 2 * left.stock) * (left.depth - 2 * left.stock) - 600 cm3",
+  "area": "pi * port.bore^2 / 4",
+  "bore": "new_bore",
+  "len": "new_length",
+  "s_p": "pi * bore^2 / 4",
+  "leff": "len - 6 mm + 1.46 * bore / 2",
+  "fb": "343.5 m/s / (2 * pi) * sqrt(s_p / (vb * leff))",
+  "qt": "qts",
+  "al": "vas / vb",
+  "x": "f / fs",
+  "h": "fb / fs",
+  "ql": "10",
+  "re4": "x^4 / h^2 - x^2 * ((al + 1) / h^2 + 1 / (h * ql * qt) + 1) + 1",
+  "im4": "x * (1 / (h * ql) + 1 / qt) - x^3 * (1 / (h^2 * qt) + 1 / (h * ql))",
+  "ported": "20 * log10(x^4 / h^2 / sqrt(re4^2 + im4^2))",
+  "fc": "fs * sqrt(1 + al)",
+  "qc": "1 / (1 / (qt * sqrt(1 + al)) + 0.1)",
+  "y": "f / fc",
+  "sealed": "20 * log10(y^2 / sqrt((1 - y^2)^2 + (y / qc)^2))"
+ },
+ "rows": [
+  {
+   "name": "Note",
+   "slider": "f",
+   "range": [
+    "30 Hz",
+    "300 Hz"
+   ],
+   "start": "50 Hz",
+   "step": "1 Hz",
+   "shownAs": "frequency"
+  },
+  {
+   "name": "Port bore",
+   "slider": "new_bore",
+   "range": [
+    "28 mm",
+    "38 mm"
+   ],
+   "start": "port.bore",
+   "step": "1 mm",
+   "shownAs": "length (mm)"
+  },
+  {
+   "name": "Port length",
+   "slider": "new_length",
+   "range": [
+    "110 mm",
+    "180 mm"
+   ],
+   "start": "port.length",
+   "step": "5 mm",
+   "shownAs": "length (mm)"
+  },
+  {
+   "name": "With port",
+   "parts": [
+    "port"
+   ],
+   "color": "orange",
+   "value": "{ported:1} dB",
+   "note": "Compared with the level well above the bass."
+  },
+  {
+   "name": "With plug",
+   "parts": [
+    "back"
+   ],
+   "color": "blue",
+   "value": "{sealed:1} dB",
+   "note": "The port swapped for the sealing plug."
+  },
+  {
+   "name": "Air inside",
+   "parts": [
+    "baffle"
+   ],
+   "value": "{vb as volume (L):2}",
+   "note": "After the driver, port, brace and cleats."
+  },
+  {
+   "name": "Driver resonance",
+   "slider": "fs",
+   "range": [
+    "60 Hz",
+    "120 Hz"
+   ],
+   "start": "97 Hz",
+   "step": "1 Hz",
+   "shownAs": "frequency",
+   "note": "Listed as 97 Hz. Real drivers vary, some by a lot."
+  },
+  {
+   "name": "Driver Qts",
+   "slider": "qts",
+   "range": [
+    0.45,
+    1
+   ],
+   "start": 0.83,
+   "step": 0.01
+  },
+  {
+   "name": "Driver Vas",
+   "slider": "vas",
+   "range": [
+    "0.6 L",
+    "2.5 L"
+   ],
+   "start": "0.99 L",
+   "step": "0.05 L",
+   "shownAs": "volume (L)"
+  }
+ ],
+ "charts": [
+  {
+   "name": "Bass level (dB)",
+   "x": "f",
+   "label": "Frequency",
+   "yrange": [
+    -18,
+    6
+   ],
+   "lines": [
+    {
+     "name": "Port",
+     "y": "ported"
+    },
+    {
+     "name": "Plug",
+     "y": "sealed",
+     "dashed": true
+    }
+   ]
+  }
+ ]
+}

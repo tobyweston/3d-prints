@@ -1,0 +1,15 @@
+partdown 3
+part "Top or bottom panel" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#d9b98a"
+  made by saw then glue
+  or made by cnc_router then glue
+  use side = part("side.part")
+  param low: count = 0 in 0..1 "1 makes the bottom"
+  let outer_z = [side.height, 0][low]
+  let inner_z = [side.height - side.stock, side.stock][low]
+  sketch profile on xz(-side.depth) { outline = polygon([[-side.hw, outer_z], [side.hw, outer_z], [side.hw - side.stock, inner_z], [-side.hw + side.stock, inner_z]]) }
+  panel = extrude(profile, side.depth)
+  front_bevel = chamfer(edges(panel.end, panel.side(edge[0])), side.bevel)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

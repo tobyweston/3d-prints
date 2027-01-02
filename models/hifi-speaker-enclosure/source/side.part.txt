@@ -1,0 +1,21 @@
+partdown 3
+part "Side panel" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#d9b98a"
+  made by saw then glue
+  or made by cnc_router then glue
+
+  param width = 176 mm in 160..220 mm "Cabinet width"
+  param height = 246 mm in 220..320 mm "Cabinet height"
+  param depth = 216 mm in 180..280 mm "Cabinet depth"
+  param stock = 18 mm in 12..25 mm "Plywood thickness"
+  param bevel = 12 mm in 0..16 mm "Front edge bevel"
+  let hw = width / 2
+
+  // Mitred ends wrap the grain round the box.
+  sketch profile on xz(-depth) { outline = polygon([[-hw, 0], [-hw, height], [-hw + stock, height - stock], [-hw + stock, stock]]) }
+  panel = extrude(profile, depth)
+  // why: a 45 degree bevel softens the edge that sound would otherwise diffract from.
+  front_bevel = chamfer(edges(panel.end, panel.side(edge[0])), bevel)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "Back panel" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#e3c79c"
+  made by saw then drill
+  or made by cnc_router
+  use side = part("side.part")
+  use cleats = part("cleats.part")
+  param play = 1 mm in 0.5..2 mm "Gap all round"
+  param port_z = 58 mm in 50..70 mm "Port centre height"
+  // why: one 54 mm hole saw makes both openings.
+  param opening = 54 mm in 45..60 mm "Port and terminal openings"
+  sketch plate_plan on xz(-side.depth) { outline = rect(cleats.iw - 2 * play, cleats.ih - 2 * play, center: [0, side.height / 2]) }
+  plate = extrude(plate_plan, side.stock)
+  openings = hole(plate.start, at: [[0, port_z], [0, 178 mm]], d: opening)
+  screw_holes = hole(plate.start, at: cleats.screws, d: 4.2 mm)
+  port_pilots = hole(plate.start, at: ring(center: [0, port_z], d: 65 mm, count: 3, start: 90 deg), d: 3 mm, depth: 13 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screw_seats = axis(screw_holes, at: plate.start)
+  frame port_screws = axis(port_pilots, at: plate.start)
+  frame port_seat = place(plate.start, at: [0, port_z])
+  frame terminal_seat = place(plate.start, at: [0, 178 mm])
+}

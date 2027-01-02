@@ -1,0 +1,17 @@
+partdown 3
+part "Foam tape seal" {
+  material "Neoprene foam" (density: 200 kg/m3)
+  color "#3a3d40"
+  bought
+  designation "Closed-cell foam tape, 12 wide x 2 thick"
+  use side = part("side.part")
+  use cleats = part("cleats.part")
+  sketch plan on xz(-side.depth + side.stock) {
+    outer = rect(cleats.iw - 1 mm, cleats.ih - 1 mm, center: [0, side.height / 2])
+    inner = rect(cleats.iw - 25 mm, cleats.ih - 25 mm, center: [0, side.height / 2])
+    holes = repeat(circle(d: 4.4 mm), at: cleats.screws)
+    outline = outer - inner - holes
+  }
+  seal = extrude(plan, cleats.foam)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

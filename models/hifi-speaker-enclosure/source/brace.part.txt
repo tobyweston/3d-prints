@@ -1,0 +1,11 @@
+partdown 3
+part "Brace" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#d9b98a"
+  made by saw then glue
+  use side = part("side.part")
+  param reach = 60 mm in 30..90 mm "Depth of the brace"
+  sketch plan on xz(-side.stock - reach) { outline = rect(side.width - 2 * side.stock, side.stock, center: [0, 96 mm]) }
+  strip = extrude(plan, reach)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
