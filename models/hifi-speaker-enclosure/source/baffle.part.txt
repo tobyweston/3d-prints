@@ -1,0 +1,31 @@
+partdown 3
+part "Front baffle" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#e3c79c"
+  made by saw then router then glue
+  or made by cnc_router then glue
+  use side = part("side.part")
+  param driver_z = 153 mm in 130..180 mm "Driver centre height"
+  // rough: the flange is listed as 108. The play is a guess.
+  param recess_d = 109 mm in 107..114 mm "Driver recess"
+  // rough: flange thickness judged from a photo. Measure it.
+  param recess_t = 4 mm in 0..8 mm "Driver recess depth"
+  // rough: 83 in a driver database
+  param cutout_d = 83 mm in 80..90 mm "Driver cut-out"
+  // rough: measured from a photo, to about 1.5 either way. Mark the holes from the driver.
+  param screw_circle = 96 mm in 90..102 mm "Driver screw circle"
+  let iw = side.width - 2 * side.stock
+  let ih = side.height - 2 * side.stock
+  sketch plate_plan on xz(-side.stock) { outline = rect(iw, ih, center: [0, side.height / 2]) }
+  plate = extrude(plate_plan, side.stock)
+  sketch recess_plan on plate.end { outline = circle(d: recess_d, center: [0, driver_z]) }
+  recess = cut(recess_plan, depth: recess_t)
+  cutout = hole(recess.floor, at: [0, driver_z], d: cutout_d)
+  // why: scallops behind the cut-out let the driver's basket breathe, and leave full thickness at each screw.
+  sketch scallop_plan on plate.start { outline = repeat(circle(d: 30 mm), at: ring(center: [0, driver_z], d: 84 mm, count: 6, start: 0 deg)) }
+  scallops = cut(scallop_plan, depth: 9 mm)
+  pilots = hole(recess.floor, at: ring(center: [0, driver_z], d: screw_circle, count: 6, start: 30 deg), d: 3 mm, depth: 12 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame driver_seat = place(recess.floor, at: [0, driver_z])
+  frame pilot_seats = axis(pilots, at: recess.floor)
+}

@@ -1,0 +1,52 @@
+partdown 3
+assembly "Hifi speaker enclosure" {
+  use left = part("side.part")
+  use right = part("side.part", mirror: yz)
+  use top = part("cap.part")
+  use base = part("cap.part", low: 1)
+  use baffle = part("baffle.part")
+  use brace = part("brace.part")
+  use cleats = part("cleats.part")
+  use foam = part("foam.part")
+  use back = part("back.part")
+  use port = part("port.part")
+  use plug = part("plug.part")
+  use driver = part("driver.part")
+  use terminal = part("terminal.part")
+  use driver_screw = part("screw.part", length: 16 mm, copies: 6)
+  use back_screw = part("screw.part", length: 30 mm, copies: 9)
+  use port_screw = part("screw.part", length: 16 mm, copies: 3)
+  use foot = part("foot.part", copies: 4)
+
+  // The glued box
+  joint right_on = fixed(left.home, right.home, same_way: true)
+  joint top_on = fixed(left.home, top.home, same_way: true)
+  joint base_on = fixed(left.home, base.home, same_way: true)
+  joint baffle_on = fixed(left.home, baffle.home, same_way: true)
+  joint brace_on = fixed(left.home, brace.home, same_way: true)
+  joint cleats_on = fixed(left.home, cleats.home, same_way: true)
+
+  // The removable back
+  joint foam_on = fixed(left.home, foam.home, same_way: true)
+  joint back_on = fixed(left.home, back.home, same_way: true)
+  joint terminal_in = fixed(back.terminal_seat, terminal.seat, same_way: true)
+  joint port_in = fixed(back.port_seat, port.seat, same_way: true)
+  joint back_screws_in = fixed(back.screw_seats, back_screw.seat, same_way: true)
+  joint port_screws_in = fixed(back.port_screws, port_screw.seat, same_way: true, offset_a: place(origin: [0, 0, 4 mm], z: [0, 0, 1]))
+
+  // The driver
+  joint driver_in = fixed(baffle.driver_seat, driver.seat, same_way: true)
+  joint driver_screws_in = fixed(baffle.pilot_seats, driver_screw.seat, same_way: true, offset_a: place(origin: [0, 0, 4 mm], z: [0, 0, 1]))
+  fit driver_bite = threaded(driver_screw, baffle, pitch: 1.8 mm)
+  fit back_bite = threaded(back_screw, cleats, pitch: 1.8 mm)
+  fit port_bite = threaded(port_screw, back, pitch: 1.8 mm)
+
+  joint foot_on_0 = fixed(left.home, foot[0].seat, same_way: true, offset_a: place(origin: [-60 mm, 30 mm, 0], z: [0, 0, -1]))
+  joint foot_on_1 = fixed(left.home, foot[1].seat, same_way: true, offset_a: place(origin: [60 mm, 30 mm, 0], z: [0, 0, -1]))
+  joint foot_on_2 = fixed(left.home, foot[2].seat, same_way: true, offset_a: place(origin: [-60 mm, 186 mm, 0], z: [0, 0, -1]))
+  joint foot_on_3 = fixed(left.home, foot[3].seat, same_way: true, offset_a: place(origin: [60 mm, 186 mm, 0], z: [0, 0, -1]))
+
+  // The plug swaps with the port to make a sealed cabinet. It lies beside the speaker.
+  frame plug_place = place(origin: [160 mm, 60 mm, 5 mm], z: [0, 0, 1])
+  joint plug_beside = fixed(plug_place, plug.seat, same_way: true)
+}

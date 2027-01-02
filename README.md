@@ -43,6 +43,7 @@ Each print has an issue with one next action. Start with the first list.
 | --- | --- | --- |
 | [CYD desk stand](models/cyd-desk-stand/) | Slim desk stand for an ESP32-2432S028 touchscreen | Designing, not printed |
 | [Hifi control board](models/hifi-control-board/) | Circuit board for the hifi's knob, light and button, with a printed fit plate | Designing, not built |
+| [Hifi speaker enclosure](models/hifi-speaker-enclosure/) | Birch plywood speakers with a printed bass port, for Tectonic BMR drivers | Designing, not built |
 | [Kawaii penguin lamp](models/kawaii-penguin-lamp/) | Two penguins on an ice pebble, lit by an LED puck | Designing, not printed |
 | [Mini hifi case](models/mini-hifi-case/) | Case for a Pi Zero and DigiAMP+ amplifier | Designing, not printed |
 

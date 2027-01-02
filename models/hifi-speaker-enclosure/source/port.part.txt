@@ -1,0 +1,33 @@
+partdown 3
+part "Bass port" {
+  material "PETG"
+  color "#26282b"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param bore = 34 mm in 28..38 mm "Port bore"
+  param length = 165 mm in 110..180 mm "Port length"
+  param tube_wall = 2.4 mm in 2..4 mm "Tube wall"
+  param flange = 4 mm in 3..6 mm "Flange thickness"
+  param flange_d = 76 mm in 70..84 mm "Flange diameter"
+
+  // why: both mouths flare to quieten the air. The flares stop at 45 degrees so that they print without supports.
+  let r = bore / 2
+  let flare_r = 24 mm
+  let gain = flare_r * (1 - cos(45 deg))
+  let run = flare_r * sin(45 deg)
+  let low = flange - length
+  // The neck fills the 54 mm opening and holds the tube central. z = 0 is the panel's outside face.
+  sketch tube_plan on xz {
+    outline = polygon([[r, flange], [flange_d / 2, flange], [flange_d / 2, 0], [26.5 mm, 0], [26.5 mm, -12 mm], [r + tube_wall, -12 mm - (26.5 mm - r - tube_wall)], [r + tube_wall, low + run], [r + tube_wall + gain, low], [r, low]])
+  }
+  tube_body = revolve(tube_plan, axis: y)
+  sketch flares_plan on xz {
+    outer_mouth = path([0, flange], line([r + gain, flange]), arc([r, flange - run], center: [r + flare_r, flange - run], way: ccw), line([0, flange - run]))
+    inner_mouth = path([0, low], line([r + gain, low]), arc([r, low + run], center: [r + flare_r, low + run], way: cw), line([0, low + run]))
+  }
+  flares = cut(flares_plan, axis: y)
+  screws = hole(tube_body.top, at: ring(center: [0, 0], d: 65 mm, count: 3, start: 90 deg), d: 4.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(tube_body.top, at: [0, 0])
+}

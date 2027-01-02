@@ -1,0 +1,25 @@
+partdown 3
+part "Cleat frame" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#c9a878"
+  made by saw then glue
+  use side = part("side.part")
+  param cleat = 15 mm in 12..20 mm "Cleat width and depth"
+  param foam = 1 mm in 0.5..3 mm "Foam tape once squeezed"
+  // why: four strips glued inside give the back panel something to seal and screw against.
+  let y_back = side.depth - side.stock - foam
+  let iw = side.width - 2 * side.stock
+  let ih = side.height - 2 * side.stock
+  sketch plan on xz(-y_back) {
+    outer = rect(iw, ih, center: [0, side.height / 2])
+    inner = rect(iw - 2 * cleat, ih - 2 * cleat, center: [0, side.height / 2])
+    outline = outer - inner
+  }
+  strips = extrude(plan, cleat)
+  let sx = iw / 2 - cleat / 2
+  let sz = ih / 2 - cleat / 2
+  let c = side.height / 2
+  let screws = [[sx, c + sz], [-sx, c + sz], [sx, c], [-sx, c], [sx, c - sz], [-sx, c - sz], [0, c + sz], [30 mm, c - sz], [-30 mm, c - sz]]
+  pilots = hole(strips.start, at: screws, d: 3 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

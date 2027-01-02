@@ -1,0 +1,14 @@
+partdown 3
+part "Terminal cup" {
+  material "ABS"
+  color "#26282b"
+  bought
+  designation "Round recessed speaker terminal, about 54 cut-out"
+  // rough: stand-in. The cups on the present cabinets may fit, so measure their cut-out first.
+  sketch section on xz { outline = polygon([[0, -14 mm], [23 mm, -14 mm], [23 mm, 3 mm], [37 mm, 3 mm], [37 mm, 0], [26 mm, 0], [26 mm, -17 mm], [0, -17 mm]]) }
+  cup = revolve(section, axis: y)
+  sketch posts_plan on xy(-14 mm) { outline = repeat(circle(d: 11 mm), at: [[-9.5 mm, 0], [9.5 mm, 0]]) }
+  posts = extrude(posts_plan, 14 mm)
+  color posts "#b3352b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
