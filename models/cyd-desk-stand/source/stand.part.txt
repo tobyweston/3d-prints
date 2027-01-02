@@ -42,6 +42,24 @@ part "Curved stand" {
   trim_right = cut(above: yz(width / 2))
   trim_left = cut(below: yz(-width / 2))
 
+  // A smooth swell where the back meets the foot, which hides the USB-C socket board
+  // why: it is highest over the socket and fades out into the foot on every side, so it has no edges of its own.
+  sketch swell_0 on xz(-20 mm) { swell = path([30 mm, 1 mm], line([-30 mm, 1 mm]), line([-30 mm, 3.43 mm]), spline([[-24 mm, 3.86 mm], [-19 mm, 4.83 mm], [-15.5 mm, 6.28 mm], [-12.5 mm, 8.28 mm], [-9 mm, 10.91 mm], [-4.5 mm, 12.56 mm], [0 mm, 12.70 mm], [4.5 mm, 12.56 mm], [9 mm, 10.91 mm], [12.5 mm, 8.28 mm], [15.5 mm, 6.28 mm], [19 mm, 4.83 mm], [24 mm, 3.86 mm], [30 mm, 3.43 mm]])) }
+  sketch swell_1 on xz(-26 mm) { swell = path([30 mm, 1 mm], line([-30 mm, 1 mm]), line([-30 mm, 3.43 mm]), spline([[-24 mm, 3.86 mm], [-19 mm, 4.83 mm], [-15.5 mm, 6.28 mm], [-12.5 mm, 8.28 mm], [-9 mm, 10.91 mm], [-4.5 mm, 12.56 mm], [0 mm, 12.70 mm], [4.5 mm, 12.56 mm], [9 mm, 10.91 mm], [12.5 mm, 8.28 mm], [15.5 mm, 6.28 mm], [19 mm, 4.83 mm], [24 mm, 3.86 mm], [30 mm, 3.43 mm]])) }
+  sketch swell_2 on xz(-32 mm) { swell = path([30 mm, 1 mm], line([-30 mm, 1 mm]), line([-30 mm, 3.43 mm]), spline([[-24 mm, 3.86 mm], [-19 mm, 4.83 mm], [-15.5 mm, 6.28 mm], [-12.5 mm, 8.28 mm], [-9 mm, 10.91 mm], [-4.5 mm, 12.56 mm], [0 mm, 12.70 mm], [4.5 mm, 12.56 mm], [9 mm, 10.91 mm], [12.5 mm, 8.28 mm], [15.5 mm, 6.28 mm], [19 mm, 4.83 mm], [24 mm, 3.86 mm], [30 mm, 3.43 mm]])) }
+  sketch swell_3 on xz(-38 mm) { swell = path([30 mm, 1 mm], line([-30 mm, 1 mm]), line([-30 mm, 3.42 mm]), spline([[-24 mm, 3.85 mm], [-19 mm, 4.81 mm], [-15.5 mm, 6.24 mm], [-12.5 mm, 8.22 mm], [-9 mm, 10.83 mm], [-4.5 mm, 12.47 mm], [0 mm, 12.60 mm], [4.5 mm, 12.47 mm], [9 mm, 10.83 mm], [12.5 mm, 8.22 mm], [15.5 mm, 6.24 mm], [19 mm, 4.81 mm], [24 mm, 3.85 mm], [30 mm, 3.42 mm]])) }
+  sketch swell_4 on xz(-42 mm) { swell = path([30 mm, 1 mm], line([-30 mm, 1 mm]), line([-30 mm, 3.42 mm]), spline([[-24 mm, 3.84 mm], [-19 mm, 4.77 mm], [-15.5 mm, 6.18 mm], [-12.5 mm, 8.11 mm], [-9 mm, 10.66 mm], [-4.5 mm, 12.27 mm], [0 mm, 12.40 mm], [4.5 mm, 12.27 mm], [9 mm, 10.66 mm], [12.5 mm, 8.11 mm], [15.5 mm, 6.18 mm], [19 mm, 4.77 mm], [24 mm, 3.84 mm], [30 mm, 3.42 mm]])) }
+  sketch swell_5 on xz(-46 mm) { swell = path([30 mm, 1 mm], line([-30 mm, 1 mm]), line([-30 mm, 3.39 mm]), spline([[-24 mm, 3.77 mm], [-19 mm, 4.63 mm], [-15.5 mm, 5.91 mm], [-12.5 mm, 7.68 mm], [-9 mm, 10.01 mm], [-4.5 mm, 11.48 mm], [0 mm, 11.60 mm], [4.5 mm, 11.48 mm], [9 mm, 10.01 mm], [12.5 mm, 7.68 mm], [15.5 mm, 5.91 mm], [19 mm, 4.63 mm], [24 mm, 3.77 mm], [30 mm, 3.39 mm]])) }
+  sketch swell_6 on xz(-50 mm) { swell = path([30 mm, 1 mm], line([-30 mm, 1 mm]), line([-30 mm, 3.31 mm]), spline([[-24 mm, 3.59 mm], [-19 mm, 4.21 mm], [-15.5 mm, 5.15 mm], [-12.5 mm, 6.44 mm], [-9 mm, 8.14 mm], [-4.5 mm, 9.21 mm], [0 mm, 9.30 mm], [4.5 mm, 9.21 mm], [9 mm, 8.14 mm], [12.5 mm, 6.44 mm], [15.5 mm, 5.15 mm], [19 mm, 4.21 mm], [24 mm, 3.59 mm], [30 mm, 3.31 mm]])) }
+  sketch swell_7 on xz(-54 mm) { swell = path([30 mm, 1 mm], line([-30 mm, 1 mm]), line([-30 mm, 3.21 mm]), spline([[-24 mm, 3.36 mm], [-19 mm, 3.69 mm], [-15.5 mm, 4.19 mm], [-12.5 mm, 4.88 mm], [-9 mm, 5.78 mm], [-4.5 mm, 6.35 mm], [0 mm, 6.40 mm], [4.5 mm, 6.35 mm], [9 mm, 5.78 mm], [12.5 mm, 4.88 mm], [15.5 mm, 4.19 mm], [19 mm, 3.69 mm], [24 mm, 3.36 mm], [30 mm, 3.21 mm]])) }
+  sketch swell_8 on xz(-58 mm) { swell = path([30 mm, 1 mm], line([-30 mm, 1 mm]), line([-30 mm, 3.15 mm]), spline([[-24 mm, 3.21 mm], [-19 mm, 3.35 mm], [-15.5 mm, 3.56 mm], [-12.5 mm, 3.85 mm], [-9 mm, 4.24 mm], [-4.5 mm, 4.48 mm], [0 mm, 4.50 mm], [4.5 mm, 4.48 mm], [9 mm, 4.24 mm], [12.5 mm, 3.85 mm], [15.5 mm, 3.56 mm], [19 mm, 3.35 mm], [24 mm, 3.21 mm], [30 mm, 3.15 mm]])) }
+  sketch swell_9 on xz(-62 mm) { swell = path([30 mm, 1 mm], line([-30 mm, 1 mm]), line([-30 mm, 3.12 mm]), spline([[-24 mm, 3.14 mm], [-19 mm, 3.18 mm], [-15.5 mm, 3.25 mm], [-12.5 mm, 3.34 mm], [-9 mm, 3.47 mm], [-4.5 mm, 3.54 mm], [0 mm, 3.55 mm], [4.5 mm, 3.54 mm], [9 mm, 3.47 mm], [12.5 mm, 3.34 mm], [15.5 mm, 3.25 mm], [19 mm, 3.18 mm], [24 mm, 3.14 mm], [30 mm, 3.12 mm]])) }
+  swell = loft([swell_0, swell_1, swell_2, swell_3, swell_4, swell_5, swell_6, swell_7, swell_8, swell_9])
+  frame inner_back = place(origin: [0, at_panel(0 mm, wf)[0], at_panel(0 mm, wf)[1]], z: [0, cos(lean), -sin(lean)], x: [1, 0, 0])
+  sketch inside_plan on inner_back { inside = rect(80 mm, 50 mm, center: [0, -25 mm]) }
+  keep_housing_clear = cut(inside_plan, depth: 14 mm)
+  swell_root = fillet(edges(swell.sides, true_profile), 5 mm)
+
   // Hammered band along the curved bottom front edge: shallow round dents, each at its own place, size and depth
   // why: they stop just below the shell, so the join stays a clean line, and they fade out at the soft side edges.
   let nose_y = bend * tan(45 deg + lean / 2)
@@ -86,30 +104,30 @@ part "Curved stand" {
   sleeves = extrude(sleeve_plan, 6.8 mm, both: true)
   back_screws = hole(true_profile.wall(sheet.edge[6]), at: [[mid_x + 39 mm, high[0], high[1]], [mid_x - 39 mm, high[0], high[1]]], d: 3.4 mm, depth: 10 mm, counterbore_d: 6.4 mm, counterbore_depth: 1.7 mm)
 
-  // Channel inside the back, for a flat ribbon cable from the micro-USB socket to the middle
-  param ribbon = 5.2 mm in 5..10 mm "Cable width"
-  let side = shell_part.s
-  let run_u = shell_part.board_y - side * 11 mm
-  let half_run = ribbon / 2 + 1.4 mm
-  let run_end = width / 2 - 1.5 mm
+  // Room for the USB-C socket board, an Adafruit 4090 (20.4 x 14.2 x 5 mm), put in from underneath
+  sketch usb_room_plan on xy { usb_room = rect(14.8 mm, 20.9 mm, center: [0, 35 mm]) }
+  usb_room = cut(usb_room_plan, both: true, depth: 19 mm)
+  sketch usb_plan on xz(-44 mm) { usb = rect(9.8 mm, 4 mm, center: [0, 7.65 mm], corner: 1.9 mm) }
+  usb_hole = cut(usb_plan, depth: 5 mm)
+  // why: the plug's body needs to come right up to the socket, so the swell opens for it.
+  sketch plug_way_plan on xz(-46.7 mm) { plug_way = rect(14.5 mm, 20 mm, center: [0, 13.6 mm], corner: [3 mm, 3 mm, 0, 0]) }
+  plug_way = cut(plug_way_plan, depth: 30 mm)
+  plug_way_soft = fillet(edges(plug_way.walls, swell), 0.8 mm)
+  // The two wires go from the socket board up into the housing
   frame inner_face = place(origin: [0, at_panel(0 mm, wf)[0], at_panel(0 mm, wf)[1]], z: [0, -cos(lean), sin(lean)], x: [1, 0, 0])
-  sketch channel_plan on inner_face { channel = rect(run_end + 3 mm, 2 * half_run, center: [side * (run_end - 3 mm) / 2, run_u]) }
-  channel = cut(channel_plan, depth: 1.9 mm)
-  // Two clips, whose lips hold the cable's edges. Tuck one edge in, then the other.
-  // why: the lips' ends slope, so they print without supports.
-  let lip = 1.8 mm
-  sketch clip_plan on inner_face {
-    lower = repeat(polygon([[-6 mm, run_u - half_run - 0.5 mm], [6 mm, run_u - half_run - 0.5 mm], [6 mm - lip, run_u - half_run + lip], [-6 mm + lip, run_u - half_run + lip]]), at: [[side * 15 mm, 0], [side * 31 mm, 0]])
-    upper = repeat(polygon([[-6 mm, run_u + half_run + 0.5 mm], [-6 mm + lip, run_u + half_run - lip], [6 mm - lip, run_u + half_run - lip], [6 mm, run_u + half_run + 0.5 mm]]), at: [[side * 15 mm, 0], [side * 31 mm, 0]])
-  }
-  clips = extrude(clip_plan, 0.7 mm, down: true)
-  // Exit in the middle of the back, big enough to feed the cable's other micro-USB end through
-  param exit_h = 12.5 mm in 12..19 mm "Cable exit height"
-  sketch exit_plan on rear { exit = rect(8 mm, exit_h, center: [0, -run_u], corner: 2.5 mm) }
-  cable_exit = cut(exit_plan, depth: 4 mm)
+  sketch wire_plan on inner_face { wires = rect(8 mm, 4.5 mm, center: [0, 6.2 mm], corner: 1.5 mm) }
+  wire_hole = cut(wire_plan, depth: 5 mm)
+  // The cover under the socket board sits flush in the foot, with two M3 x 6 screws
+  let cover_t = 4 mm
+  sketch cover_plan on xy { cover = rect(30.4 mm, 23.2 mm, center: [0, 34.4 mm], corner: 4 mm) }
+  cover_seat = cut(cover_plan, both: true, depth: 2 * cover_t)
+  sketch cover_screw_plan on xy(cover_t) { pilots = repeat(circle(d: 2.5 mm), at: [[11 mm, 34.4 mm], [-11 mm, 34.4 mm]]) }
+  cover_pilots = cut(cover_screw_plan, both: true, depth: 7.4 mm)
+  frame usb_seat = place(origin: [0, 45.3 mm, 6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cover_place = place(origin: [0, 34.4 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
 
   // Vents let warm air out of the back
-  sketch vent_plan on rear { vents = repeat(slot(from: [-9 mm, 0], to: [9 mm, 0], width: 2.4 mm), at: grid(center: [0, -25 mm], count: [2, 4], step: [32 mm, 5 mm])) }
+  sketch vent_plan on rear { vents = repeat(slot(from: [-9 mm, 0], to: [9 mm, 0], width: 2.4 mm), at: grid(center: [0, -25 mm], count: [2, 4], step: [64 mm, 5 mm])) }
   vents = cut(vent_plan, depth: 4 mm)
 
   // Recesses for 10 mm stick-on rubber feet, which stop it sliding when tapped

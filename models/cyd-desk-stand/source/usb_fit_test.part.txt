@@ -1,0 +1,14 @@
+partdown 3
+part "USB-C socket fit test" {
+  material "PETG"
+  color "#232427"
+  made by print(walls: 3, infill: 20, supports: false)
+  // why: this is only the swell, so the socket board, its cover and your USB-C plug can be tried before the long print.
+  use stand_part = part("stand.part")
+  piece = import(stand_part)
+  sketch keep_plan on xy { keep = rect(44 mm, 44 mm, center: [0, 44 mm]) }
+  keep = cut(keep_plan, outside: true, both: true)
+  low = cut(above: xy(15 mm))
+  side = cut(above: yz(20 mm))
+  frame print_bed = place(side.floor, at: [0, 20 mm])
+}

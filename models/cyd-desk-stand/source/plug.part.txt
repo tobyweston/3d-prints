@@ -1,16 +1,14 @@
 partdown 3
-part "Flat micro-USB cable" {
+part "USB-C socket board" {
   bought
-  designation "Flat ribbon (FPC) micro-USB cable, 90 degree up angled, slim metal head 2 mm thick"
-  mass 3 g
-  color "#3a3c40"
-  // rough: the head is 11 x 6 x 2 mm and the ribbon 5.2 x 0.6 mm, from a seller's drawing. The gap to the socket is a guess.
-  sketch head_plan on yz(0.5 mm) { head = rect(11 mm, 6 mm, center: [0, -0.7 mm], corner: 2.5 mm) }
-  head = extrude(head_plan, 2 mm)
-  // The ribbon turns inward, runs along the back, and leaves in the middle
-  sketch ribbon_plan on xz {
-    ribbon = polygon([[1.9 mm, -3.5 mm], [1.9 mm, -5.9 mm], [-45.5 mm, -5.9 mm], [-45.5 mm, -26 mm], [-46.1 mm, -26 mm], [-46.1 mm, -5.3 mm], [1.3 mm, -5.3 mm], [1.3 mm, -3.5 mm]], corner: [0, 2 mm, 1.4 mm, 0, 0, 2 mm, 1.4 mm, 0])
-  }
-  ribbon = extrude(ribbon_plan, 5.2 mm, both: true)
+  designation "Adafruit 4090 USB-C breakout"
+  mass 2 g
+  color "#1f4f8f"
+  // rough: 20.4 x 14.2 x 5 mm comes from a shop's page. How far the socket stands past the board's edge is a guess.
+  sketch pcb_plan on xy { pcb = rect(14.2 mm, 20.4 mm, center: [0, -10.2 mm]) }
+  pcb = extrude(pcb_plan, 1.6 mm, down: true)
+  sketch usb_plan on xz(-1.2 mm) { usb = rect(9 mm, 3.2 mm, center: [0, 1.6 mm], corner: 1.5 mm) }
+  usb = extrude(usb_plan, 7.4 mm)
+  color usb "#c8ccd0"
   frame socket = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

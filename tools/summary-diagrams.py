@@ -58,13 +58,15 @@ def card(name, panels, facts):
 
 
 def cyd_desk_stand(n):
-    look = {"Curved": "#34363b", "Slim": "#34363b", "CYD": "#d9b21f", "Flat": "#e07b2a", "M3": "#c8ccd0", "Rubber": "#55585e"}
+    look = {"Curved": "#34363b", "Slim": "#34363b", "CYD": "#d9b21f", "USB-C": "#e07b2a", "Socket cover": "#6d747d", "M3": "#c8ccd0", "Rubber": "#55585e"}
     screen = ("CYD", "#2d6aa8", lambda m: [i for i, (f, c) in enumerate(zip(m.face_normals, m.triangles_center)) if f @ (0, -.79, .62) > .99 and (c - m.bounds.mean(0)) @ (0, -.79, .62) > 2])
     whole = step(n, look, (30, 25), recolour=screen)
-    apart = step(n, look, (30, 25), {"Slim": (0, -95, 60), "CYD": (0, -48, 30), "M3 x 6": (0, 25, -16), "M3 x 12": (0, 25, -16)}, recolour=screen,
-                 marks={"front": ("Slim", (-38, 0, 24)), "board": ("CYD", (40, 0, 0)), "stand": ("Curved", (40, 25, -25)), "cable": ("Flat", (0, 0, 0))})
-    card(n, [(whole, (20, 60, 700, 740), []), (apart, (800, 50, 1420, 740), [("front", "Front", "hammered band", 690, 60, "l"), ("board", "Touchscreen", "ESP32, bought", 1410, 230, "r"), ("stand", "Stand", "cable clips inside", 1400, 660, "r")])],
-         [("104 x 79 x 60 mm", "leans back 38 degrees"), ("68 g of black PETG", "two parts, no supports"), ("Hidden cable", "leaves from the middle of the back")])
+    back = step(n, look, (205, 28), recolour=screen, marks={"socket": ("USB-C", (0, 8, 2))})
+    apart = step(n, look, (30, 14), {"Slim": (0, -95, 60), "CYD": (0, -48, 30), "USB-C": (0, 0, -28), "Socket cover": (0, 0, -46)}, recolour=screen, hide=("M3",),
+                 marks={"front": ("Slim", (-38, 0, 24)), "board": ("CYD", (40, 0, 0)), "stand": ("Curved", (40, 25, -25)), "socket": ("USB-C", (3, 0, 0)), "cover": ("Socket cover", (8, 0, 0))})
+    card(n, [(whole, (20, 20, 560, 400), []), (back, (20, 390, 560, 760), [("socket", "USB-C socket", "in the curved back", 560, 700, "r")]),
+             (apart, (790, 30, 1410, 750), [("front", "Front", "hammered band", 660, 90, "l"), ("board", "Touchscreen", "ESP32, bought", 1420, 250, "r"), ("stand", "Stand", "holds the socket", 1420, 420, "r"), ("socket", "Socket board", "Adafruit 4090, bought", 1370, 560, "r"), ("cover", "Cover", "two screws, underneath", 1370, 680, "r")])],
+         [("100 x 79 x 60 mm", "leans back 38 degrees"), ("69 g of black PETG", "three parts, no supports expected"), ("USB-C at the back", "two soldered wires to the board")])
 
 
 def mini_hifi_case(n):

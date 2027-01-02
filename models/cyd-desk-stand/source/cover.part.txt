@@ -1,0 +1,17 @@
+partdown 3
+part "Socket cover" {
+  material "PETG"
+  color "#232427"
+  made by print(walls: 3, infill: 20, supports: false)
+  or made by print(walls: 3, infill: 20), material "PLA"
+  sketch plate_plan on xy { plate = rect(30 mm, 22.8 mm, corner: 3.8 mm) }
+  plate = extrude(plate_plan, 4 mm)
+  // Two rails hold the socket board up off the cover, clear of its solder joints
+  sketch rail_plan on plate.top { rails = repeat(rect(1.6 mm, 19 mm), at: [[6.3 mm, 0], [-6.3 mm, 0]]) }
+  rails = extrude(rail_plan, 0.35 mm)
+  // why: the screw heads stay 1.2 mm clear of the desk, because the rubber feet stand 2 mm proud.
+  screws = hole(plate.bottom, at: [[11 mm, 0], [-11 mm, 0]], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 1.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screws, at: screws[0].counterbore_floor)
+  frame print_bed = place(plate.bottom)
+}

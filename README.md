@@ -6,7 +6,7 @@ Things I design with Claude and print on a Bambu Lab A1.
 
 ### [CYD desk stand](models/cyd-desk-stand/)
 
-A slim desk stand for an ESP32-2432S028 touchscreen, the "Cheap Yellow Display".
+A slim desk stand for an ESP32-2432S028 touchscreen, the "Cheap Yellow Display". It is powered through a USB-C socket at the back.
 
 [![CYD desk stand: summary diagram](models/cyd-desk-stand/photos/summary.png)](models/cyd-desk-stand/)
 

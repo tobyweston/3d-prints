@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" font-family="Inter, DejaVu Sans, sans-serif">
+<rect width="1000" height="430" fill="#fff"/>
+<text x="30" y="36" font-size="22" font-weight="700" fill="#20262d">CYD board, socket P1</text>
+<text x="690" y="36" font-size="22" font-weight="700" fill="#20262d">USB-C socket board</text>
+<rect x="30" y="60" width="210" height="300" rx="10" fill="#e9c84a" stroke="#20262d" stroke-width="2"/>
+<rect x="176" y="92" width="64" height="236" rx="4" fill="#f6f6f2" stroke="#20262d" stroke-width="2"/>
+<g font-size="21" font-weight="600" fill="#20262d" text-anchor="end"><text x="164" y="128">VIN</text><text x="164" y="188">TX</text><text x="164" y="248">RX</text><text x="164" y="308">GND</text></g>
+<g fill="#9aa1a8"><rect x="194" y="114" width="34" height="14"/><rect x="194" y="174" width="34" height="14"/><rect x="194" y="234" width="34" height="14"/><rect x="194" y="294" width="34" height="14"/></g>
+<g fill="none" stroke-width="7" stroke-linecap="round"><path d="M232 121H430C520 121 520 155 600 155H712" stroke="#c9302c"/><path d="M232 301H430C520 301 520 265 600 265H712" stroke="#25282d"/><path d="M232 181H330M232 241H330" stroke="#9aa1a8"/></g>
+<g fill="#e07b2a"><rect x="326" y="170" width="42" height="22" rx="6"/><rect x="326" y="230" width="42" height="22" rx="6"/></g>
+<text x="380" y="206" font-size="18" fill="#59626c">cut back and cover</text><text x="380" y="229" font-size="18" fill="#59626c">each end separately</text>
+<text x="330" y="105" font-size="20" font-weight="600" fill="#c9302c">5 V: VIN to VBUS</text><text x="330" y="333" font-size="20" font-weight="600" fill="#25282d">Ground: GND to GND</text>
+<rect x="690" y="60" width="180" height="300" rx="10" fill="#1f4f8f" stroke="#20262d" stroke-width="2"/>
+<rect x="800" y="145" width="100" height="130" rx="22" fill="#c8ccd0" stroke="#20262d" stroke-width="2"/>
+<g fill="#fff" stroke="#d5a93a" stroke-width="5"><circle cx="714" cy="155" r="9"/><circle cx="714" cy="265" r="9"/></g>
+<g font-size="20" font-weight="600" fill="#fff"><text x="732" y="140">VBUS</text><text x="732" y="298">GND</text></g>
+<text x="912" y="206" font-size="18" fill="#59626c">your</text><text x="912" y="229" font-size="18" fill="#59626c">cable</text>
+<text x="30" y="404" font-size="15" fill="#59626c">Not to scale. The holes and pins may be in a different order on your boards, so go by the printed labels, not by position or wire colour.</text>
+</svg>

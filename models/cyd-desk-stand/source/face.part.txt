@@ -11,8 +11,8 @@ part "Slim shell" {
   param window_w = 60 mm in 58..63 mm "Window width"
   param window_h = 45.6 mm in 44..48 mm "Window height"
 
-  // why: the board's USB end sits 2.3 mm off center, so the picture is centered. This width leaves 5 mm beside the sockets, for a flat ribbon cable whose plug head is 2 mm thick and which needs room to turn. An ordinary angled plug needs about 112 mm.
-  param width = 104 mm in 102..118 mm "Width"
+  // why: the board's USB end sits 2.3 mm off center, so the picture is centered. This width leaves about 5 mm in front of the board's 4-pin power socket, P1, for its plug and two thin wires.
+  param width = 100 mm in 98..118 mm "Width"
   let height = 58 mm
   let wall = 2 mm
   let face_t = 1.6 mm
@@ -49,9 +49,9 @@ part "Slim shell" {
   sketch room_plan on xy(-face_t) { room = rect(2 * inner, height - 2 * wall, center: [0, height / 2], corner: [1 mm, 1 mm, 7 mm, 7 mm]) }
   room = cut(room_plan, depth: 30 mm)
 
-  // A thinner side wall beside the USB sockets, which gives the plug 0.8 mm more room
+  // A thinner side wall beside the power socket, which gives the plug 0.8 mm more room
   let plug_room = 0.8 mm
-  sketch plug_plan on xy(-5.4 mm) { plug_space = rect(plug_room + 1 mm, 25 mm, center: [s * (inner + plug_room / 2 - 0.5 mm), board_y - s * 6.5 mm]) }
+  sketch plug_plan on xy(-5.4 mm) { plug_space = rect(plug_room + 1 mm, 16 mm, center: [s * (inner + plug_room / 2 - 0.5 mm), board_y + s * 9 mm]) }
   plug_space = cut(plug_plan, depth: 30 mm)
 
   // Slots in the bottom wall that the stand's tongues slide up into
