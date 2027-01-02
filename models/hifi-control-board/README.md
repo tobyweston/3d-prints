@@ -89,7 +89,7 @@ Upload `export/hifi-control-board-gerbers.zip` as it is, with these settings:
 
 - The fit plate tests the fit, not the wiring. Try the wiring on a breadboard before ordering.
 - The ribbon plug must cover all ten P6 pins. One row out can short 3.3 V or 5 V to ground.
-- The software is written from documentation and has not run on the Pi. The Pi's system and music player are not known yet.
+- The software is written from documentation and has not run on the Pi. It is for a fresh install of Raspberry Pi OS Lite (32-bit) on a Zero W, because the old SD card is damaged. The music player is not chosen yet.
 - Shutting down halts the Pi. The amplifier still has power, and the light stays on, until the supply is switched off.
 
 ## Print log

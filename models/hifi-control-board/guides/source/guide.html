@@ -103,45 +103,67 @@
 <table><tr><th class="tick">Done</th><th>Check</th><th>Expect</th></tr><tr><td>☐</td><td>P6 pin 1 to the knob's left pin</td><td>Beep</td></tr><tr><td>☐</td><td>P6 pin 6 to the end of the resistor farthest from the light</td><td>Beep</td></tr><tr><td>☐</td><td>P6 pin 6 (3.3 V) to pin 8 (ground)</td><td>No beep</td></tr><tr><td>☐</td><td>P6 pin 5 (5 V) to pin 6, and to pin 8</td><td>No beep</td></tr><tr><td>☐</td><td>P6 pin 7 to ground, button pressed</td><td>Beep</td></tr><tr><td>☐</td><td>P6 pin 7 to ground, button released</td><td>No beep</td></tr><tr><td>☐</td><td>Both speakers connected</td><td>Yes</td></tr></table></section>
 
 <section><h2>Step 4: software <span class="untested">Not tested</span></h2>
-<p>These steps are for Raspberry Pi OS. What is on this Pi is not known yet. Ready-made music systems such as moOde, Volumio or piCorePlayer have their own sound and knob settings, so look first and change nothing until you know.</p>
-<h3>1. Look at what is installed</h3>
-<pre>cat /etc/os-release                  # which system
-grep -a . /proc/device-tree/hat/*    # which amplifier board
-aplay -l                             # sound cards
-cat /boot/firmware/config.txt        # or /boot/config.txt on older systems
-systemctl list-units --type=service --state=running</pre>
-<h3>2. Make a copy of the settings</h3>
-<pre>sudo cp /boot/firmware/config.txt /boot/firmware/config.txt.before-hifi</pre>
-<p>If the Pi stops starting, put the SD card in a computer and copy that file back.</p>
-<h3>3. Add the sound settings</h3>
-<p>Put a # in front of any <code>dtparam=audio=on</code> line, then add this to the end of <code>config.txt</code>. It is in the repo as <code>source/software/config-additions.txt</code>.</p>
+<p>These steps set up a new SD card for a Raspberry Pi Zero W. They come from documentation and source code, and have not been run on this Pi.</p>
+<p>The old card can't be repaired with confidence: its file system is damaged, and it has no record of starting since June 2023. It does show that this amplifier was set up with the same <code>iqaudio-dacplus</code> setting used below. Keep the old card as it is until the new one works.</p>
+<h3>1. Write a new card</h3>
+<ol class="steps"><li>Open Raspberry Pi Imager and choose <b>Raspberry Pi Zero W</b> as the device.</li>
+<li>Choose <b>Raspberry Pi OS Lite (32-bit)</b>. The Zero W can't run the 64-bit version. On 2 January 2027 the 32-bit one was based on Debian 13, "trixie".</li>
+<li>Choose the new card. Imager erases it, so check that it isn't the old one.</li>
+<li>In the customisation settings, set a name for the Pi, a user name and password, your Wi-Fi and its country, and turn on SSH. The Zero W only uses 2.4 GHz Wi-Fi.</li>
+<li>Write the card and put it in the Pi.</li></ol>
+<h3>2. Start it and update it</h3>
+<p>Connect the speakers first. Switch on at the wall and allow a few minutes for the first start. Then connect from your computer, using the names you chose:</p>
+<pre>ssh USER@PI-NAME.local
+sudo apt update &amp;&amp; sudo apt full-upgrade
+sudo apt install python3-gpiozero python3-lgpio alsa-utils</pre>
+<p>Keep your own names and passwords out of this repo. It is public.</p></section>
+
+<section class="flow"><h3>3. Add the sound settings</h3>
+<pre>sudo cp /boot/firmware/config.txt /boot/firmware/config.txt.before-hifi
+sudo nano /boot/firmware/config.txt</pre>
+<p>Put a # in front of <code>dtparam=audio=on</code>. Then add this to the end. It is in the repo as <code>source/software/config-additions.txt</code>.</p>
 <pre># Hifi control board: add to the end of /boot/firmware/config.txt
-# (older systems: /boot/config.txt). NOT YET TESTED on the real Pi.
+# NOT YET TESTED on the real Pi.
+[all]
 
 # Amplifier: 2015 IQaudIO-branded DigiAMP+. The empty dtoverlay line stops the
 # board&#x27;s own memory chip from loading a second sound setup.
-# Also comment out any existing dtparam=audio=on line.
+# Also put a # in front of any dtparam=audio=on line.
 dtoverlay=
 dtoverlay=iqaudio-dacplus,unmute_amp
 
 # Optional infrared remote on GPIO17 (Pi pin 11). Remove the # to use it.
-#dtoverlay=gpio-ir,gpio_pin=17</pre></section>
+#dtoverlay=gpio-ir,gpio_pin=17</pre>
+<p>Save, then run <code>sudo reboot</code>. If the Pi stops starting, put the card in a computer and copy the <code>.before-hifi</code> file back.</p>
+<p><code>unmute_amp</code> unmutes the amplifier once, when its driver loads. The other choice, <code>auto_mute_amp</code>, unmutes when music starts and mutes after it stops. Use one or the other.</p></section>
 
-<section class="flow"><h3>4. Install the knob program</h3>
+<section class="flow"><h3>4. Check the sound</h3>
+<p>Start quietly. 30% is a safe first setting.</p>
+<pre>aplay -l                                   # should list IQaudIODAC
+amixer -M -c IQaudIODAC sset Digital 30%
+speaker-test -D plughw:CARD=IQaudIODAC -c 2 -t wav -l 1</pre>
+<p>Use the name <code>IQaudIODAC</code>, not a card number. The number can change if another sound device appears.</p></section>
+
+<section class="flow"><h3>5. Install the knob program</h3>
 <p>Copy the files in <code>source/software/</code> to the Pi, then run this in that folder:</p>
-<pre>sudo apt install python3-gpiozero python3-lgpio alsa-utils
-sudo install -m 755 hifi_knob.py /usr/local/bin/
+<pre>sudo install -m 755 hifi_knob.py /usr/local/bin/
 sudo cp hifi-knob.service /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable hifi-knob
-sudo reboot</pre>
-<h3>5. Check the sound</h3>
-<p>Start quietly. 30% is a safe first setting.</p>
-<pre>amixer -M -c IQaudIODAC sset Digital 30%
-speaker-test -D plughw:CARD=IQaudIODAC -c 2 -t wav -l 1</pre>
-<p>In the music player, choose hardware volume with the mixer control <code>Digital</code>. If the player changes the volume in its own software, the knob and the app will not agree.</p>
-<h3>How the knob program works</h3>
+sudo systemctl enable --now hifi-knob
+systemctl status hifi-knob                 # should say active (running)</pre>
 <p><code>hifi_knob.py</code> turns movement into volume changes, a short press into mute and a 3 second hold into a shutdown. The pin numbers, volume step, hold time and turning direction are at the top of the file. Its logic passed a simulated test, not a real one.</p></section>
+
+<section class="flow"><h3>6. Music player <span class="untested">Not chosen yet</span></h3>
+<p>This section is open until the player is chosen. Any player must meet two conditions:</p>
+<ul><li>It runs on the Zero W's processor, which is 32-bit ARMv6. Many newer programs leave it out.</li>
+<li>It uses the amplifier's own volume: card <code>IQaudIODAC</code>, mixer control <code>Digital</code>. If it changes the volume in its own software, the knob and the app won't agree.</li></ul>
+<p>The old card played AirPlay, using Shairport Sync with its settings left as they came. By default that program changes the volume in software, so a new install would need its mixer set to <code>Digital</code>.</p>
+<h3>What not to copy from the old card</h3>
+<table><tr><th style="width:55mm">Old item</th><th>Why to leave it</th></tr>
+<tr><td>Mute and unmute scripts</td><td>They drive GPIO22, which the amplifier's driver now controls</td></tr>
+<tr><td>IQaudIO sample knob scripts</td><td>They expect the knob press on GPIO27. This board uses GPIO25</td></tr>
+<tr><td><code>enable_uart=1</code></td><td>Its note says it was for an external light. This board's light needs no setting</td></tr>
+<tr><td>Sound default set to card 1</td><td>Card numbers can change. Use the name</td></tr></table></section>
 
 <section><h2>Test record</h2><p>Fill this in on the breadboard, then again with the finished board.</p>
 <table><tr><th style="width:62mm">Test</th><th>Expected</th><th style="width:27mm">Breadboard</th><th style="width:27mm">Finished board</th></tr>
@@ -153,6 +175,6 @@ speaker-test -D plughw:CARD=IQaudIODAC -c 2 -t wav -l 1</pre>
 <section><h2>Extras you could add later</h2>
 <table><tr><th style="width:40mm">Extra</th><th>Needs</th><th>Verdict</th></tr><tr><td>Infrared remote</td><td>A TSOP38238 type receiver on J5, and a wire from J3 to Pi pin 11, soldered on top of the amplifier</td><td>The most useful extra. It also needs a hole in the front panel</td></tr><tr><td>Small display</td><td>An SSD1306 type I2C screen on J4. No extra wires</td><td>Nice for track names. It needs a window in the case, and shares the amplifier's control wires</td></tr><tr><td>Press for play or pause</td><td>Software only</td><td>Easy once the music player is known</td></tr><tr><td>More buttons</td><td>A wire each to a free Pi pin, such as 7, 13 or 29</td><td>Possible, but the front panel is small</td></tr><tr><td>A light that shows what the Pi is doing</td><td>A wire to Pi pin 8 and a small board change</td><td>Left out, because the light is there as a reminder to switch off</td></tr><tr><td>Switching off without the wall switch</td><td>A switch in the supply lead</td><td>Worth having if the wall switch is hard to reach. Always shut down with the knob first</td></tr></table>
 <h3>Sources</h3><ul>
-<li>IQaudIO User Guide v20, 2016: power (pages 5 and 12), gain (13), mute (28), GPIO use (32), P6 (34), knob (36), infrared (37)</li><li>IQaudIO Product Guide v32, December 2020: later boards and GPIO use (pages 10 and 21 to 23)</li><li>Bourns PEC11R data sheet, page 2: volume control sizes and soldering limits</li><li>Raspberry Pi documentation: audio board configuration, including older IQaudIO boards</li><li>Raspberry Pi Linux source, 6.12: the notes for <code>gpio-ir</code> and <code>iqaudio-dacplus</code></li><li>Photos and sketches of this amplifier and breadboard</li></ul>
+<li>IQaudIO User Guide v20, 2016: power (pages 5 and 12), gain (13), mute (28), GPIO use (32), P6 (34), knob (36), infrared (37)</li><li>IQaudIO Product Guide v32, December 2020: later boards and GPIO use (pages 10 and 21 to 23)</li><li>Bourns PEC11R data sheet, page 2: volume control sizes and soldering limits</li><li>Raspberry Pi documentation: audio board configuration, including older IQaudIO boards</li><li>Raspberry Pi OS download page and Imager instructions, read on 2 January 2027</li><li>Shairport Sync's sample settings file: volume control</li><li>The Pi's old SD card, read on 2 January 2027 without starting it</li><li>Raspberry Pi Linux source, 6.12: the notes for <code>gpio-ir</code> and <code>iqaudio-dacplus</code></li><li>Photos and sketches of this amplifier and breadboard</li></ul>
 <h3>Changes</h3><table><tr><th>Board</th><th>What changed</th></tr><tr><td>v4.1, 2 January 2027</td><td>More labels and a copyright line. The copper, holes and size are the same as v4</td></tr><tr><td>v4, 2 January 2027</td><td>Volume control lug slots moved from 11.6 to 13.2 mm apart, to match the maker's drawing. Right edge 2 mm longer. Nothing else moved</td></tr><tr><td>v3, 2 January 2027</td><td>Spare holes for a display and infrared. Knob, light, ribbon, button plug and screw holes unmoved</td></tr><tr><td>v2, 1 January 2027</td><td>Bigger slots and holes for the volume control</td></tr><tr><td>v1</td><td>First layout</td></tr></table></section>
 </body></html>
