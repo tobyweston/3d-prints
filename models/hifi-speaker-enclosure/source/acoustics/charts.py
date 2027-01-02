@@ -62,26 +62,26 @@ def lab(x, y, s_, xy, ha='left'): ax.annotate(s_, xy, (x, y), ha=ha, va='center'
 lab(-30, 205, 'Slot, about 26 mm', (4, 192), 'right'); lab(-20, 95, 'Driver', (-5, 95), 'right'); lab(200, 166, 'Port shelf', (130, 166)); lab(200, 90, 'Middle shelf', (165, 90)); lab(200, 45, 'Dead-end space', (120, 45)); lab(200, 128, 'Air folds round both shelves', (152, 128))
 save(fig, 'old-box')
 
-# Cutting plan, one 1220 x 610 x 18 sheet for the pair
-fig, ax = plt.subplots(figsize=(9.6, 5)); ax.set_aspect('equal'); ax.axis('off'); ax.set_xlim(-8, 1228); ax.set_ylim(-34, 640)
-R(0, 0, 1220, 610, '#f6f1e7')
-def cut(x, y, w_, h, s_, c=WOOD): R(x, y, w_, h, c); ax.text(x + w_ / 2, y + h / 2, s_, ha='center', va='center', fontsize=8.2)
-for row, box in ((390, 'A'), (170, 'B')):
+# Cutting plan for the pair: one 1220 x 610 x 12 sheet and one 610 x 305 x 18 sheet, drawn to one scale
+fig, ax = plt.subplots(figsize=(9.6, 7.6)); ax.set_aspect('equal'); ax.axis('off'); ax.set_xlim(-8, 1228); ax.set_ylim(-395, 655)
+def cut(x, y, w_, h, s_): R(x, y, w_, h); ax.text(x + w_ / 2, y + h / 2, s_, ha='center', va='center', fontsize=8.2)
+ax.text(0, 622, '12 mm sheet, 1220 x 610', fontsize=10, weight='bold'); R(0, 0, 1220, 610, '#f6f1e7')
+for row, box in ((390, 'A'), (172, 'B')):
     x = 8
-    for n, l in (('Side', 246), ('Top', 176), ('Side', 246), ('Bottom', 176)): cut(x, row, l, 216, f'{box} {n}\n{l} x 216'); x += l + 6
-x = 8
-for n, w_, h in (('A Baffle', 210, 140), ('B Baffle', 210, 140), ('A Back', 208, 138), ('B Back', 208, 138)): cut(x, 20, w_, h, f'{n}\n{w_} x {h}'); x += w_ + 6
-cut(900, 540, 140, 60, 'A Brace\n140 x 60'); cut(1050, 540, 140, 60, 'B Brace\n140 x 60')
-for i in range(4): R(884, 510 - i * 20, 180, 15); R(1070, 510 - i * 20, 140, 15)
-ax.text(1052, 434, 'Cleats, 15 wide:\n4 at 180 and 4 at 140', ha='center', va='top', fontsize=8.2)
-ax.text(1052, 250, 'Spare: use for trial\ncuts and the driver\nrecess test', ha='center', va='center', fontsize=8.6, color=SOFT)
-ax.annotate('', (870, -18), (8, -18), arrowprops=dict(arrowstyle='->', color=SOFT)); ax.text(440, -26, 'Face grain runs this way, so it wraps round the box', ha='center', va='top', fontsize=8.6, color=SOFT)
+    for n, l in (('Side', 234), ('Top', 164), ('Side', 234), ('Bottom', 164)): cut(x, row, l, 210, f'{box} {n}\n{l} x 210'); x += l + 6
+cut(8, 22, 208, 138, 'A Back\n208 x 138'); cut(222, 22, 208, 138, 'B Back\n208 x 138')
+ax.text(1030, 305, 'Spare', ha='center', va='center', fontsize=8.6, color=SOFT)
+ax.annotate('', (822, 10), (8, 10), arrowprops=dict(arrowstyle='->', color=SOFT)); ax.text(445, 24, 'Face grain runs this way, so it wraps round the box', va='bottom', fontsize=8.6, color=SOFT)
+Y = -380; ax.text(0, -62, '18 mm sheet, 610 x 305', fontsize=10, weight='bold'); R(0, Y, 610, 305, '#f6f1e7')
+cut(8, Y + 8, 210, 140, 'A Baffle\n210 x 140'); cut(224, Y + 8, 210, 140, 'B Baffle\n210 x 140'); cut(440, Y + 8, 140, 60, 'A Brace\n140 x 60'); cut(440, Y + 74, 140, 60, 'B Brace\n140 x 60')
+for i in range(4): R(8, Y + 158 + i * 21, 180, 15); R(194, Y + 158 + i * 21, 140, 15)
+ax.text(8, Y + 250, 'Cleats, 15 wide: 4 at 180 and 4 at 140', va='bottom', fontsize=8.2); ax.text(475, Y + 220, 'Spare: use for the\ndriver recess test', ha='center', va='center', fontsize=8.6, color=SOFT)
 save(fig, 'cutting-plan')
 
 # The new box, cut down the middle. section.png is a picture from the 3D Builds design.
 P = OUT / 'section.png'
 if P.exists():
     im = plt.imread(P); fig, ax = plt.subplots(figsize=(7.2, 4.6)); ax.imshow(im); ax.axis('off'); ax.set_xlim(-190, 1480); ax.set_ylim(915, 30)
-    for x, y, s_, xy, ha in ((215, 85, '45 degree edge', (284, 68), 'right'), (215, 365, 'Driver', (300, 365), 'right'), (215, 563, 'Brace', (420, 563), 'right'), (215, 700, 'Port, 34 mm bore,\n165 mm long', (600, 690), 'right'), (215, 820, 'Glued-in baffle', (290, 800), 'right'),
-        (1075, 90, 'Cleat and foam seal', (915, 125), 'left'), (1075, 290, 'Speaker terminals', (1015, 300), 'left'), (1075, 480, 'Removable back,\n9 screws', (985, 470), 'left'), (1075, 790, 'Port swaps with\nthe sealing plug', (1020, 790), 'left')): lab(x, y, s_, xy, ha)
+    for x, y, s_, xy, ha in ((215, 85, '45 degree edge', (272, 64), 'right'), (215, 365, 'Driver', (300, 365), 'right'), (215, 557, 'Brace', (430, 557), 'right'), (215, 700, 'Port, 34 mm bore,\n165 mm long', (600, 690), 'right'), (215, 820, 'Glued-in baffle', (285, 800), 'right'),
+        (1075, 90, 'Cleat and foam seal', (940, 120), 'left'), (1075, 290, 'Speaker terminals', (1022, 290), 'left'), (1075, 480, 'Removable back,\n9 screws', (1000, 480), 'left'), (1075, 790, 'Port swaps with\nthe sealing plug', (1026, 800), 'left')): lab(x, y, s_, xy, ha)
     save(fig, 'new-box')

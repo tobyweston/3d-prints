@@ -9,7 +9,7 @@ f = np.logspace(np.log10(20), np.log10(2000), 1200)
 w = 2 * np.pi * f
 s = 1j * w
 DRIVER = dict(Re=3.8, Le=.03e-3, Bl=3.75, Mms=5.6e-3, Cms=470e-6, Rms=.51, Sd=37.2e-4)
-VB = 4.69e-3                                  # air left in the new box, m3
+VB = 4.67e-3                                  # air left in the new box, m3
 BORE, LENGTH = .034, .165                     # printed port, m
 PORT_S = np.pi * BORE**2 / 4
 PORT_L = LENGTH - .006 + .0035                # allows for the flared ends
